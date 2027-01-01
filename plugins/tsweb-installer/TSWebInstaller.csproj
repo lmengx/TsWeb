@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <AssemblyName>TSWebInstaller</AssemblyName><Version>1.2.0</Version>
+    <TsWebApiDir>../../../../TsWeb/plugin/api</TsWebApiDir>
+    <PayloadDir>../../output/tsweb-installer/payload</PayloadDir>
+    <EngineDir>../../output/tsweb-installer/engines</EngineDir>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="plugin/*.cs" />
+    <Compile Include="../traffic-forward/plugin/*.cs" Exclude="../traffic-forward/plugin/TrafficForwardPlugin.cs" Link="Router/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="runtime/*.mjs" LogicalName="TSWebInstaller.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(PayloadDir)/tsweb-runtime.tgz" LogicalName="TSWebInstaller.runtime.tgz" />
+    <EmbeddedResource Include="$(PayloadDir)/manifest.json" LogicalName="TSWebInstaller.manifest.json" />
+    <EmbeddedResource Include="$(EngineDir)/manifest.json" LogicalName="TSWebInstaller.engines.json" />
+    <EmbeddedResource Include="$(EngineDir)/common.tgz" LogicalName="TSWebInstaller.common.tgz" />
+    <Reference Include="TShockAPI"><HintPath>$(TsWebApiDir)/TShockAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TerrariaServer"><HintPath>$(TsWebApiDir)/TerrariaServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OTAPI"><HintPath>$(TsWebApiDir)/OTAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HttpServer"><HintPath>$(TsWebApiDir)/HttpServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ModFramework"><HintPath>$(TsWebApiDir)/ModFramework.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="RequirePayload" BeforeTargets="BeforeBuild" Condition="!Exists('$(PayloadDir)/tsweb-runtime.tgz')">
+    <Error Text="先执行 node plugins/tsweb-installer/tools/build-runtime.mjs --source 已验证的运行包目录，生成内嵌载荷。" />
+  </Target>
+  <Target Name="RequireEngine" BeforeTargets="BeforeBuild" Condition="!Exists('$(EngineDir)/manifest.json') Or !Exists('$(EngineDir)/common.tgz')">
+    <Error Text="先执行 node plugins/tsweb-installer/tools/build-engine.mjs 生成私有运行环境清单。" />
+  </Target>
+</Project>

@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>AntiCheat</AssemblyName>
+    <Version>2.7.12</Version>
+    <RootNamespace>TShockData</RootNamespace>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0618;CS8632;CS0169;CS0649;CS0414</NoWarn>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">..\..\..\..\TsWeb\plugin\api</TsWebApiDir>
+    <TsWebApiDir Condition="!Exists('$(TsWebApiDir)\TShockAPI.dll') and Exists('..\..\..\..\..\TsWeb\plugin\api\TShockAPI.dll')">..\..\..\..\..\TsWeb\plugin\api</TsWebApiDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="review-catalog.json" LogicalName="AntiCheat.review-catalog.json" />
+    <EmbeddedResource Include="../resources/container-loot.json" LogicalName="AntiCheat.container-loot.json" />
+    <EmbeddedResource Include="penalties.json" LogicalName="penalties.json" />
+    <Compile Include="../../../shared/ChallengerBalanceBridge.cs" Link="ChallengerBalanceBridge.cs" />
+    <Compile Include="../../../shared/WorldProgress.cs" Link="WorldProgress.cs" />
+    <!-- Legacy reconciliation sources stay available to offline fixtures only. -->
+    <Compile Remove="ItemBalanceReconciler.cs;ItemBalanceTransitions.cs;ItemBalanceLootCatalog.cs;ItemBalanceShops.cs;ItemBalanceTrades.cs;ItemBalanceEvidence.cs;ItemBalanceLedger.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../../shared/ShopPurchaseBridge.cs" Link="ShopPurchaseBridge.cs" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="MonoMod.RuntimeDetour" Version="25.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="TShockAPI">
+      <HintPath>$(TsWebApiDir)\TShockAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="OTAPI">
+      <HintPath>$(TsWebApiDir)\OTAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="TerrariaServer">
+      <HintPath>$(TsWebApiDir)\TerrariaServer.dll</HintPath>
+    </Reference>
+    <Reference Include="HttpServer">
+      <HintPath>$(TsWebApiDir)\HttpServer.dll</HintPath>
+    </Reference>
+    <Reference Include="ModFramework">
+      <HintPath>$(TsWebApiDir)\ModFramework.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

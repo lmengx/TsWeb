@@ -1,0 +1,488 @@
+.tsweb-ui .auth-gate {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px clamp(22px, 5vw, 76px) 22px;
+  color: var(--text);
+  background:
+    radial-gradient(
+      ellipse at 48% 38%,
+      color-mix(in srgb, var(--primary) 9%, transparent),
+      transparent 65%
+    ),
+    var(--bg);
+}
+.auth-gate .entry-header,
+.auth-gate .entry-brand,
+.auth-gate .entry-footer {
+  display: flex;
+  align-items: center;
+}
+.auth-gate .entry-header {
+  justify-content: space-between;
+  gap: 20px;
+}
+.auth-gate .entry-brand {
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  line-height: 1.35;
+}
+.auth-gate .entry-brand small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: var(--subtle);
+}
+.auth-gate .entry-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: 0 4px 16px #6366f12b;
+}
+.auth-gate .entry-mark svg {
+  width: 22px;
+  height: 22px;
+}
+.tsweb-ui .auth-gate .entry-theme {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+.auth-gate .entry-content {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  padding: 64px 0;
+}
+.auth-gate .entry-card {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+  background: var(--surface);
+  box-shadow:
+    0 16px 48px #00000014,
+    inset 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.auth-gate .entry-kicker {
+  display: block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+.auth-gate .entry-card h1,
+.auth-gate .entry-card h2 {
+  margin: 9px 0 10px;
+  font-size: 27px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: -0.8px;
+}
+.auth-gate .entry-subtitle {
+  margin: 0 0 30px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+.auth-gate .entry-symbol {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 26px;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+  color: var(--accent);
+}
+.auth-gate .entry-symbol svg {
+  width: 22px;
+  height: 22px;
+}
+.auth-gate .entry-login {
+  width: min(100%, 424px);
+  margin: 0 auto;
+}
+.auth-gate .entry-login-caption {
+  text-align: center;
+  font-size: 11px;
+  color: var(--subtle);
+  letter-spacing: 0.8px;
+  margin: 24px 0 0;
+}
+.auth-gate .entry-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 424px);
+  gap: clamp(44px, 7vw, 100px);
+  align-items: center;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+.auth-gate .entry-intro {
+  padding: 8px 0;
+}
+.auth-gate .entry-intro h1 {
+  margin: 20px 0 18px;
+  font-size: clamp(36px, 3.7vw, 52px);
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -1.8px;
+}
+.auth-gate .entry-intro h1 span {
+  color: var(--accent);
+}
+.auth-gate .entry-description {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.95;
+  margin: 0 0 36px;
+}
+.auth-gate .entry-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 380px;
+}
+.auth-gate .entry-steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+.auth-gate .entry-steps li + li::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 25px;
+  top: -13px;
+  left: 16px;
+  background: var(--border);
+}
+.auth-gate .entry-step-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font: 12px var(--mono);
+  color: var(--subtle);
+  background: var(--bg);
+}
+.auth-gate [aria-current="step"] .entry-step-number {
+  background: color-mix(in srgb, var(--primary) 15%, var(--bg));
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+.auth-gate .entry-steps strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+.auth-gate .entry-steps p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: var(--subtle);
+  line-height: 1.7;
+}
+.auth-gate .entry-step-label {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-radius: 5px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+.auth-gate .entry-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--subtle);
+  margin: 30px 0 0;
+}
+.auth-gate .entry-detail svg {
+  width: 15px;
+  height: 15px;
+}
+.auth-gate .entry-form fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.auth-gate .entry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0 0 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.tsweb-ui .auth-gate .entry-field input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 13px;
+  background: var(--input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  outline: none;
+}
+.tsweb-ui .auth-gate .entry-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.auth-gate .entry-field input::placeholder {
+  color: var(--subtle);
+  font-weight: 400;
+  font-size: 12px;
+}
+.auth-gate .entry-password {
+  position: relative;
+}
+.tsweb-ui .auth-gate .entry-password input {
+  padding-right: 60px;
+}
+.tsweb-ui .auth-gate .entry-reveal {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 0 9px;
+  height: 34px;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.tsweb-ui .auth-gate .entry-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px #6366f11a;
+}
+.tsweb-ui .auth-gate .entry-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: 0 4px 20px #6366f130;
+}
+.tsweb-ui .auth-gate .entry-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.auth-gate .entry-arrow {
+  margin-left: 4px;
+}
+.auth-gate .entry-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  font-size: 10px;
+  line-height: 1.8;
+  color: var(--subtle);
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+.auth-gate .entry-note svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.auth-gate .entry-error {
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 22%, transparent);
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.auth-gate .entry-status {
+  width: min(100%, 424px);
+  margin: 0 auto;
+  text-align: center;
+}
+.auth-gate .entry-status > .entry-symbol {
+  margin-left: auto;
+  margin-right: auto;
+}
+.auth-gate .entry-status h1 {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 16px 0 12px;
+}
+.auth-gate .entry-status > p:not(.entry-error) {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0 0 26px;
+}
+.auth-gate .entry-spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: entry-spin 0.8s linear infinite;
+}
+.auth-gate .entry-status > .entry-spinner {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.tsweb-ui .auth-gate .entry-back {
+  display: block;
+  margin: 18px auto 0;
+  padding: 4px 8px;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.auth-gate .entry-footer {
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--subtle);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+}
+.auth-gate .entry-footer > span:first-child {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+@keyframes entry-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@supports not (backdrop-filter: blur(18px)) {
+  .auth-gate .entry-card {
+    background: var(--surface-solid);
+  }
+}
+@media (max-width: 760px) {
+  .tsweb-ui .auth-gate {
+    padding: 22px 22px 18px;
+  }
+  .auth-gate .entry-content {
+    padding: 40px 0;
+  }
+  .auth-gate .entry-setup {
+    grid-template-columns: 1fr;
+    max-width: 424px;
+    gap: 26px;
+  }
+  .auth-gate .entry-intro {
+    padding: 0;
+  }
+  .auth-gate .entry-intro h1 {
+    font-size: 32px;
+    line-height: 1.45;
+    margin: 10px 0;
+    letter-spacing: -1px;
+  }
+  .auth-gate .entry-intro h1 br,
+  .auth-gate .entry-description br {
+    display: none;
+  }
+  .auth-gate .entry-description {
+    margin: 0;
+    font-size: 12px;
+  }
+  .auth-gate .entry-steps {
+    display: flex;
+    gap: 22px;
+    margin-top: 18px;
+  }
+  .auth-gate .entry-steps li {
+    gap: 8px;
+    padding: 0;
+  }
+  .auth-gate .entry-steps li + li::before,
+  .auth-gate .entry-steps p,
+  .auth-gate .entry-step-label,
+  .auth-gate .entry-detail {
+    display: none;
+  }
+  .auth-gate .entry-steps strong {
+    font-size: 11px;
+  }
+  .auth-gate .entry-step-number {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+  .auth-gate .entry-card {
+    padding: 28px;
+    border-radius: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .tsweb-ui .auth-gate {
+    padding: 18px 16px;
+  }
+  .auth-gate .entry-card {
+    padding: 24px;
+  }
+  .auth-gate .entry-intro h1 {
+    font-size: 28px;
+  }
+  .auth-gate .entry-footer {
+    font-size: 9px;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-gate .entry-spinner {
+    animation-duration: 2s;
+  }
+  .auth-gate *,
+  .auth-gate *::before,
+  .auth-gate *::after {
+    transition: none !important;
+  }
+}

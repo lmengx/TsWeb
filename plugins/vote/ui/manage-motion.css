@@ -1,0 +1,95 @@
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .navigator-list {
+  position: relative;
+  isolation: isolate;
+}
+.vote-management.vote-management .round-selection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid var(--vote-selection-border);
+  border-radius: 13px;
+  background: linear-gradient(
+    115deg,
+    var(--vote-selection-start),
+    var(--vote-selection-end)
+  );
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s ease,
+    height 0.28s ease,
+    background 0.2s;
+}
+.vote-management.vote-management .round-nav {
+  position: relative;
+  z-index: 1;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+.vote-management.vote-management .selection-ready .round-nav.selected,
+.vote-management.vote-management
+  .selection-ready
+  .round-nav.selected:hover:not(:disabled) {
+  background: transparent;
+  border-color: transparent;
+}
+.vote-management.vote-management
+  .round-nav:not(.selected):hover:not(:disabled) {
+  transform: translateX(2px);
+}
+.vote-management.vote-management .round-nav strong {
+  transition: color 0.18s ease;
+}
+.vote-management.vote-management .round-nav .round-nav-arrow {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.24s ease;
+}
+.vote-management.vote-management .round-nav.selected .round-nav-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+.vote-management.vote-management
+  .vote-workspace
+  > .workspace-main:not(.workspace-empty) {
+  animation: vote-round-reveal 0.2s ease both;
+}
+@keyframes vote-round-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (max-width: 800px) {
+  .vote-management.vote-management
+    .round-nav:not(.selected):hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vote-management.vote-management .round-selection,
+  .vote-management.vote-management .round-nav,
+  .vote-management.vote-management .round-nav strong,
+  .vote-management.vote-management .round-nav .round-nav-arrow {
+    transition: none;
+  }
+  .vote-management.vote-management
+    .vote-workspace
+    > .workspace-main:not(.workspace-empty) {
+    animation: none;
+  }
+  .vote-management.vote-management
+    .round-nav:not(.selected):hover:not(:disabled) {
+    transform: none;
+  }
+}

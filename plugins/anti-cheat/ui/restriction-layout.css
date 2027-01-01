@@ -1,0 +1,197 @@
+/* A2: the shared production layout for item and projectile restrictions.
+   Keep overrides inside the control deck so teleported dialogs, including the
+   copy-source preset picker, retain their full-size form layout. */
+#app .proj-restrict-view .config-controls {
+  min-height: 0;
+  flex: 0 0 auto;
+  overflow: visible;
+  margin-bottom: 10px;
+}
+#app .proj-restrict-view .config-controls > .preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 0;
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#app .proj-restrict-view .config-controls .preset-toolbar {
+  display: flex;
+  align-items: center;
+  flex: 0 1 540px;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+#app .proj-restrict-view .config-controls .main-preset-picker {
+  flex: 1;
+  max-width: 360px;
+}
+#app .proj-restrict-view .config-controls .picker-trigger {
+  min-height: 36px;
+  padding: 4px 9px;
+  gap: 8px;
+}
+#app .proj-restrict-view .config-controls .picker-icon {
+  flex-basis: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+#app .proj-restrict-view .config-controls .picker-icon svg {
+  width: 17px;
+  height: 17px;
+}
+#app .proj-restrict-view .config-controls .picker-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#app .proj-restrict-view .config-controls .picker-caption small {
+  display: none;
+}
+#app .proj-restrict-view .config-controls .preset-new {
+  min-height: 34px;
+  padding: 6px 10px;
+  border-color: transparent;
+  background: transparent;
+}
+#app .proj-restrict-view .config-controls .preset-state {
+  padding: 2px 6px;
+  font-size: 10px;
+}
+#app .proj-restrict-view .config-controls .preset-hint {
+  margin: 0;
+  flex: 1;
+  text-align: right;
+}
+/* A failed request adds a full-width retry message, rather than squeezing the
+   picker, hint and alert into three narrow columns. */
+#app .proj-restrict-view .config-controls > .preset-bar:has(> .preset-error) {
+  flex-wrap: wrap;
+}
+#app .proj-restrict-view .config-controls .preset-error {
+  flex-basis: 100%;
+}
+#app .proj-restrict-view .config-controls > .rule-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 9px 0;
+  border-width: 1px 0;
+  border-radius: 0;
+  background: transparent;
+  gap: 8px 14px;
+}
+#app .proj-restrict-view .config-controls .settings-title {
+  display: none;
+}
+#app .proj-restrict-view .config-controls .config-header {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  gap: 8px 12px;
+}
+#app .proj-restrict-view .config-controls .config-row {
+  justify-content: flex-start;
+  gap: 10px;
+}
+#app .proj-restrict-view .config-controls .config-row + .config-row {
+  padding-left: 12px;
+  border-left: 1px solid var(--border-light);
+}
+#app .proj-restrict-view .config-controls .scan-section {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+}
+#app .proj-restrict-view .config-controls .scan-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#app .proj-restrict-view .config-controls .scan-toolbar button {
+  min-height: 30px;
+  padding: 5px 9px;
+}
+#app .proj-restrict-view .config-controls .search-hint-badge {
+  display: none;
+}
+#app .proj-restrict-view .config-controls .scan-search-btn {
+  color: var(--accent);
+  background: var(--accent-subtle, color-mix(in srgb, var(--primary) 13%, transparent));
+  box-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border-light));
+}
+@media (max-width: 1300px) {
+  #app .proj-restrict-view .config-controls .preset-hint {
+    flex-basis: 210px;
+  }
+  #app .proj-restrict-view .config-controls .config-header {
+    flex-basis: calc(100% - 80px);
+  }
+}
+@media (max-width: 1100px) {
+  #app .proj-restrict-view .config-controls .preset-toolbar {
+    flex: 1;
+  }
+  #app .proj-restrict-view .config-controls .preset-hint {
+    flex: 0 1 215px;
+  }
+}
+@media (max-width: 760px) {
+  #app .proj-restrict-view .config-controls {
+    max-height: 42dvh;
+    overflow-y: auto;
+  }
+  #app .proj-restrict-view .config-controls > .preset-bar {
+    display: block;
+    padding: 0 0 7px;
+  }
+  #app .proj-restrict-view .config-controls .preset-toolbar {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  #app .proj-restrict-view .config-controls .main-preset-picker {
+    flex: 1;
+    min-width: 0;
+  }
+  #app .proj-restrict-view .config-controls .picker-caption {
+    display: grid;
+    gap: 0;
+  }
+  #app .proj-restrict-view .config-controls .picker-icon {
+    display: none;
+  }
+  #app .proj-restrict-view .config-controls .preset-new {
+    width: auto;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  #app .proj-restrict-view .config-controls .preset-hint {
+    margin-top: 5px;
+    max-width: none;
+    font-size: 10px;
+    text-align: left;
+  }
+  #app .proj-restrict-view .config-controls > .rule-settings {
+    padding: 9px 0;
+  }
+  #app .proj-restrict-view .config-controls .config-header {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 12px;
+  }
+  #app .proj-restrict-view .config-controls .config-row {
+    justify-content: space-between;
+  }
+  #app .proj-restrict-view .config-controls .config-row + .config-row {
+    padding-left: 0;
+    border-left: 0;
+  }
+  #app .proj-restrict-view .config-controls .scan-section {
+    width: 100%;
+    margin-top: 2px;
+  }
+}

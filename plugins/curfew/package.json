@@ -1,0 +1,29 @@
+{
+  "name": "curfew",
+  "version": "1.0.5",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "宵禁管理：长期循环与指定日期分区排期，按游戏服本地时间限制进服",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/TsWebCurfew.dll"
+    ],
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "修复部分浏览器打开宵禁管理时报错的问题，空排期、跨夜预览及规则编辑均兼容旧内核。"
+}

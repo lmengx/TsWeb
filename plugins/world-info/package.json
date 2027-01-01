@@ -1,0 +1,29 @@
+{
+  "name": "world-info",
+  "version": "1.2.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "世界信息：世界参数、Boss 与事件进度、NPC 解锁与定点生成器",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/WorldInfo.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "配合 Web 2.0.29，从首页服务器进度进入时，世界总览加载后自动定位到 Boss 图鉴。定位不会修改击败标记。常规入口和游戏服 DLL 保持不变。"
+}

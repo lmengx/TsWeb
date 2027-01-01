@@ -1,0 +1,454 @@
+/* The host supplies the viewport and theme. Local tokens stay inside ShopUI. */
+.tsweb-ui main.workspace:has(> .shopui-page) {
+  display:flex; flex-direction:column; min-height:0; overflow:hidden;
+}
+.tsweb-ui main.workspace:has(> .shopui-page) > :not(.shopui-page) {flex:none}
+.shopui-page {
+  display:flex; flex-direction:column; flex:1; min-height:0; min-width:0;
+  container:shopui / inline-size;
+}
+.shopui-page .shopui-root {
+  color-scheme: dark;
+  --paper:#1a1d26; --panel-top:#1e212c; --cell:#252a37; --empty:#161922;
+  --line:#303542; --edge:#393f50; --ink:#f1f3fb; --secondary:#a6aec1; --dim:#8791aa;
+  --focus:#adabff; --fill:#766cf4; --wash:#2a2a49; --tint:#252640;
+  --switch:#49cfa6; --mint:#6bdbba; --rose:#ff93a0; --gold:#efc275;
+  --platinum:#88dcf4; --glint:#fff;
+  --shadow:0 8px 22px #07081224, inset 0 1px #ffffff03;
+  --small:12px; --slot-gap:clamp(3px,.4cqw,6px);
+  flex:1; min-height:0; min-width:0;
+  font: 13px/1.5 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  color:var(--ink); font-variant-numeric:tabular-nums;
+}
+:root[data-theme="light"] .shopui-page .shopui-root {
+  color-scheme:light;
+  --paper:#fff; --panel-top:#fbfbff; --cell:#f2f4fb; --empty:#f9fafe;
+  --line:#e4e6ef; --edge:#d7dbe8; --ink:#202439; --secondary:#58637b; --dim:#68738b;
+  --focus:#5b50cc; --fill:#6659db; --wash:#eeecff; --tint:#f5f4ff;
+  --switch:#239f7c; --mint:#087959; --rose:#bf415a; --gold:#916321;
+  --platinum:#116887; --glint:#359cbb;
+  --shadow:0 5px 18px #19205408,0 1px 2px #222b5605;
+}
+
+.shopui-page .shopui-root {
+  & *, & *::after, & *::before {box-sizing:border-box}
+  & [hidden] {display:none!important}
+  & :is(h1,h2,h3,p,label) {margin:0; line-height:1.45}
+  & h1 {font-size:20px; letter-spacing:.02em; font-weight:650}
+  & h2 {font-size:15px; font-weight:650; letter-spacing:.015em}
+  & h3 {font-size:13px; font-weight:600}
+  & :is(button,input,select) {
+    margin:0; padding:0 11px; min-width:0; max-width:100%; min-height:0; height:36px;
+    font:inherit; line-height:1.3; color:var(--ink); background:var(--empty);
+    border:1px solid var(--line); border-radius:9px; transition:border-color .16s,background-color .16s,box-shadow .16s;
+  }
+  & button {
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background:var(--cell); cursor:pointer; white-space:nowrap; font-weight:500;
+  }
+  & button:hover:not(:disabled) {background:var(--wash); border-color:var(--focus); color:var(--ink)}
+  & button:disabled {opacity:.38; cursor:default}
+  & button:focus-visible,& :is(input,select):focus-visible {
+    outline:2px solid var(--focus); outline-offset:1px; box-shadow:none;
+  }
+  & :is(input,select):focus {border-color:var(--focus); box-shadow:none}
+  & select {
+    cursor:pointer; appearance:none; text-overflow:ellipsis; padding-right:29px;
+    background-image:linear-gradient(45deg, transparent 50%,var(--secondary) 50%),linear-gradient(135deg,var(--secondary) 50%,transparent 50%);
+    background-position:calc(100% - 15px) 52%,calc(100% - 11px) 52%;
+    background-size:4px 4px; background-repeat:no-repeat;
+  }
+  & select:hover,& input:hover {border-color:var(--edge)}
+  /* Keep the closed control's existing padding, arrow and dimensions. */
+  & select option {background:var(--paper);color:var(--ink)}
+  & select option:checked {background:var(--wash);color:var(--focus)}
+  @supports (appearance:base-select) and selector(select::picker(select)) {
+    & select, & select::picker(select) {appearance:base-select}
+    & select {
+      align-items:center;
+      white-space:nowrap;
+      overflow:hidden;
+      gap:0;
+    }
+    & select::picker-icon {display:none}
+    & select:open {
+      border-color:var(--focus);
+      outline:0;
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 18%,transparent);
+    }
+    & select::picker(select) {
+      margin-block:5px;
+      min-inline-size:min(calc(100vw - 20px),max(116px,anchor-size(width)));
+      max-inline-size:calc(100vw - 20px);
+      max-height:min(336px,46dvh);
+      padding:5px;
+      background:var(--paper);
+      color:var(--ink);
+      border:1px solid var(--edge);
+      border-radius:12px;
+      box-shadow:var(--shadow),0 4px 12px #08091618;
+      overflow:auto;
+      overscroll-behavior:contain;
+      scrollbar-width:thin;
+      scrollbar-color:var(--edge) transparent;
+    }
+    & select option {
+      gap:14px;
+      min-height:34px;
+      padding:8px 10px;
+      border-radius:7px;
+      font:500 13px/1.4 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+      cursor:pointer;
+      overflow-wrap:anywhere;
+    }
+    & select option::checkmark {
+      order:1;
+      margin-inline-start:auto;
+      color:var(--focus);
+      font-weight:700;
+    }
+    & select option:enabled:not(:checked):hover {background:var(--cell)}
+    & select option:focus-visible {outline:1px solid var(--focus);outline-offset:-1px}
+    & select option:disabled {color:var(--dim);cursor:default}
+  }
+  & input[type=checkbox] {height:15px;width:15px;padding:0;cursor:pointer;accent-color:var(--fill)}
+  & label {color:var(--secondary); font-size:var(--small)}
+  & .icon {height:17px;width:17px;flex:none;stroke-width:1.7}
+  & .item-icon {object-fit:contain; image-rendering:pixelated; width:26px; height:26px; flex:none;pointer-events:none}
+  & .icon-button, & .text-button {padding:0; background:transparent; border:1px solid transparent; color:var(--secondary)}
+  & .icon-button {width:31px;height:31px;flex:none;border-radius:8px}
+  & .text-button {font-size:var(--small);color:var(--focus)}
+  & .quiet {font-size:var(--small); height:32px; padding:0 11px; border-color:var(--edge);background:transparent}
+  & .quiet .icon {width:15px;height:15px}
+  & button.primary {
+    background:linear-gradient(155deg,#857afb,#6558dd);
+    color:white; border-color:#ffffff13; font-weight:600; box-shadow:inset 0 1px #ffffff18,0 3px 10px #4f3bea20;
+  }
+  & button.primary:hover:not(:disabled){color:#fff;border-color:#bbb6ff;background:linear-gradient(155deg,#8c83ff,#7164eb);filter:none}
+  & button.danger, & .delete-button:hover:not(:disabled) {color:var(--rose)}
+  & :is(.danger,.delete-button):hover:not(:disabled) {border-color:var(--rose);color:var(--rose);background:color-mix(in srgb,var(--rose) 9%,transparent)}
+  & .page {height:100%;display:flex;flex-direction:column;gap:16px;min-width:0}
+  & .panel {background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:0;overflow:hidden;padding:0}
+  & :is(.row,.title-line,.overview,.overview-actions,.overview-settings,.setting-group,.section-head,.shop-head,.shop-visibility,.layout-label,.price-fields label,.modal-actions,.modal-head,.editor-actions,.selected-product,.mapping-row,.batch-row) {
+    display:flex;align-items:center;gap:10px;min-width:0;
+  }
+  & :is(.between,.section-head,.layout-label,.modal-head,.editor-actions) {justify-content:space-between}
+  & .grow {flex:1;min-width:0}
+  & :is(.overview,.shop-stack,.controls-body,.editor,.modal,.picker-grid) {
+    overflow-y:auto; overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;
+  }
+  & :is(.count,.tag,.shop-seq) {
+    display:inline-grid;place-items:center;min-width:22px;height:21px;padding:0 6px;
+    border-radius:6px;background:var(--cell);color:var(--secondary);font-size:12px;font-weight:600;
+  }
+
+  /* Global shop settings */
+  & .overview {
+    flex:none;max-height:36%;gap:clamp(14px,1.8cqw,30px);flex-wrap:wrap;
+    padding:18px clamp(14px,1.65cqw,26px);
+    background:radial-gradient(ellipse 310px 150px at 0% 0%,color-mix(in srgb,var(--fill) 12%,transparent),transparent),var(--paper);
+  }
+  & .brand-mark {
+    width:42px;height:42px;display:grid;place-items:center;color:var(--focus);border-radius:13px;
+    background:linear-gradient(135deg,color-mix(in srgb,var(--focus) 18%,var(--paper)),var(--wash));
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--focus) 22%,transparent);
+  }
+  & .brand-mark .icon {width:25px;height:25px}
+  & .title-line {flex:none;gap:12px}
+  & .overview-settings {flex:1 1 auto;flex-wrap:wrap;gap:10px 22px}
+  & .overview-settings::before {content:"";height:26px;width:1px;background:var(--edge);margin-inline:6px}
+  & .setting-group {gap:9px;flex-wrap:wrap;color:var(--secondary);font-size:var(--small)}
+  & .setting-group :is(select,input,button) {height:34px; font-size:13px}
+  & .setting-group input {width:135px}
+  & .summon-item {gap:9px;padding:0 10px 0 7px;border-color:var(--edge)}
+  & .summon-item .item-icon {width:22px;height:22px}
+  & .summon-item .icon {width:14px;color:var(--dim)}
+  & .overview-actions {margin-left:auto;gap:12px}
+  & .overview-actions .toggle {display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink)}
+  & .toggle input[type=checkbox] {appearance:none;width:34px;height:20px;border:none;background:var(--edge);border-radius:20px}
+  & .toggle input::before {content:"";display:block;width:14px;height:14px;margin:3px;background:white;border-radius:50%;transition:transform .18s;box-shadow:0 1px 4px #16162440}
+  & .toggle input:checked {background:var(--switch)}
+  & .toggle input:checked::before {transform:translateX(14px)}
+  & .save-state {font-size:12px;color:var(--dim);padding-left:18px;border-left:1px solid var(--edge);margin-left:5px}
+  & .save-state.unsaved {color:var(--gold)}
+  & .overview-actions .primary {padding:0 17px;height:38px;gap:8px}
+  & .overview-actions .icon-button {border-color:var(--edge);width:36px;height:36px}
+
+  /* The three columns remain independently scrollable. */
+  & .pane-tabs {display:none}
+  & .shop-workspace {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.66fr) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);gap:16px;flex:1;min-height:0;
+  }
+  & :is(.controls-panel,.shops-panel) {display:flex;flex-direction:column}
+  & .section-head {
+    min-height:61px;padding:0 clamp(14px,1.5cqw,23px);flex:none;
+    background:var(--panel-top);border-bottom:1px solid var(--line);
+  }
+  & .section-head .row>.icon {color:var(--focus);width:18px;height:18px}
+  & .section-head .quiet {color:var(--focus);background:var(--wash);border-color:transparent}
+  & .section-head .multi {padding:0 6px;height:31px;color:var(--secondary)}
+  & .section-head .multi[aria-pressed=true] {color:var(--focus);background:var(--wash)}
+  & .section-head .multi .icon {width:15px;height:15px}
+  & :is(.controls-body,.shop-stack) {flex:1;min-height:0}
+  & .controls-body {padding:16px;container:categories / inline-size}
+  & .control-mappings {display:grid;gap:7px}
+  & .mapping-row {padding:3px 9px 3px 3px;gap:6px;border:1px solid transparent;border-radius:12px}
+  & .mapping-row:hover {background:var(--cell)}
+  & .mapping-row:has(.is-current) {background:var(--wash);border-color:color-mix(in srgb,var(--focus) 38%,transparent)}
+  & .mapping-row button.mapping, & .mapping-row button.mapping:hover {
+    text-align:left;height:56px;min-width:0;flex:1;padding:5px 0 5px 7px;gap:12px;background:transparent;border:0;
+  }
+  & .mapping .grow {display:grid;gap:2px}
+  & .mapping :is(strong,small) {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  & .mapping strong {font-size:14px;font-weight:600}
+  & .mapping small {font-size:12px;color:var(--secondary)}
+  & .mapping.is-current strong,& .mapping.is-current .tag {color:var(--focus)}
+  & .mapping-icon {width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--empty);border:1px solid var(--line)}
+  & .mapping-edit {color:var(--dim)}
+  & .mapping-edit .icon {width:15px;height:15px}
+  & .layout-label {margin:20px 4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+  & .layout-label button {height:26px;gap:5px;padding:0 5px;color:var(--secondary)}
+  & .layout-label .icon {width:14px;height:14px}
+  & .shop-stack {padding:0 clamp(14px,1.55cqw,24px) 20px}
+  & .shop-card {max-width: calc(480px + 9 * var(--slot-gap));margin:0 auto;padding:16px 0 20px;min-width:0}
+  & .shop-card+.shop-card {border-top:1px solid var(--line)}
+  & .shop-head {gap:6px}
+  & .shop-seq {width:27px;height:25px}
+  & .is-target .shop-seq {color:var(--focus);background:var(--wash)}
+  & .shop-name {height:32px;padding:0 5px;font-size:15px;font-weight:600;background:transparent;border-color:transparent;flex:1;text-overflow:ellipsis}
+  & .shop-name:focus {background:var(--empty)}
+  & .capacity {color:var(--secondary);font-size:12px;margin-right:4px}
+  & .shop-head button {color:var(--dim);height:28px;width:28px}
+  & .shop-head .icon-button:first-of-type {background:var(--cell);color:var(--ink)}
+  & .shop-visibility {font-size:12px;gap:7px;flex-wrap:wrap;color:var(--secondary);margin:7px 0 13px}
+  & .shop-visibility .icon {width:14px;height:14px}
+  & .shop-visibility :is(select,input){font-size:12px;height:28px;border-radius:7px;padding-left:8px}
+  & .shop-visibility input {width:128px}
+  & .shop-visibility select:has(option:is([value=always],[value=never],[value=prehardmode],[value=hardmode]):checked){width:96px}
+  & .setting-group select:has(option:is([value=always],[value=never],[value=hardmode]):checked){width:103px}
+  & .shop-visibility:has(option[value=never]:checked) select {color:var(--rose)}
+  & .shop-visibility:not(:has(option[value=always]:checked,option[value=never]:checked)) select {color:var(--focus);background-color:var(--tint)}
+
+  /* 40 slots and shared category controls */
+  & .slot-grid {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--slot-gap);padding:2px}
+  & .controls-grid {gap:4px}
+  & .controls-grid:not(.large) {
+    grid-template-columns:repeat(10,minmax(0,1fr));
+    & .slot {border-radius:6px}
+    & .slot-number {position:static;opacity:1;font-size:11px}
+    & :is(.is-control .slot-number,.slot-plus) {display:none}
+    & .slot:hover .slot-number {color:var(--focus)}
+  }
+  & .controls-grid.large {grid-template-columns:repeat(5,minmax(44px,1fr));overflow-x:auto}
+  & .slot-wrap {position:relative;min-width:0;aspect-ratio:1}
+  & button.slot {
+    width:100%;height:100%;padding:0;position:relative;
+    background:var(--empty);border:1px solid var(--line);border-radius:clamp(5px,.7cqw,9px);
+    display:grid;place-items:center;
+  }
+  & .slot img {width:72%;height:72%;position:absolute;max-width:31px;max-height:31px;filter:drop-shadow(0 2px 2px #0002)}
+  & .slot-plus {color:var(--dim);font-size:15px;opacity:.36}
+  & .slot-number {position:absolute;color:var(--dim);font:10px/1.2 "Segoe UI",sans-serif;left:4px;top:3px;opacity:0}
+  & .controls-grid .slot-number {opacity:.8}
+  & .controls-grid .slot-plus {opacity:.14}
+  & .has-item .slot, & .is-control .slot {cursor:grab;background:var(--cell);border-color:var(--edge);box-shadow:inset 0 1px #ffffff06}
+  & .is-control .slot {background:var(--wash);border-color:color-mix(in srgb,var(--focus) 31%,transparent)}
+  & .is-control .slot-number {color:var(--focus)}
+  & .slot:hover:not(:disabled) {z-index:1;border-color:var(--focus)}
+  & .slot:hover :is(.slot-number,.slot-plus) {opacity:1}
+  & :is(.current,.marked,.drag-over) .slot {
+    border-color:var(--focus);background:color-mix(in srgb,var(--focus) 18%,var(--cell));
+    box-shadow:0 0 0 1px var(--focus),0 2px 10px #7367f024;
+  }
+  & .slot-wrap .slot-check {
+    display:flex;position:absolute;top:-2px;right:-2px;z-index:2;
+    opacity:0;cursor:pointer;transition:opacity .12s;
+  }
+  & .slot-check input {width:15px;height:15px}
+  & .slot-wrap:is(:hover,:focus-within,.marked) .slot-check,& .checking .slot-check {opacity:1}
+  & .checking .has-item .slot {cursor:pointer}
+  @media (hover:none) { & .shop-stack:not(.checking) .slot-check {display:none} }
+  & .slot-wrap.drag-over .slot {border-style:dashed}
+  /* Inspector */
+  & .editor {display:block;min-height:0}
+  & .editor .section-head {position:sticky;top:0;z-index:2}
+  & .selected-product {padding:20px;gap:12px}
+  & .selected-icon {
+    display:grid;place-items:center;width:54px;height:54px;flex:none;
+    background:radial-gradient(ellipse at 50% 0%,var(--wash),var(--cell));
+    border:1px solid var(--edge);border-radius:13px;
+  }
+  & .selected-icon img {width:34px;height:34px;filter:drop-shadow(0 3px 3px #0003)}
+  & .selected-product h3 {font-size:15px;overflow-wrap:anywhere}
+  & .selected-product p {color:var(--dim);margin-top:3px;font-size:12px}
+  & .selected-product button {flex:none}
+  & .editor-body {padding:0 20px 20px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+  & .field {display:grid;gap:8px;min-width:0;color:var(--secondary);font-size:13px}
+  & .field :is(label,span) {font-size:13px}
+  & .field :is(input,select) {width:100%;height:38px;color:var(--ink);font-size:13px}
+  & .field [data-price-summary]{font-size:12px;color:var(--gold)}
+  & .price-fields,& .placement,& .condition-fields {display:grid;gap:7px;min-width:0}
+  & .price-fields {grid-template-columns:1.32fr repeat(3,1fr)}
+  & .price-fields label {position:relative;min-width:0}
+  & .price-fields input {appearance:textfield;padding:0 21px 0 9px}
+  & input[type=number]::-webkit-inner-spin-button {appearance:none}
+  & .price-fields span {position:absolute;right:8px;color:var(--gold);pointer-events:none;font-size:12px}
+  & .price-fields .coin-silver {color:var(--secondary)}
+  & .price-fields .coin-copper {color:#cd8c66}
+  & .price-fields .coin-platinum {color:var(--platinum);font-weight:600}
+  @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    @supports (background-clip:text) {
+      & .price-fields .coin-platinum {
+        background:linear-gradient(110deg,var(--platinum) 35%,var(--glint) 50%,var(--platinum) 65%) 100% 50% / 300% 100% no-repeat;
+        background-clip:text;
+        color:transparent;
+        animation:shopui-platinum-shine 8s linear infinite;
+      }
+    }
+  }
+  & .placement {grid-template-columns:minmax(0,1fr) 72px}
+  & .copy-section {border-top:1px solid var(--line);padding-top:16px}
+  & .copy-fields {display:flex;gap:10px;margin:12px 0}
+  & .copy-fields label {gap:5px}
+  & .copy-section p {margin-bottom:10px}
+  & .editor-actions {margin-top:2px}
+  & .editor-actions .primary {min-width:42%}
+  & .editor-actions .quiet {height:36px;border-color:transparent}
+  & .editor-empty {padding:clamp(40px,16vh,180px) 14px;text-align:center;color:var(--secondary)}
+  & .editor-empty .icon {width:38px;height:38px;color:var(--focus);stroke-width:1.3}
+  & .editor-empty h3 {margin:14px 0 5px;font-size:15px;color:var(--ink)}
+  & .batch-intro {padding:20px}
+  & .batch-intro p,& .field-note {color:var(--secondary);font-size:12px;margin-top:6px}
+  & .batch-row {padding:8px 0;border-top:1px solid var(--line)}
+  & .full-width {width:100%}
+
+  /* Dialogs */
+  & .overlay {
+    position:fixed;inset:0;z-index:1100;display:grid;place-items:center;
+    background:#080b158a;backdrop-filter:blur(6px);padding:14px;
+  }
+  & .modal {
+    display:flex;flex-direction:column;gap:18px;padding:22px;max-height:88dvh;
+    width:min(440px,calc(100vw - 28px));border-radius:18px;border:1px solid var(--edge);
+    background:var(--paper);box-shadow:0 25px 90px #06081650;
+  }
+  & .modal:has(.picker-grid) {width:min(780px,calc(100vw - 28px))}
+  & .modal-head h2 {font-size:18px}
+  & .modal-form {display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  & .modal-actions {justify-content:flex-end;flex-wrap:wrap;gap:8px}
+  & .picker-search {position:relative;display:flex;align-items:center}
+  & .picker-search .icon {position:absolute;left:14px}
+  & .picker-search input {width:100%;height:42px;padding-left:40px}
+  & .picker-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:2px}
+  & .picker-item {display:flex;height:102px;flex-direction:column;padding:10px 5px;gap:5px}
+  & .picker-item strong {max-width:100%;text-overflow:ellipsis;overflow:hidden;font-size:12px}
+  & .picker-item small {color:var(--secondary)}
+  & .toast {
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:1200;
+    background:var(--panel-top);color:var(--ink);max-width:90vw;border:1px solid var(--edge);
+    box-shadow:0 8px 30px #06081633;padding:12px 20px;border-radius:12px;
+  }
+}
+
+@container categories (min-width:249px) {
+  .shopui-page .shopui-root .controls-grid.large {grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+}
+@container categories (min-width:387px) {
+  .shopui-page .shopui-root .controls-grid.large {grid-template-columns:repeat(8,minmax(44px,1fr))}
+}
+@container categories (min-width:485px) {
+  .shopui-page .shopui-root .controls-grid.large {grid-template-columns:repeat(10,minmax(44px,1fr))}
+}
+@container shopui (min-width:1410px) {
+  .shopui-page .shopui-root .shop-workspace {grid-template-columns:1fr 590px minmax(350px,.9fr)}
+}
+@container shopui (max-width:1140px) {
+  .shopui-page .shopui-root {
+    & .page,& .shop-workspace {gap:10px}
+    & .shop-workspace {grid-template-columns:minmax(251px,1fr) minmax(0,1.6fr) minmax(265px,1fr)}
+    & .overview {gap:12px;padding:13px}
+    & .overview-settings {gap:10px}
+    & .overview-settings::before,& .total {display:none}
+    & .overview-actions {gap:8px}
+    & .save-state {padding-left:10px}
+    & .section-head {min-height:52px;padding:0 13px}
+    & .controls-body {padding:10px}
+    & .mapping-row {padding-right:3px;gap:2px}
+    & .mapping-row button.mapping {gap:8px;height:51px}
+    & .mapping-icon {width:34px;height:34px}
+    & .shop-stack {padding:0 12px 12px}
+    & .editor-body {padding:0 13px 14px;gap:14px}
+    & .selected-product {padding:16px 13px;gap:9px}
+    & .selected-icon {height:43px;width:43px}
+    & .selected-icon img {width:30px;height:30px}
+  }
+}
+@container shopui (max-width:975px) {
+  .shopui-page .shopui-root {
+    & .overview-settings {order:3;width:100%;gap:8px 18px}
+    & .shop-workspace {grid-template-columns:minmax(0,1fr)}
+    & .shop-workspace>.panel {grid-area:1 / 1;visibility:hidden;pointer-events:none}
+    & [data-pane=shops] .shops-panel, & [data-pane=controls] .controls-panel, & [data-pane=details] .editor {visibility:visible;pointer-events:auto}
+    & .pane-tabs {display:flex;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+    & .pane-tabs button {flex:1;height:32px;background:transparent;border:0;color:var(--secondary)}
+    & .pane-tabs button[aria-pressed=true] {background:var(--wash);color:var(--focus)}
+    & :is(.controls-body,.editor-body,.selected-product,.batch-intro) {width:100%;max-width:560px;margin-inline:auto}
+    & .shop-visibility {margin:5px 0 10px}
+    & .shop-card {padding:11px 0 14px}
+    & .shop-visibility select {max-width:48%}
+  }
+}
+@container shopui (max-width:540px) {
+  .shopui-page .shopui-root {
+    & .page {gap:8px}
+    & .overview {padding:11px;gap:10px;max-height:34%}
+    & .overview-actions,& .title-line {gap:6px}
+    & .title-line h1 {font-size:16px}
+    & .brand-mark {width:30px;height:30px;border-radius:9px}
+    & .brand-mark .icon {width:19px;height:19px}
+    & .overview-actions .primary {padding:0 9px;font-size:12px;height:32px}
+    & .overview-actions .icon-button {height:30px;width:30px}
+    & .overview-actions :is(.primary .icon,.toggle span),& .save-state {display:none}
+    & .overview:has(.unsaved) .primary::before {content:"";width:6px;height:6px;background:white;border-radius:50%}
+    & .overview-settings {gap:6px 12px}
+    & .setting-group {gap:6px}
+    & .setting-group :is(select,button) {font-size:12px;height:31px}
+    & .setting-group .summon-item {gap:5px;padding-inline:6px}
+    & .section-head {min-height:47px;padding-inline:10px}
+    & .section-head .row {gap:5px}
+    & .section-head .quiet {padding:0 7px}
+    & .section-head h2 {font-size:14px}
+    & .shop-visibility select {max-width:calc(50% - 6px)}
+    & .shop-visibility:has(select:nth-of-type(2),input)>span {display:none}
+    & .slot img {width:82%;height:82%}
+    & .shop-name {font-size:14px}
+    & .shop-stack {padding:0 10px 12px}
+    & .shop-visibility {gap:5px}
+    & .shop-visibility .icon {display:none}
+    & .picker-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    & .modal {padding:15px;gap:12px}
+  }
+}
+@media (max-height:840px) {
+  .shopui-page .shopui-root {
+    & .section-head {min-height:50px}
+    & .overview {padding-block:11px}
+    & .selected-product {padding-block:14px}
+    & .editor-body {gap:13px;padding-bottom:13px}
+    & .field {gap:6px}
+    & .field :is(input,select) {height:35px}
+    & .copy-section {padding-top:10px}
+    & .layout-label {margin:14px 2px 8px;padding-top:12px}
+    & .mapping-row button.mapping {height:50px}
+    & .control-mappings {gap:4px}
+  }
+}
+/* One 1.2-second sweep per cycle, with a quiet interval between sweeps. */
+@keyframes shopui-platinum-shine {
+  0%, 35% {background-position:100% 50%}
+  50%, 100% {background-position:0% 50%}
+}
+@media (prefers-reduced-motion:reduce) {
+  .shopui-page .shopui-root * {transition:none!important;scroll-behavior:auto!important}
+}

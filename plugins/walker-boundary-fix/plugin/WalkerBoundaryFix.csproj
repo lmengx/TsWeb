@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0</Version>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">../../../../../TsWeb/plugin/api</TsWebApiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="OTAPI" HintPath="$(TsWebApiDir)/OTAPI.dll" Private="false" />
+    <Reference Include="TerrariaServer" HintPath="$(TsWebApiDir)/TerrariaServer.dll" Private="false" />
+    <Reference Include="ModFramework" HintPath="$(TsWebApiDir)/ModFramework.dll" Private="false" />
+    <PackageReference Include="MonoMod.RuntimeDetour" Version="25.2.3" />
+  </ItemGroup>
+</Project>

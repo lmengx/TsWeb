@@ -1,0 +1,24 @@
+{
+  "name": "base",
+  "version": "2.13.4",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "基础功能：控制台（实时日志 + 命令下发）/ 玩家管理（属性查询 / JSON Patch 编辑 / 背包全量 / 管理操作）/ 组管理（组增删改查 + 权限增删）+ 玩家详情页扩展点（供其它插件挂载自定义区块）",
+  "releaseNotes": "封禁窗口可展开查看连带账号、公网 IP 和 UUID。封禁后踢出所有直接命中的在线连接，排除非公网 IP。修复从 2.13.2 热更新后，旧维度兼容接口拦截封禁预览的问题。请同步 Base.dll。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": true,
+    "publish": true,
+    "client": "./dist/index.js",
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "deploy": "all",
+    "clientApi": 2,
+    "styles": [
+      "./dist/style.css"
+    ],
+    "accessApi": 1
+  }
+}

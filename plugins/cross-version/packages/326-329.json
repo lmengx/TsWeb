@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "326-329",
+  "version": "1.0.0",
+  "serverVersion": "1.4.5.8",
+  "serverProtocol": 326,
+  "clientVersion": "1.4.6.1",
+  "clientProtocol": 329,
+  "codec": "modern329-v1",
+  "engineVersion": "0.1.0"
+}

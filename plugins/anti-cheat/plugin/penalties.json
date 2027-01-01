@@ -1,0 +1,196 @@
+[
+  {
+    "id": "item",
+    "name": "物品或弹幕违规",
+    "icon": "box",
+    "color": "#8174f7",
+    "builtin": true,
+    "levels": [
+      {
+        "start": 1,
+        "action": "警告",
+        "time": 60,
+        "loot": "没收",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 3,
+        "action": "封禁",
+        "time": 60,
+        "loot": "没收",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 4,
+        "action": "封禁",
+        "time": 1440,
+        "loot": "没收",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 5,
+        "action": "永久封禁",
+        "time": 60,
+        "loot": "没收",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      }
+    ],
+    "scope": "当前世界",
+    "period": "永久累计",
+    "days": 7,
+    "merge": 10,
+    "group": "",
+    "showCount": true,
+    "showNext": true,
+    "template": ""
+  },
+  {
+    "id": "severe",
+    "name": "严重违规",
+    "icon": "shieldBolt",
+    "color": "#ed536a",
+    "builtin": true,
+    "levels": [
+      {
+        "start": 1,
+        "action": "封禁",
+        "time": 60,
+        "loot": "跟随全局",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 2,
+        "action": "封禁",
+        "time": 1440,
+        "loot": "跟随全局",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 3,
+        "action": "封禁",
+        "time": 10080,
+        "loot": "跟随全局",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 4,
+        "action": "永久封禁",
+        "time": 60,
+        "loot": "跟随全局",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      }
+    ],
+    "scope": "当前世界",
+    "period": "永久累计",
+    "days": 7,
+    "merge": 10,
+    "group": "",
+    "showCount": true,
+    "showNext": true,
+    "template": ""
+  },
+  {
+    "id": "friendly",
+    "name": "友好提醒",
+    "icon": "message",
+    "color": "#13af8c",
+    "builtin": true,
+    "levels": [
+      {
+        "start": 1,
+        "action": "警告",
+        "time": 60,
+        "loot": "跟随全局",
+        "announce": false,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 4,
+        "action": "警告",
+        "time": 60,
+        "loot": "跟随全局",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 6,
+        "action": "踢出",
+        "time": 60,
+        "loot": "跟随全局",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 10,
+        "action": "封禁",
+        "time": 60,
+        "loot": "跟随全局",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      }
+    ],
+    "scope": "当前世界",
+    "period": "永久累计",
+    "days": 7,
+    "merge": 10,
+    "group": "",
+    "showCount": true,
+    "showNext": true,
+    "template": ""
+  },
+  {
+    "id": "broadcast",
+    "name": "广播盒违规",
+    "icon": "command",
+    "color": "#eca223",
+    "builtin": false,
+    "levels": [
+      {
+        "start": 1,
+        "action": "警告",
+        "time": 60,
+        "loot": "不没收",
+        "announce": false,
+        "whisper": true,
+        "command": ""
+      },
+      {
+        "start": 3,
+        "action": "踢出",
+        "time": 60,
+        "loot": "不没收",
+        "announce": true,
+        "whisper": true,
+        "command": ""
+      }
+    ],
+    "scope": "当前世界",
+    "period": "永久累计",
+    "days": 7,
+    "merge": 10,
+    "group": "",
+    "showCount": true,
+    "showNext": true,
+    "template": ""
+  }
+]

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>TsWeb.LocalHotload.Bootstrap</AssemblyName>
+    <RootNamespace>TsWeb.LocalHotload.Bootstrap</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- 由原生桥从已运行的 CoreCLR 内解析 Entry.Enter，因此只作库使用，不产出 apphost。 -->
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Entry.cs" />
+    <Compile Include="Properties/AssemblyInfo.cs" />
+    <Compile Include="../shared/Request.cs" Link="Request.cs" />
+  </ItemGroup>
+
+</Project>

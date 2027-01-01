@@ -1,0 +1,182 @@
+[
+  {
+    "seed": "monochrome",
+    "name": "画面黑白化",
+    "group": "视觉"
+  },
+  {
+    "seed": "negative infinity",
+    "name": "画面负片化",
+    "group": "视觉"
+  },
+  {
+    "seed": "invisible plane",
+    "name": "隐形世界",
+    "group": "视觉"
+  },
+  {
+    "seed": "xray vision",
+    "name": "全亮世界/透视",
+    "group": "视觉"
+  },
+  {
+    "seed": "mole people",
+    "name": "无地表",
+    "group": "地形"
+  },
+  {
+    "seed": "save the rainforest",
+    "name": "更多生命树",
+    "group": "地形"
+  },
+  {
+    "seed": "the carebears movie",
+    "name": "更多浮空岛",
+    "group": "地形"
+  },
+  {
+    "seed": "i am error",
+    "name": "错误世界",
+    "group": "地形"
+  },
+  {
+    "seed": "night of the living dead",
+    "name": "活死人之夜",
+    "group": "挑战"
+  },
+  {
+    "seed": "such great heights",
+    "name": "太空高度地表",
+    "group": "地形"
+  },
+  {
+    "seed": "bring a towel",
+    "name": "永恒之雨",
+    "group": "环境"
+  },
+  {
+    "seed": "abandoned manors",
+    "name": "更大的废弃房屋",
+    "group": "建筑"
+  },
+  {
+    "seed": "how did i get here",
+    "name": "随机出生点",
+    "group": "挑战"
+  },
+  {
+    "seed": "beam me up",
+    "name": "添加传送机",
+    "group": "建筑"
+  },
+  {
+    "seed": "too easy",
+    "name": "困难模式开局",
+    "group": "挑战"
+  },
+  {
+    "seed": "fishmox",
+    "name": "无感染模式",
+    "group": "环境"
+  },
+  {
+    "seed": "does that sparkle",
+    "name": "地表神圣",
+    "group": "环境"
+  },
+  {
+    "seed": "purify this",
+    "name": "感染世界",
+    "group": "环境"
+  },
+  {
+    "seed": "toadstool",
+    "name": "蘑菇世界",
+    "group": "环境"
+  },
+  {
+    "seed": "sandy britches",
+    "name": "全沙漠地表",
+    "group": "环境"
+  },
+  {
+    "seed": "truck stop",
+    "name": "便便世界",
+    "group": "环境"
+  },
+  {
+    "seed": "arachnophobia",
+    "name": "蜘蛛恐惧症",
+    "group": "挑战"
+  },
+  {
+    "seed": "more traps please",
+    "name": "关闭陷阱",
+    "group": "挑战"
+  },
+  {
+    "seed": "rainbow road",
+    "name": "彩虹之路",
+    "group": "视觉"
+  },
+  {
+    "seed": "jagged rocks",
+    "name": "崎岖岩石",
+    "group": "地形"
+  },
+  {
+    "seed": "planetoids",
+    "name": "小行星",
+    "group": "地形"
+  },
+  {
+    "seed": "waterpark",
+    "name": "水上乐园",
+    "group": "环境"
+  },
+  {
+    "seed": "we don't even test for that",
+    "name": "箱子内有传送枪",
+    "group": "建筑"
+  },
+  {
+    "seed": "winter is coming",
+    "name": "凛冬将至",
+    "group": "环境"
+  },
+  {
+    "seed": "pumpkin season",
+    "name": "南瓜季",
+    "group": "环境"
+  },
+  {
+    "seed": "hocus pocus",
+    "name": "无尽五号节",
+    "group": "环境"
+  },
+  {
+    "seed": "jingle all the way",
+    "name": "无尽圣诞节",
+    "group": "环境"
+  },
+  {
+    "seed": "what a horrible night to have a curse",
+    "name": "恶魔城诅咒",
+    "group": "挑战"
+  },
+  {
+    "seed": "royale with cheese",
+    "name": "大逃杀/团队出生点",
+    "group": "挑战"
+  },
+  {
+    "seed": "double daring dangers",
+    "name": "双地牢",
+    "group": "建筑"
+  },
+  {
+    "seed": "dual dungeons",
+    "name": "双地牢",
+    "group": "建筑"
+  }
+]

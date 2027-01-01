@@ -1,0 +1,13 @@
+{
+  "listenPort": 7777,
+  "maxPlayers": 0,
+  "publicGame": false,
+  "controlPort": 7878,
+  "fallbackId": "hall",
+  "worlds": [
+    { "id": "hall", "directory": "./servers/hall", "name": "主城", "game": 7781, "rest": 7881, "group": "" },
+    { "id": "a", "directory": "./servers/a", "name": "共享一服", "game": 7782, "rest": 7882, "group": "shared" },
+    { "id": "b", "directory": "./servers/b", "name": "共享二服", "game": 7783, "rest": 7883, "group": "shared" },
+    { "id": "solo", "directory": "./servers/solo", "name": "独立世界", "game": 7784, "rest": 7884, "sscMode": "local", "group": "" }
+  ]
+}

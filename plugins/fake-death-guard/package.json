@@ -1,0 +1,15 @@
+{
+  "name": "fake-death-guard",
+  "displayName": "假死防护",
+  "version": "1.0.1",
+  "type": "module",
+  "private": true,
+  "main": "index.js",
+  "description": "结合死亡回城事件与持续状态检查，识别人物存活却不能同步移动的异常，支持按账号定向恢复。",
+  "releaseNotes": "修复加载前已假死、缺少死亡事件、回城延迟及保存设置时的漏检。新增状态巡检、检测来源和未复活原因，保留原有模式与账号范围。",
+  "tsweb": {
+    "autoload": true, "bundled": false, "accessApi": 1, "clientApi": 2,
+    "client": "./dist/index.js", "styles": ["./dist/style.css"],
+    "dll": ["./plugin/FakeDeathGuard.dll"], "deploy": "ask", "tags": ["漏洞修复"]
+  }
+}

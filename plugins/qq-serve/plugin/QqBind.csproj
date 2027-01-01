@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">../../../../TsWeb/plugin/api</TsWebApiDir>
+    <TsWebApiDir Condition="!Exists('$(TsWebApiDir)/TShockAPI.dll')">../../../../../TsWeb/plugin/api</TsWebApiDir>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>QqBind</AssemblyName>
+    <Version>2.6.3</Version>
+    <RootNamespace>TsWebQqBind</RootNamespace>
+    <!--
+      产物直接落在 plugin/ 下（不建 bin/Release/net9.0 子目录），原因：
+      宿主收集待下发 DLL 时**只支持单层 glob**（src/registry.js:688-716），
+      package.json 里写 "plugin/bin/.../QqBind.dll" 这类嵌套路径在 Node 20 上会直接下发失败。
+      故 package.json 声明 "./plugin/*.dll"，构建产物就放在同一层。
+    -->
+    <OutputPath>.</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../../shared/LoginProviders.cs" Link="LoginProviders.cs" />
+    <Compile Include="../../../shared/DimensionAccountDirectory.cs" Link="DimensionAccountDirectory.cs" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!--
+    服务器同版 API（../../../../TsWeb/plugin/api，相对本 csproj 所在 plugin/ 目录）。
+    Private=false 是**必须**的：否则这 5 个程序集会被复制进 plugin/，
+    而 package.json 的 "./plugin/*.dll" 会把它们**全部下发到每台游戏服**（含 27MB 的 OTAPI.dll）。
+    游戏服上本就有这些程序集，插件只需引用、绝不能随身携带。
+  -->
+  <ItemGroup>
+    <Reference Include="TShockAPI">
+      <HintPath>$(TsWebApiDir)\TShockAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OTAPI">
+      <HintPath>$(TsWebApiDir)\OTAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TerrariaServer">
+      <HintPath>$(TsWebApiDir)\TerrariaServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HttpServer">
+      <HintPath>$(TsWebApiDir)\HttpServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ModFramework">
+      <HintPath>$(TsWebApiDir)\ModFramework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

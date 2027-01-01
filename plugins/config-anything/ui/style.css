@@ -1,0 +1,113 @@
+.ca-page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: auto;
+  color: var(--text);
+}
+.ca-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ca-toolbar h2 {
+  margin-right: auto;
+}
+.ca-page :is(.ca-toolbar > button, .ca-panel > button, .ca-candidates > button),
+.ca-page > input,
+.ca-panel > label > input,
+.ca-panel > label > textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.ca-page
+  :is(.ca-toolbar > button, .ca-panel > button, .ca-candidates > button) {
+  cursor: pointer;
+}
+.ca-page
+  :is(
+    .ca-toolbar > button,
+    .ca-panel > button,
+    .ca-candidates > button
+  ):disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ca-page
+  :is(
+    .ca-toolbar > button,
+    .ca-panel > button,
+    .ca-candidates > button
+  ):hover:enabled,
+.ca-page
+  :is(
+    .ca-toolbar > button,
+    .ca-panel > button,
+    .ca-candidates > button
+  ).chosen {
+  border-color: var(--accent);
+}
+.ca-page > input,
+.ca-panel > label > input,
+.ca-panel > label > textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
+.ca-panel > label {
+  display: block;
+  margin: 12px 0;
+}
+.ca-panel > label > input,
+.ca-panel > label > textarea {
+  margin-top: 6px;
+}
+.ca-panel {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 14px;
+  background: var(--surface);
+}
+.ca-muted {
+  color: var(--muted);
+}
+.ca-error {
+  color: var(--danger);
+}
+.ca-candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 300px;
+  overflow: auto;
+}
+.ca-candidates button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ca-match {
+  color: var(--accent);
+  font-weight: 700;
+}
+.ca-page .fm-text-editor {
+  min-height: 400px;
+}
+.ca-page code {
+  overflow-wrap: anywhere;
+}
+.ca-selection {
+  border-color: var(--accent);
+}
+@media (max-width: 600px) {
+  .ca-page {
+    padding: 12px;
+  }
+  .ca-toolbar {
+    gap: 8px;
+  }
+}

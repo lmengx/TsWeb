@@ -1,0 +1,15 @@
+{
+  "name": "qq-render",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "通用图片渲染引擎：插件自定义模板注册、SVG/PNG 转换、并发限制与生命周期清理，不含业务模板。",
+  "releaseNotes": "拆出所有业务模板，提供 registerTemplate/render/rasterize 通用接口；不再依赖 QQ 服务，支持任意插件按需接入和独立热更新。",
+  "tsweb": {
+    "autoload": false,
+    "bundled": false,
+    "accessApi": 1,
+    "tags": ["QQ管理"]
+  }
+}

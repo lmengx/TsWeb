@@ -1,0 +1,22 @@
+{
+  "name": "dimensions-v2",
+  "version": "2.0.6",
+  "private": true,
+  "description": "维度 2.0 独立服务，支持独立与共享 SSC、在线切服和业务热重载。与维度 1.x 互斥。",
+  "releaseNotes": "支持 Base 查询全部已登记 UUID。发现待处理交档时暂存新版，保留现有连接。2.0.4 业务未切换时，拥有维度管理和相应子服权限的管理员可配合 Base 2.13.2 使用设备查询与封禁。常驻组件不一致须安排维护，勿覆盖 1.x 数据。",
+  "type": "module",
+  "main": "index.js",
+  "tsweb": {
+    "tags": [
+      "机制拓展"
+    ],
+    "autoload": true,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "bundled": false,
+    "accessApi": 1
+  }
+}

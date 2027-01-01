@@ -1,0 +1,1229 @@
+{
+  "启用": false,
+  "伤害上限": 20000,
+  "伤害处理方式": "ban",
+  "伤害封禁分钟": 0,
+  "限制列表": [
+    {
+      "进度": "始终生效",
+      "限制弹幕": [
+        {
+          "id": 108,
+          "method": "ban"
+        },
+        {
+          "id": 164,
+          "method": "ban"
+        },
+        {
+          "id": 857,
+          "method": "ban"
+        },
+        {
+          "id": 136,
+          "method": "kick"
+        },
+        {
+          "id": 137,
+          "method": "kick"
+        },
+        {
+          "id": 138,
+          "method": "kick"
+        },
+        {
+          "id": 142,
+          "method": "kick"
+        },
+        {
+          "id": 143,
+          "method": "kick"
+        },
+        {
+          "id": 144,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "史莱姆王",
+      "限制弹幕": [
+        {
+          "id": 396,
+          "method": "kick"
+        },
+        {
+          "id": 406,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "克苏鲁之脑",
+      "限制弹幕": [
+        {
+          "id": 565,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "蜂后",
+      "限制弹幕": [
+        {
+          "id": 183,
+          "method": "kick"
+        },
+        {
+          "id": 469,
+          "method": "kick"
+        },
+        {
+          "id": 373,
+          "method": "kick"
+        },
+        {
+          "id": 374,
+          "method": "kick"
+        },
+        {
+          "id": 999,
+          "method": "kick"
+        },
+        {
+          "id": 566,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "巨鹿",
+      "限制弹幕": [
+        {
+          "id": 968,
+          "method": "kick"
+        },
+        {
+          "id": 969,
+          "method": "kick"
+        },
+        {
+          "id": 966,
+          "method": "kick"
+        },
+        {
+          "id": 967,
+          "method": "kick"
+        },
+        {
+          "id": 964,
+          "method": "kick"
+        },
+        {
+          "id": 960,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "骷髅王",
+      "限制弹幕": [
+        {
+          "id": 256,
+          "method": "kick"
+        },
+        {
+          "id": 837,
+          "method": "kick"
+        },
+        {
+          "id": 532,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "血肉墙",
+      "限制弹幕": [
+        {
+          "id": 88,
+          "method": "kick"
+        },
+        {
+          "id": 913,
+          "method": "kick"
+        },
+        {
+          "id": 918,
+          "method": "kick"
+        },
+        {
+          "id": 97,
+          "method": "kick"
+        },
+        {
+          "id": 59,
+          "method": "kick"
+        },
+        {
+          "id": 57,
+          "method": "kick"
+        },
+        {
+          "id": 212,
+          "method": "kick"
+        },
+        {
+          "id": 213,
+          "method": "kick"
+        },
+        {
+          "id": 214,
+          "method": "kick"
+        },
+        {
+          "id": 64,
+          "method": "kick"
+        },
+        {
+          "id": 60,
+          "method": "kick"
+        },
+        {
+          "id": 58,
+          "method": "kick"
+        },
+        {
+          "id": 215,
+          "method": "kick"
+        },
+        {
+          "id": 216,
+          "method": "kick"
+        },
+        {
+          "id": 217,
+          "method": "kick"
+        },
+        {
+          "id": 221,
+          "method": "kick"
+        },
+        {
+          "id": 66,
+          "method": "kick"
+        },
+        {
+          "id": 62,
+          "method": "kick"
+        },
+        {
+          "id": 61,
+          "method": "kick"
+        },
+        {
+          "id": 218,
+          "method": "kick"
+        },
+        {
+          "id": 219,
+          "method": "kick"
+        },
+        {
+          "id": 220,
+          "method": "kick"
+        },
+        {
+          "id": 908,
+          "method": "kick"
+        },
+        {
+          "id": 89,
+          "method": "kick"
+        },
+        {
+          "id": 90,
+          "method": "kick"
+        },
+        {
+          "id": 145,
+          "method": "kick"
+        },
+        {
+          "id": 146,
+          "method": "kick"
+        },
+        {
+          "id": 147,
+          "method": "kick"
+        },
+        {
+          "id": 149,
+          "method": "kick"
+        },
+        {
+          "id": 148,
+          "method": "kick"
+        },
+        {
+          "id": 1015,
+          "method": "kick"
+        },
+        {
+          "id": 1016,
+          "method": "kick"
+        },
+        {
+          "id": 1017,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "史莱姆皇后",
+      "限制弹幕": [
+        {
+          "id": 864,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 935,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 937,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 936,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "任意三王",
+      "限制弹幕": [
+        {
+          "id": 982,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 105,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 879,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 728,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 729,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 847,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "毁灭者",
+      "限制弹幕": [
+        {
+          "id": 106,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "双子魔眼",
+      "限制弹幕": [
+        {
+          "id": 79,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 76,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 77,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 78,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 387,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 388,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 389,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "机械骷髅王",
+      "限制弹幕": [
+        {
+          "id": 562,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 85,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "全部三王",
+      "限制弹幕": [
+        {
+          "id": 107,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 973,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 157,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 983,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 591,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1126,
+          "method": "kick"
+        },
+        {
+          "id": 1129,
+          "method": "kick"
+        },
+        {
+          "id": 1128,
+          "method": "kick"
+        },
+        {
+          "id": 1127,
+          "method": "kick"
+        },
+        {
+          "id": 222,
+          "method": "kick"
+        },
+        {
+          "id": 228,
+          "method": "kick"
+        },
+        {
+          "id": 207,
+          "method": "kick"
+        },
+        {
+          "id": 225,
+          "method": "kick"
+        },
+        {
+          "id": 223,
+          "method": "kick"
+        },
+        {
+          "id": 252,
+          "method": "kick"
+        },
+        {
+          "id": 224,
+          "method": "kick"
+        },
+        {
+          "id": 226,
+          "method": "kick"
+        },
+        {
+          "id": 227,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "世纪之花",
+      "限制弹幕": [
+        {
+          "id": 483,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 484,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 247,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 248,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 133,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 139,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 777,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 781,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 794,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 797,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 800,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 785,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 788,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 791,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 189,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 150,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 151,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 152,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 206,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 191,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 192,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 193,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 194,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 195,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1032,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1038,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 984,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 985,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 132,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 250,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 251,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 304,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 305,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 298,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 356,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 997,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 321,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 849,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 916,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 338,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 339,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 340,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 341,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 803,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 804,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 808,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 809,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 810,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 805,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 806,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 807,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 487,
+          "method": "kick"
+        },
+        {
+          "id": 567,
+          "method": "kick"
+        },
+        {
+          "id": 568,
+          "method": "kick"
+        },
+        {
+          "id": 569,
+          "method": "kick"
+        },
+        {
+          "id": 570,
+          "method": "kick"
+        },
+        {
+          "id": 571,
+          "method": "kick"
+        },
+        {
+          "id": 302,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "石巨人",
+      "限制弹幕": [
+        {
+          "id": 262,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 182,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 246,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 249,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 260,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 261,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 684,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 707,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 708,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 709,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 710,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 711,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "猪龙鱼公爵",
+      "限制弹幕": [
+        {
+          "id": 1058,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 404,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 405,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 409,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 410,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 407,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 408,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1033,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "光之女皇",
+      "限制弹幕": [
+        {
+          "id": 927,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 931,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 932,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 856,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 946,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 915,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "拜月教教徒",
+      "限制弹幕": [
+        {
+          "id": 646,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 647,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 648,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 649,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 611,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 612,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 636,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 953,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 615,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 616,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 630,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 631,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 617,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 618,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 620,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 634,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 635,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 613,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 614,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 625,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 626,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 627,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 628,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1034,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1039,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "月亮领主",
+      "限制弹幕": [
+        {
+          "id": 933,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 503,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 502,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 603,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 604,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 714,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 715,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 716,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 717,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 718,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 633,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 632,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 645,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 641,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 642,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 643,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 644,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1035,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1045,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 600,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 601,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 602,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 650,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 453,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 608,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 623,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 432,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 428,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 430,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 609,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 638,
+          "method": "kick"
+        },
+        {
+          "id": 639,
+          "method": "kick"
+        },
+        {
+          "id": 640,
+          "method": "kick"
+        },
+        {
+          "id": 610,
+          "method": "ban"
+        }
+      ]
+    }
+  ]
+}

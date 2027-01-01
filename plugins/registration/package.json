@@ -1,0 +1,25 @@
+{
+  "name": "registration",
+  "version": "2.0.9",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "注册登录控制：默认注册、自动注册与白名单准入，QQ 角色由 QQ 插件验证",
+  "releaseNotes": "为 Base 2.6.0 提供真实注册策略、验证阶段及一次性登录接口。进服前管理员放行后，当前连接两分钟内下一次任意密码可登录，消费时重新检查封禁、重复登录和登录钩子；断线、重连、到期或重新验证立即失效，不改密码、不写入受信 UUID。保留普通密码和 SSC 存档同步流程，需同步加载新版游戏端 DLL。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  }
+}

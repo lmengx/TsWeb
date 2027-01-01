@@ -1,119 +1,89 @@
-# TSWeb
+# TSWeb · Cordis + Vue 3
 
-**使用 Cordis + Vue 版面板？** 如果游戏服装有 `TsWebHost.dll`，请先看 [Cordis 运维手册](docs/ops/README.md) 和 [组件版本快照](docs/ops/components.md)。向维护人员或 AI 助手求助时，可附上手册里的脱敏现场摘要。
+TSWeb 是面向 Terraria 服主的 TShock 多服务器管理面板。你可以在浏览器里切换服务器、查看在线情况、管理玩家和权限、发送控制台命令。备份、地图历史和反作弊等功能由插件提供，能否使用取决于当前安装的插件、目标服务器和账号授权。
 
-当前主线的面板源码仍采用旧架构。Cordis 源码正在分批整理，以下旧版目录、接口和安装方式仅适用于使用 `TSWeb.dll` 的旧版。参阅 [两种架构的识别方法](AGENTS.md)。
+**正在排查一台已部署的面板？** 先看[运维指南](docs/ops/README.md)，核对接收端、面板、实际投放的 Web 前端和相关插件版本。当前页面对应 Cordis 开发源码，包含可能尚未发行的改动。使用 `TSWeb.dll` 和 `plugin/Main.cs` 的旧版请查阅 [legacy/monolith](https://github.com/lmengx/TsWeb/tree/legacy/monolith)。
 
-## 旧版项目文档
+## 从哪里开始
 
-TSWeb 是面向 **Terraria（泰拉瑞亚）** 服务器的综合管理与工具平台，由两个大模块组成：
+| 目标 | 入口 |
+| --- | --- |
+| 了解浏览器、面板和游戏服之间的关系 | [架构与请求路径](docs/architecture/overview.md) |
+| 比较开发源码、发行包与已部署版本 | [迁移范围](docs/migration.md) · [发行快照](docs/ops/components.md) |
+| 开发和测试插件 | [开发约定](AGENTS.md) · [Base 插件](plugins/base/) |
+| 查找登录、切服和插件页面 | [Vue 入口](client/main.js) · [前端宿主](client/host.js) · [总览](client/views/Overview.vue) |
+| 查找后端启动和插件生命周期 | [宿主入口](src/index.js) · [加载器](src/loader.js) · [插件登记](src/registry.js) |
+| 追踪游戏服插件下发 | [同步逻辑](src/plugin-sync.js) · [TsWebHost 接收端](plugins/tsweb-host/) |
 
-| 模块 | 定位 |
-|------|------|
-| **TSWeb 模块** | 基于 TShock 插件的网页管理工具，提供最强大的面板管理体验，内置白名单、房屋插件、QQ 机器人、跨服传送、自动备份、表情指令、Boss 管理、物品/弹幕反作弊、风控宵禁 |
-| **Mod 移植模块** | 将 tModLoader 生态的 mod 以注入 DLL 形式原版移植到 Terraria 1.4.5.8 客户端，提供合成表（RecipeBrowser）、Hero 等工具 |
+## 在独立环境启动开发面板
 
-AI 开发规范见 [AGENTS.md](AGENTS.md)。
+使用新的源码检出目录。建议使用 Node.js 24 和随附的 npm。根项目声明的最低 Node.js 版本为 20.9。安装时保留可选依赖，以便加载当前平台的 `sharp` 原生模块。在仓库根目录执行下列命令。
 
----
-
-## 一、TSWeb 模块
-
-三层架构：**TShock 插件（C#）** 负责游戏内逻辑与 REST 接口，**Node.js 后端** 负责多服聚合与 Web 服务，**Vue 3 前端** 提供管理面板。
-
-```
-plugin/    TShock 插件（TSWeb.dll，net9.0）—— 游戏内逻辑 + /data/* REST 路由
-backend/   Node.js + Express —— 多服注册表、JWT 鉴权、webhook、SSE、QQ 机器人
-frontend/  Vue 3 + Vite —— 管理面板（console 视图 + 设置页）
+```sh
+npm ci
+npm run build:client
 ```
 
-### 1.1 功能模块总览
+构建会将宿主页、共享 SDK 和浏览器运行时写到 `plugins/web/public/`，并将各插件的 `ui/` 编译到对应的 `dist/`。只构建单个插件时可执行 `node scripts/build-client.mjs base`。
 
-| 功能 | 插件模块 | 后端/前端 | 说明 |
-|------|----------|-----------|------|
-| **进服策略** | `RegisterAndAccess`、`UnverifiedManager` | `unverifiedRoutes` / `UnverifiedDetail.vue` | 动态配置，可随时切换白名单/自动注册 |
-| **物品/弹幕反作弊** | `AntiCheat` | `ItemDetection` / `ProjDetection`  | 违禁物品/弹幕检测、全服扫描 |
-| **反恶性bug** | `ParticleGuard` / `BugFixes`  || 闪电防护、反恶性 bug（登录/宝箱/召唤物限制） |
-| **房屋插件** | `HouseCore` / `HouseApi`（原 plugin-son/House 并入） | `houseApi.js` / `HouseManagementView.vue` | 圈地建房、屋主自定义传送点以及自主权限，一键导入导出 |
-| **QQ 机器人** | `QQ.cs` / `AccountSync` | `botRoutes` / `qqAccountService` / `QQConfigView.vue` | QQ 绑定账号、查询玩家数据、绑定流程、多服时长聚合 |
-| **跨服传送** | `CrossTransfer`（Unused15 自定义包通道 + Auth 密钥 + 前置握手） | `crossTransferRoutes` / `CrossTransferView.vue` | 多服间玩家传送，前端可配置、连通性探测 |
-| **自动备份** | `AutoBackup` | `BackupSettingsView.vue` | 地图 + sqlite 压缩包备份，可选 webhook 推送后端 |
-| **Boss 管理** | `BossLimit` / `BossConfigManager` / `BossProgress` | `BossLimitSettingsView.vue` / `ProgressView.vue` | 召唤限制（单个/全部 Boss 手动允许、禁止或按原规则，含人数与时间锁）与防逃课（死亡幽灵、晚入补偿）分为两页签，默认召唤限制；操作记入日志，全部操作只记一条 |
-| **风控宵禁** | `RiskControl` / `Curfew` | `RiskControlSettingsView.vue` / `CurfewSettingsView.vue` | 实时风控（进服/发言/命令拦截、一键踢出）、宵禁（条目化排期 + 豁免组） |
-| **自动任务** | `TaskScheduler` | `tasksApi.js` / `TasksView.vue` | 条件触发（在线人数/Boss 击败/指定玩家）+ 顺序/并发执行 + 执行日志 |
-| 表情指令 | `EmoteCommandManager` | `EmoteCommandView.vue` | 玩家发表情时执行指定指令 |
-| 玩家管理 | `GetPlayerInv` / `QueryUsers` / `PlayerStats` / `QueryPwd` / `ClearCharacter` | `PlayersView.vue` / `UserDetailView.vue` / `InventoryViewer.vue` | 背包查看/编辑、玩家查询、统计、重复 IP、查密码、清角色 |
-| 用户组管理 | `GroupOP` | `GroupsView.vue` / `GroupManager.vue` | 组列表/详情/创建/删除/更新/权限增删 |
-| 在线统计 | `OnlineData` | `onlineRoutes` / `OnlineStatsView.vue` | 小时在线、排行榜、玩家日历、全服时长聚合 |
-| 文件管理 | `FileManager` | `fileRoutes` / `FileManagerView.vue` | 服务器文件读写/列目录/目录树/上传删除 |
-| 服务器信息面板 | `StatusPanel` | `StatusPanelSettingsView.vue` | 客户端固定屏幕位置持久文本框，前端可配置 |
-| 世界修改器 | `WorldModify` | `worldModifyRoutes` / `worldModifyApi.js` | 修改种子特性，修改boss击败状态 |
-| 个人独立权限 | `PersonalPermissionManager` | `permissionRoutes` / `PermissionView.vue` | 快速/批量签发权限，到期自动失效，多维排序查看 |
-| 跨服聊天 | `CrossChat` | `crossChatService` | 本地聊天取消名字转义 + 跨服转发接收 |
-| 权限提升 | `PromotionManager` | `PromotionConfigView.vue` | 玩家自助权限提升（按配置） |
-| 审计日志 | — | `auditRoutes` / `auditLogger` / `AuditView.vue` | 后端操作审计记录 |
-| 投票系统 | — | `voteRoutes` / `VoteView.vue` | 服务器投票功能，对接qq |
-| 日志/控制台 | `SSELogger` / `WebRestServer` | `ConsoleTerminal.vue` / `logBroadcast` | 现代 REST 监听（替换旧 HttpServer）、实时日志流、控制台命令 |
+以下示例使用 PowerShell。请先限制测试端口只能从本机访问，确认使用独立数据目录，避免接入生产服。宿主没有将监听地址限定在回环接口。
 
-### 1.2 技术栈
-
-| 层 | 技术 |
-|----|------|
-| 插件层 | C# / .NET 9；TShockAPI 6.x、OTAPI、TerrariaServer API、HttpServer、ModFramework；Newtonsoft.Json 13、Microsoft.Data.Sqlite 9、MonoMod.RuntimeDetour |
-| 后端 | Node.js + Express 5（ESM）；jsonwebtoken（JWT）、bcrypt（密码哈希）、cors、iconv-lite（GBK 解码）、node-forge；多服注册表 + x-server-id 请求级上下文（AsyncLocalStorage）；SSE 长连接 / 日志轮询 / webhook（HMAC 签名）；pnpm 包管理 |
-| 前端 | Vue 3 + Vite 6；vue-router 5；marked（Markdown 渲染）；无第三方 UI 框架，自研组件（AppSelect、Loading、Modal 等） |
-
----
-
-## 二、Mod 移植模块
-
-位于 `ModTransplant/`（另有合并仓库 `mods-merged/`）。目标为 **Terraria 1.4.5.8 原版客户端**（非 tModLoader），以注入 DLL + 启动批处理方式运行，不改客户端任何文件，卸载即删除 DLL、零残留。核心项目：
-
-| 项目 | 说明 |
-|------|------|
-| **RecipeBrowser** | 合成表浏览器——tModLoader Recipe Browser 的原版移植：配方浏览/搜索、物品图鉴、生物图鉴、掉落查询、收藏配方追踪、联动游戏内合成栏（Insert 打开、鼠标中键查询） |
-| **Hero** | HEROsMod 仿制的客户端工具：物品浏览器、无限延申、自由/锁定镜头、清除生物、刷怪、Buff、上帝模式、全图点亮、地图右键传送、像素画等 |
-| **ModLoader** | 注入式 Mod 加载器——为原版客户端加载 mod（TsWebModApi 契约） |
-| WebView2PoC | WebView2 注入技术验证项目 |
-
-### 2.1 技术栈
-
-| 项 | 技术 |
-|----|------|
-| 语言/框架 | C# / .NET Framework 4.8（net48） |
-| 运行时补丁 | Harmony（0Harmony） |
-| 依赖内嵌 | Costura.Fody（单文件内嵌依赖） |
-| 注入方式 | AppDomainManager 注入 + 启动批处理（`*_start.bat`），零残留卸载 |
-| 构建 | MSBuild 2022，各子项目独立脚本（`build_hero.ps1` / `build_rb.ps1` / `build_modloader.ps1`） |
-
----
-
-## 三、技术栈总览
-
-| 领域 | 技术 |
-|------|------|
-| 服务器插件 | C# / .NET 9 / TShockAPI / OTAPI |
-| 客户端注入 | C# / .NET Framework 4.8 / Harmony / Costura.Fody |
-| 后端 | Node.js / Express 5 / JWT / bcrypt / SSE |
-| 前端 | Vue 3 / Vite 6 / vue-router / marked |
-| 数据库 | SQLite（Microsoft.Data.Sqlite，插件侧）+ 后端 JSON 文件存储 |
-| 包管理 | pnpm（backend/frontend） |
-| 构建 | MSBuild 2022（插件与客户端注入项目） |
-
----
-
-## 四、目录结构
-
+```powershell
+$env:TSWEB_PLUGINS_DIR = Join-Path $PWD 'plugins'
+$env:TSWEB_DATA_DIR = Join-Path $PWD 'data'
+$env:TSWEB_INCOMING_DIR = Join-Path $PWD 'incoming'
+$env:TSWEB_PORT = '3100'
+npm start
 ```
-plugin/             TSWeb 插件源码（TShock 插件，约 60 个模块，入口 plugin/Main.cs）
-backend/            Node.js 后端（routes/ 路由、services/ 服务、controllers/、middlewares/）
-frontend/           Vue 3 前端（views/ 视图、components/ 组件、utils/ 工具）
-plugin-son/         独立/并入前的子插件（House、shopui、ConnectionGuard、PacketCatch 等）
-ModTransplant/      客户端注入工具（Hero、RecipeBrowser、ModLoader、QTRHacker、整合）
-mods-merged/        客户端注入工具合并仓库（git subtree 形式，含完整历史）
-参考源码/           TShock 框架源码、插件参考库、开源插件、反编译资料（本地查阅，禁止联网搜索源码）
-scripts/            常用脚本与文档（scripts/文档/ 含设计文档、审查报告、规范）
-tmp/                临时与归档区（gitignore，禁止进 git）
-fixes/              Challenger 等修复工程
-terraangel-plugins/ 客户端插件（TAPlugin）相关工程
+
+核对控制台显示的三个目录，在浏览器访问 `http://localhost:3100/`。使用空数据目录时，按页面提示创建测试管理员。按 Ctrl+C 停止进程。未设置 `TSWEB_PORT` 时默认使用 3000。
+
+**此示例直接加载源码目录中的插件。** 在这个实例里安装、更新或卸载插件可能改写源码。验证插件管理流程时，请使用单独的运行时插件副本和独立数据目录。
+
+维度代理和 QQ 官方机器人需要各自的后端依赖与构建步骤。在根目录依次运行下列可选命令。维度引擎依赖还需要 Git 能够访问其锁定的上游版本。
+
+```sh
+npm ci --prefix plugins/dimensions
+npm run build:engine --prefix plugins/dimensions
+npm install --prefix plugins/qq-serve --no-package-lock
+npm run build:backend --prefix plugins/qq-serve
 ```
+
+## 连接 TShock 测试服
+
+仅构建前端不会生成游戏服 DLL。要验证基础接入，准备 .NET 9 SDK，并将与测试服版本匹配的以下程序集放到仓库外的同一目录。
+
+- `TShockAPI.dll`
+- `OTAPI.dll`、`TerrariaServer.dll`、`HttpServer.dll`、`ModFramework.dll`
+
+在同一个 PowerShell 会话中停止开发面板，然后执行下列命令。每次构建成功后再执行下一步。
+
+```powershell
+$api = (Resolve-Path -LiteralPath (Read-Host '输入 TShock 引用程序集目录')).Path
+$env:TsWebApiDir = $api
+dotnet build plugins/tsweb-host/TsWebHost.csproj -c Release "-p:TsWebApiDir=$api"
+dotnet build plugins/base/plugin/Base.csproj -c Release "-p:TsWebApiDir=$api"
+Copy-Item -LiteralPath 'plugins/base/plugin/bin/Release/net9.0/Base.dll' -Destination 'plugins/base/plugin/'
+$env:TSWEB_HOST_DLL = (Resolve-Path 'plugins/tsweb-host/bin/Release/net9.0/TsWebHost.dll').Path
+npm start
+```
+
+在测试服加载配套的 `TsWebHost.dll`，通过面板的「服务器管理」接入。确认 Base 在目标服已同步。其他含游戏服逻辑的插件还需要各自的 DLL。未接入测试服时，可以独立检查界面和面板逻辑。
+
+## 验证和发行
+
+浏览器测试使用根目录的 Playwright 开发依赖与本机浏览器，部分用例使用 Chrome。完整架构测试需要先构建前端、接收端和 Base，并按上面步骤复制 Base.dll。反作弊的 DLL 级用例还需要将本机编译的 AntiCheat.dll 放到对应插件目录。
+
+两项旧版市场升级测试依赖 2026-10-31 r15 的 Cordis Windows Lite 发行目录。可将环境变量 `TSWEB_BASELINE_ROOT` 指向解压后的 `tsweb-0.1.1-win-lite-x64`。直接使用当前源码作为旧版基线会改变权限模型与升级断言。该发行目录不随源码提交。
+
+
+```sh
+npm run check:access
+npm run test:architecture
+```
+
+架构测试包含权限检查、客户端和部分基础插件测试。改动其他插件时还需运行对应测试。记录实际检查范围，区分本机测试、测试服联调和正式投放。
+
+Windows 基础包仅包含账户、Base、物品和弹幕数据、初始化、市场、服务器管理及 Web 这八个插件，另带接收端。查看 [GitHub Releases](https://github.com/lmengx/TsWeb/releases) 时请确认发行说明中的架构。旧版发行包使用不同的目录结构。Cordis 插件市场默认读取[在线发行索引](https://cdn.plugin.tlry.me/market.json)，也支持配置其他来源。市场版本与已安装版本可能不同。
+
+提交代码、构建发行包、更新市场、投放 Web 和向游戏服同步 DLL 是不同操作。涉及现场排障时，优先记录实际运行状态、`release.json`（若有）和相应组件的哈希，再选择对应的源码提交。

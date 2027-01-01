@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>CS9113</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RealHooks)' == 'true'">
+    <DefineConstants>$(DefineConstants);REAL_HOOKS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RealHooks)' == 'true'">
+    <PackageReference Include="MonoMod.RuntimeDetour" Version="25.2.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../plugin/GuardCore.cs" Link="GuardCore.cs" />
+    <Compile Include="../plugin/PacketGuard.cs" Link="PacketGuard.cs" />
+    <Compile Include="../plugin/Main.cs" Link="Main.cs" />
+  </ItemGroup>
+</Project>

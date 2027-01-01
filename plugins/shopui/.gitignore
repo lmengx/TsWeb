@@ -1,0 +1,3 @@
+# Generated game-plugin debug and dependency outputs.
+plugin/*.pdb
+plugin/*.deps.json

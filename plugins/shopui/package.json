@@ -1,0 +1,28 @@
+{
+  "name": "shopui",
+  "version": "1.1.7",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "虚拟商店：独立旅商、四十格商品布局、分类控件、价格与进度条件编辑",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/TsWebShopUI.dll"
+    ],
+    "tags": [
+      "机制拓展"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "成功购买后向反作弊登记该笔实际交付，支持银行付款、找零转发鼠标格和独立热加载。未安装反作弊时仍可正常购物。"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "promotion",
+  "version": "2.0.4",
+  "releaseNotes": "周期对账先读取游戏服的生效配置，一致时跳过下发，避免每十分钟重复写盘和刷日志。\n启动、重连和失败重试同样先核对；实际规则变更即时下发，保留手动重推。\n读取现有服端版本后再补发，避免面板重启后从低版本反复重试。",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "description": "权限提升（独立插件）：一块配置同时管两种依据——QQ 绑定提升（玩家登录时识别 qq-bind 落盘的绑定快照）与游玩时长提升（每分钟检查 player_daily_stat 的累计时长），共享忽略组保护名单。宿主半负责配置存储与下发，游戏服半 Promotion.dll 执行改组；不累加游玩时长（那是 online-stats 的职责）",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "client": "./dist/index.js",
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "QQ管理"
+    ],
+    "clientApi": 2,
+    "styles": [
+      "./dist/style.css"
+    ],
+    "accessApi": 1
+  }
+}

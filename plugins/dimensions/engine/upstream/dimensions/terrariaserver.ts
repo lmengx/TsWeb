@@ -1,0 +1,429 @@
+import { BuffersPackets, getPacketsFromBuffer, getProperIP } from './utils.js';
+import terrariaServerPacketHandler, { PacketSource } from './terrariaserverpackethandler.js';
+import PacketTypes from './packettypes.js';
+import Client from './client.js';
+import * as Net from 'net';
+import Point from './point.js';
+import RawPacket from './packets/rawpacket.js';
+import Entities from './entities.js';
+import ClientState from './clientstate.js';
+import ErrorHelper from './errorhelper.js';
+import {
+  DisconnectReason,
+  DisconnectReasonCodes,
+  formatDisconnectReason,
+  makeDisconnectReason,
+  serverSocketErrorReason,
+} from './disconnectreason.js';
+import { MAX_PRE_READY_QUEUE_BYTES, MAX_PRE_READY_QUEUE_PACKETS } from './prereadyqueuelimits.js';
+import { PROTOCOL_HINT } from '../../protocol329.js';
+
+interface PacketQueueItem {
+  rawPacket: RawPacket,
+}
+
+const PRE_READY_QUEUE_LIMIT_REASON = "Backend sent too many packets before client completed connection";
+
+/* Used to track information specific to the current server that a client is on
+ * as well as pass received data from the TerrariaServer to the handlers */
+class TerrariaServer {
+  public client: Client;
+  public socket: Net.Socket;
+
+  // Connection Details
+  public ip!: string;
+  public port!: number;
+  public isVanilla!: boolean;
+
+  // Unique name
+  public name!: string;
+  public spawn!: Point;
+  public afterClosed!: ((client: Client) => void) | null;
+  public entityTracking!: Entities;
+  public isSSC!: boolean;
+  public packetQueue!: PacketQueueItem[];
+  private bufferPacket!: Buffer;
+  private packetQueueBytes!: number;
+  private disconnectReason: DisconnectReason | null = null;
+
+  constructor(socket: Net.Socket, client: Client) {
+    this.socket = socket;
+    this.client = client;
+    this.reset();
+  }
+
+  public reset(): void {
+    this.ip = "127.0.0.1";
+    this.port = 7777;
+    this.isVanilla = false;
+    this.name = "";
+    this.spawn = {
+      x: 0,
+      y: 0
+    };
+    this.bufferPacket = Buffer.allocUnsafe(0);
+    this.afterClosed = null;
+    this.entityTracking = {
+      items: [],
+      NPCs: [],
+      players: [],
+      pylons: []
+    };
+    this.isSSC = false;
+    this.packetQueue = [];
+    this.packetQueueBytes = 0;
+    this.disconnectReason = null;
+  }
+
+  public getPacketHandler(): terrariaServerPacketHandler {
+    return this.client.globalHandlers.terrariaServerPacketHandler;
+  }
+
+  /**
+   * Sends data if the socket is open, does not invoke any
+   * handlers only a send event
+   *
+   * @param buf
+   */
+  public sendDirect(buf: Buffer): void {
+    if (this.socket.writable) {
+      if (this.socket.writableLength + buf.length > 8 * 1024 * 1024) {
+        this.client.disconnect('子服接收速度过慢，请重新连接'); this.socket.destroy(); return;
+      }
+      this.socket.write(buf);
+      Object.values(this.client.globalHandlers.extensions).forEach((extension) => {
+        if (extension.sendPacketToServerEvent) {
+          try {
+            extension.sendPacketToServerEvent(this, buf);
+          } catch (error) {
+            if (this.client.options.log.extensionError) {
+              const name = extension.name ?? "unknown";
+              const logMessage = `[${process.pid}] Extension ${name} Server Send Packet Event Error: ${ErrorHelper.toMessage(error)}`;
+              this.client.logging.info(logMessage);
+            }
+          }
+        }
+      });
+    }
+  }
+
+  /* Handles all data coming from the TerrariaServer */
+  public handleData(encodedData: Buffer): void {
+    const sourceSocket = this.socket;
+    const isCurrentConnection = () => this.socket === sourceSocket && !sourceSocket.destroyed && !this.client.disconnecting;
+    if (!isCurrentConnection()) return;
+
+    try {
+      // This is the incomplete packet carried over from last time
+      let bufferPacket = this.bufferPacket;
+
+      // The combined packet info using buffer
+      let entireData = Buffer.concat([bufferPacket, encodedData]);
+
+      // Get an array of packets from the entireData
+      let entireDataInfo: BuffersPackets = getPacketsFromBuffer(entireData);
+
+      if (entireDataInfo.type === "InvalidPacketLength") {
+        this.client.logging.error(`Terraria Server Packet Length Error: Received Packet Length ${entireDataInfo.length}`);
+        this.client.sendChatMessage("Disconnected from dimension due to a packet length error. Please try again.");
+        this.setDisconnectReason(makeDisconnectReason(
+          DisconnectReasonCodes.ServerInvalidPacketLength,
+          `backend sent invalid packet length ${entireDataInfo.length}`
+        ));
+        this.client.disconnectFromServer();
+        return
+      }
+
+      // Update buffer packet to the new incomplete packet (if any)
+      this.bufferPacket = entireDataInfo.bufferPacket;
+
+      let allowedPackets: Buffer[] = [];
+      const flushAllowedPackets = (): boolean => {
+        if (!isCurrentConnection()) return false;
+        if (allowedPackets.length === 0) return true;
+        if (this.client.socket.destroyed || !this.client.socket.writable) {
+          this.setDisconnectReason(makeDisconnectReason(
+            DisconnectReasonCodes.ClientDisconnectedFromDimensions,
+            "client socket was already closed"
+          ));
+          this.socket.destroy();
+          return false;
+        }
+        for (const buf of allowedPackets) {
+          if (!isCurrentConnection()) return false;
+          this.client.sendDirect(buf);
+        }
+        allowedPackets = [];
+        return isCurrentConnection();
+      };
+
+      // Inspect and handle each packet
+      let packets: RawPacket[] = entireDataInfo.packets;
+      for (const packet of packets) {
+        if (!isCurrentConnection()) return;
+        try {
+          // Lifecycle cleanup sends removals immediately. Deliver preceding
+          // spawns first, even when a spawn/leave/rejoin shares one TCP read.
+          if ((packet.packetType === 3 || packet.packetType === 7 || packet.packetType === 14) && !flushAllowedPackets()) return;
+          // A hint applies only to the immediately following old-wire frames.
+          // Flush the previous hint's frames before a new hint replaces it.
+          if (packet.packetType === 67 && packet.data.length >= 5 && packet.data.readInt16LE(3) === PROTOCOL_HINT && !flushAllowedPackets()) return;
+          // Spawn completion synchronously flushes the deferred equipment FIFO.
+          // Its world/SSC prefix must reach the client first, including when all
+          // of these frames arrived together in a single TCP read.
+          if (packet.packetType === PacketTypes.CompleteConnectionAndSpawn && !flushAllowedPackets()) return;
+          const buf = this.getPacketHandler().handlePacket(this, packet, PacketSource.TerrariaServer);
+          // A handler can switch worlds and send cleanup immediately. Discard
+          // this connection's pending output and stop processing its suffix.
+          if (!isCurrentConnection()) return;
+          if (buf !== null) {
+            allowedPackets.push(buf);
+          }
+        } catch (e) {
+          if (this.client.options.log.tServerError) {
+            this.client.logging.error(`TS handle packet error. PacketType: ${PacketTypes[packet.packetType]} (${packet.packetType}): ${ErrorHelper.toMessage(e)}. Data: ${packet.data.toString("hex")}`);
+          }
+        }
+      }
+      flushAllowedPackets();
+    } catch (e) {
+      if (this.client.options.log.tServerError) {
+        this.client.logging.error(`TS Handle Data Error: ${ErrorHelper.toMessage(e)}`);
+      }
+    }
+  }
+
+  /* Sends any queued packets from the connection phase to the client */
+  public sendWaitingPackets(): void {
+    if (this.socket.destroyed) return;
+    const send = (packet: RawPacket) => {
+      const data = this.getPacketHandler().handlePacket(this, packet, PacketSource.Dimensions);
+      if (data !== null) this.client.sendDirect(data);
+    };
+    const buffs: RawPacket[] = [];
+    for (const { rawPacket } of this.packetQueue) {
+      if (this.isSSC && (rawPacket.packetType === PacketTypes.UpdatePlayerBuff ||
+          rawPacket.packetType === PacketTypes.AddPlayerBuff)) {
+        buffs.push(rawPacket);
+      } else send(rawPacket);
+    }
+    // An equipped pet refreshes its own buff. Replace equipment first, clear
+    // even if the new backend sent no buffs, then replay its effects in order.
+    if (this.isSSC) this.client.player.clearBuffs();
+    for (const packet of buffs) send(packet);
+    this.packetQueue = [];
+    this.packetQueueBytes = 0;
+  }
+
+  public queuePacketBeforeClientReady(rawPacket: RawPacket): boolean {
+    if (this.socket.destroyed || this.client.disconnecting) {
+      return false;
+    }
+
+    const nextBytes = this.packetQueueBytes + rawPacket.data.length;
+    if (this.packetQueue.length >= MAX_PRE_READY_QUEUE_PACKETS || nextBytes > MAX_PRE_READY_QUEUE_BYTES) {
+      this.rejectPreReadyPacketQueue();
+      return false;
+    }
+
+    this.packetQueue.push({
+      rawPacket: {
+        data: rawPacket.data,
+        packetType: rawPacket.packetType
+      }
+    });
+    this.packetQueueBytes = nextBytes;
+    return true;
+  }
+
+  private rejectPreReadyPacketQueue(): void {
+    this.packetQueue = [];
+    this.packetQueueBytes = 0;
+    this.setDisconnectReason(makeDisconnectReason(
+      DisconnectReasonCodes.ServerSocketError,
+      PRE_READY_QUEUE_LIMIT_REASON
+    ));
+    this.client.disconnectFromServer();
+  }
+
+  /* Calls all server disconnect pre-handlers from extensions
+   * and returns whether the disconnect was handled by them.*/
+  private handledByPreCloseHandlers(): boolean {
+    let handlers = this.client.globalHandlers.extensions;
+    let handled = false;
+    for (let key in handlers) {
+      let handler = handlers[key];
+      if (typeof handler.serverDisconnectPreHandler !== 'undefined') {
+        try {
+          handled = handler.serverDisconnectPreHandler(this);
+          if (handled) {
+            break;
+          }
+        } catch (error) {
+          if (this.client.options.log.extensionError) {
+            const name = handler.name ?? key;
+            const logMessage = `[${process.pid}] Extension ${name} Server Disconnect Pre Handler Error: ${ErrorHelper.toMessage(error)}`;
+            this.client.logging.info(logMessage);
+          }
+        }
+      }
+    }
+
+    return handled;
+  }
+
+  /* Calls all server disconnect handlers from extensions
+   * and returns whether the disconnect was handled by them.*/
+  private handledByCloseHandlers(): boolean {
+    let handlers = this.client.globalHandlers.extensions;
+    let handled = false;
+    for (let key in handlers) {
+      let handler = handlers[key];
+      if (typeof handler.serverDisconnectHandler !== 'undefined') {
+        try {
+          handled = handler.serverDisconnectHandler(this);
+          if (handled) {
+            break;
+          }
+        } catch (error) {
+          if (this.client.options.log.extensionError) {
+            const name = handler.name ?? key;
+            const logMessage = `[${process.pid}] Extension ${name} Server Disconnect Handler Error: ${ErrorHelper.toMessage(error)}`;
+            this.client.logging.info(logMessage);
+          }
+        }
+      }
+    }
+
+    return handled;
+  }
+
+  /* Decrements server counts when the socket connection to the TerrariaServer
+   * is closed, sends a message to the client and runs any handlers of this
+   * event through extensions currently loaded */
+  public handleClose(): void {
+    this.client.connected = false;
+
+    try {
+      if (this.client.countIncremented && this.client.serversDetails[this.name]) {
+        this.client.serversDetails[this.name].clientCount--;
+        this.client.countIncremented = false;
+      }
+    } catch (e) {
+      if (this.client.options.log.tServerError) {
+        this.client.logging.error(`handleClose ERROR: ${ErrorHelper.toMessage(e)}`);
+      }
+    }
+
+    this.logDisconnect();
+
+    if (this.handledByPreCloseHandlers()) {
+      return;
+    }
+
+    if (this.client.disconnecting) {
+      this.client.state = ClientState.Disconnected;
+      return;
+    }
+
+    if (this.afterClosed !== null) {
+      this.afterClosed(this.client);
+    } else {
+      if (this.handledByCloseHandlers()) {
+        return;
+      }
+
+      let dimensionsList: string = "";
+      let dimensionNames: string[] = Object.keys(this.client.servers);
+      for (var i = 0; i < dimensionNames.length; i++) {
+        let name: string = dimensionNames[i];
+        let hidden: boolean = this.client.servers[name].hidden;
+        if (!hidden) {
+          dimensionsList += (i > 0 ? ", " : " ") + "/" + dimensionNames[i];
+        }
+      }
+
+      if (!this.client.wasKicked) {
+        this.client.sendChatMessage(this.client.options.language.phrases.dimensionDropped, "00BFFF");
+        this.client.sendChatMessage(this.client.options.language.phrases.specifyADimensionToTravel + dimensionsList, "00BFFF");
+      } else {
+        this.client.sendChatMessage(this.client.options.language.phrases.specifyADimensionToTravel + dimensionsList, "00BFFF");
+        this.client.wasKicked = false;
+      }
+
+      this.client.state = ClientState.Disconnected;
+    }
+  }
+
+  /* Checks the type of error, if it is because a server is down, the failed connection attempts
+   * property is incremented until it reaches 3 at which point it is marked as closed and will not
+   * be used by clients.
+   *
+   * TODO: Handle non-refused errors when the host itself is offline */
+  public handleError(error: Error): void {
+    this.setDisconnectReason(serverSocketErrorReason(error));
+    let type: string = (error as Error & { code?: unknown }).code as string;
+    if (typeof type !== "string") {
+      let matches: RegExpMatchArray | null = / E([A-z]*?) /.exec(error.message);
+      type = matches !== null && matches.length > 1 ? matches[1] : "";
+    }
+    let serverDetails = this.client.serversDetails[this.name];
+
+    if (serverDetails && (type === "ECONNREFUSED" || type === "ETIMEDOUT" || type === "CONNREFUSED" || type === "TIMEDOUT")) {
+      if (!serverDetails.disabled && ++serverDetails.failedConnAttempts >= 3) {
+        serverDetails.disabled = true;
+        serverDetails.disabledTimeout = setTimeout(() => {
+          serverDetails.failedConnAttempts = 0;
+          serverDetails.disabled = false;
+        }, 20000);
+      }
+    }
+
+    if (this.client.options.log.tServerError) {
+      this.client.logging.error(`TerrariaServer Socket Error: ${ErrorHelper.toMessage(error)}`);
+    }
+  }
+
+  public setDisconnectReason(reason: DisconnectReason, overwrite = false): void {
+    if (overwrite || this.disconnectReason === null) {
+      this.disconnectReason = reason;
+    }
+  }
+
+  public getDisconnectReason(): DisconnectReason {
+    return this.disconnectReason ?? makeDisconnectReason(
+      DisconnectReasonCodes.ServerSocketClosed,
+      "backend socket closed"
+    );
+  }
+
+  private getClientCountForLog(): number | "unknown" {
+    const details = this.client.serversDetails[this.name];
+    if (!details) {
+      return "unknown";
+    }
+
+    return Math.max(0, details.clientCount);
+  }
+
+  public logDisconnect(reason: DisconnectReason = this.getDisconnectReason()): void {
+    if (!this.client.options.log.tServerDisconnect) {
+      return;
+    }
+
+    const ip = getProperIP(this.client.ip || this.client.socket.remoteAddress) ?? "unknown";
+    const serverName = this.name || "unknown";
+    const clientCount = this.getClientCountForLog();
+    const logMessage = `[${process.pid}] Client: ${ip} disconnected from dimension (${formatDisconnectReason(reason)}) ${serverName}: ${clientCount}]`;
+    this.client.logging.info(logMessage, {
+      disconnectScope: "dimension",
+      reasonCode: reason.code,
+      reasonDetail: reason.detail,
+      clientIp: ip,
+      serverName,
+      clientCount,
+    });
+  }
+}
+
+export default TerrariaServer;

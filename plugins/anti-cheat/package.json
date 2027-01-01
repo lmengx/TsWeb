@@ -1,0 +1,26 @@
+{
+  "name": "anti-cheat",
+  "version": "2.7.12",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "反作弊：物品与弹幕检测、物品收支日志、反恶性漏洞及防刷保护。文件管理由 file-manager 独立提供，其余旧 TSWeb 管理业务已移除。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "client": "./dist/index.js",
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "反作弊"
+    ],
+    "clientApi": 2,
+    "styles": [
+      "./dist/style.css"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "修复牧羊符文下砸误踢。PE 和平台未知的连接仅静默拦截违规粒子，保留来源、距离和频率检查。"
+}

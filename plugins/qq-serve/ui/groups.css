@@ -1,0 +1,28 @@
+.qg-workspace{display:flex;flex-direction:column;gap:14px;min-width:0}
+.qg-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.qq-service .qg-heading h2{margin:0;flex-wrap:wrap}
+.qg-tabs{display:flex;gap:20px;border-bottom:1px solid var(--border)}
+.qq-service .qg-tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:9px 0;color:var(--muted)}
+.qq-service .qg-tabs button[aria-selected=true]{border-bottom-color:var(--accent);color:var(--accent)}
+.qq-service .qg-guidance{background:var(--surface-raised);padding:11px 14px;border-radius:8px;color:var(--text);margin:0 0 14px}
+.qg-search{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 15px}
+.qg-search label{margin:0;color:var(--text);font-size:13px}
+.qg-search input{flex:1;min-width:140px;max-width:320px}
+.qg-list{margin-top:12px}
+.qg-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.5fr) auto;gap:18px;align-items:center;padding:17px 18px;border-top:1px solid var(--border-light)}
+.qg-row:first-child{border-top:0}
+.qg-profile{min-width:0}
+.qq-service .qg-profile h3{margin:0 0 5px;font-size:14px;font-weight:600;color:var(--text);overflow-wrap:anywhere}
+.qg-profile code{overflow-wrap:anywhere;white-space:normal;font-size:12px;color:var(--muted)}
+.qg-meta{display:flex;gap:5px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:7px}
+.qg-state strong{font-size:13px;font-weight:500}
+.qg-state small{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+.qg-message{background:var(--surface-raised);border-radius:7px;padding:9px 11px;margin-top:10px;overflow-wrap:anywhere}
+.qq-service .qg-message p{color:var(--text);margin:4px 0 0;white-space:pre-wrap;font-size:13px}
+.qq-service .qg-footnote{margin:10px 0 0}
+.qg-confirm{padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface-raised);margin-bottom:12px}
+.qq-service .qg-confirm h3{margin:0;color:var(--text)}
+.qg-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.qq-service .qg-empty{padding:23px 16px;margin:0;text-align:center}
+.qg-updated{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.qg-row{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px}.qg-profile{grid-column:1/-1}.qg-search input{max-width:none}.qg-heading{align-items:flex-start}.qg-state{min-width:0}}

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.1</Version>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">../../../../../TsWeb/plugin/api</TsWebApiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="TShockAPI" HintPath="$(TsWebApiDir)/TShockAPI.dll" Private="false" />
+    <Reference Include="OTAPI" HintPath="$(TsWebApiDir)/OTAPI.dll" Private="false" />
+    <Reference Include="TerrariaServer" HintPath="$(TsWebApiDir)/TerrariaServer.dll" Private="false" />
+    <Reference Include="ModFramework" HintPath="$(TsWebApiDir)/ModFramework.dll" Private="false" />
+    <Reference Include="HttpServer" HintPath="$(TsWebApiDir)/HttpServer.dll" Private="false" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <InternalsVisibleTo Include="GuardTests" />
+  </ItemGroup>
+</Project>

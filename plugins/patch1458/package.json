@@ -1,0 +1,20 @@
+{
+  "name": "patch1458",
+  "version": "1.0.3",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "1.4.5.8 内容兼容补丁：向 TShock Bouncer 的 NPC buff 白名单注入 1.4.5.8 新增的 5 个 NPC debuff（强酸 / 叶绿孢子 / 催化毒液 / 蓝闪电 / 红闪电），修复使用新内容（催化手环等）的合法玩家被误踢。游戏服组件 Patch1458.dll 按服务器生效范围自动同步。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "tags": [
+      "漏洞修复"
+    ],
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "兼容账户权限 v2：补丁状态只查询当前操作已授权的服务器；游戏服 DLL 保持不变。"
+}

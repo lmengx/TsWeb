@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><Version>2.0.0</Version><DefineConstants>$(DefineConstants);DIMENSIONS_LOADER</DefineConstants></PropertyGroup>
+ <ItemGroup>
+   <Compile Include="$(Plugin)/DimensionIdentities.cs" />
+   <Compile Include="$(Plugin)/DimensionProtocolHints.cs" />
+   <Compile Include="$(Shared)/DimensionAccountDirectory.cs;$(Shared)/LoginProviders.cs;$(Shared)/SessionPolicies.cs" />
+ </ItemGroup>
+</Project>

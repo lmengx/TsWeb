@@ -1,0 +1,342 @@
+/* The admin shell may have a sidebar. Size the workspace to its actual panel. */
+.vote-management.vote-management {
+  container: vote-panel / inline-size;
+  font-variant-numeric: tabular-nums;
+  background: radial-gradient(ellipse 70% 48% at 2% 0%, var(--vote-page-glow), transparent), var(--bg);
+  overflow: auto;
+}
+.vote-management .studio-layout.content-width {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 460px;
+  max-width: 1440px;
+  padding: clamp(16px, 2cqw, 30px);
+  gap: 20px;
+}
+.vote-management .page-heading,
+.vote-management .heading-actions,
+.vote-management .page-heading h1,
+.vote-management .workspace-top,
+.vote-management .workspace-facts,
+.vote-management .workspace-facts span,
+.vote-management .workspace-footer,
+.vote-management .workspace-footer > div,
+.vote-management .round-pages a,
+.vote-management .nav-round-status,
+.vote-management .nav-round-footer,
+.vote-management .workspace-tabs,
+.vote-management .workspace-tabs button,
+.vote-management .result-section-title,
+.vote-management .refresh-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.vote-management .page-heading,
+.vote-management .workspace-footer,
+.vote-management .result-section-title { justify-content: space-between; }
+.vote-management .page-heading h1 { gap: 12px; font-size: 24px; font-weight: 680; line-height: 1.3; }
+.vote-management .vote-mark {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(145deg, #9484ff, #5648dd);
+  box-shadow: inset 0 1px 1px #fff5, 0 5px 14px #5144cf30;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .button {
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 9px 15px;
+  min-height: 39px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .button.primary {
+  color: white;
+  background: linear-gradient(110deg, #6055e8, #7954e9);
+  box-shadow: inset 0 1px #ffffff36, 0 4px 12px #5b50d92b;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .button.primary:hover:not(:disabled) {
+  background: linear-gradient(110deg, #5143d1, #6b44dc);
+  box-shadow: 0 5px 16px #6852db42;
+}
+.vote-management .vote-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(282px, 25cqw, 330px) minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  gap: 18px;
+}
+.vote-management .round-navigator, .vote-management .workspace-main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: inset 0 1px #ffffff08, 0 6px 25px var(--vote-workspace-shadow);
+}
+.vote-management .round-navigator { padding: 16px; gap: 15px; overflow: hidden; }
+.vote-management .round-pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 4px;
+  background: var(--raised);
+  border-radius: 12px;
+}
+.vote-management .round-pages a {
+  gap: 6px;
+  justify-content: center;
+  border-radius: 9px;
+  color: var(--secondary);
+  min-height: 36px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.vote-management .round-pages a:hover { color: var(--accent); }
+.vote-management .round-pages .active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 5px #14183919;
+  font-weight: 650;
+}
+.vote-management .round-pages span, .vote-management .workspace-tabs span {
+  line-height: 18px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+}
+.vote-management .round-navigator .search {
+  gap: 9px;
+  padding: 10px 12px;
+  font-size: 13px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.vote-management .round-navigator .search input { width: 100%; font-size: inherit; }
+.vote-management .rounds-scroll { flex: 1; margin-right: -14px; }
+.vote-management .navigator-list { display: grid; gap: 7px; padding-bottom: 5px; }
+.vote-management .round-navigator .mobile-round-picker { display: none; }
+.vote-management.vote-management .round-nav {
+  min-width: 0;
+  padding: 15px;
+  text-align: left;
+  border-radius: 13px;
+}
+.vote-management .round-nav:not(.selected):hover:not(:disabled) { background: var(--vote-nav-hover); }
+.vote-management .nav-round-status { gap: 7px; color: var(--muted); font-size: 12px; }
+.vote-management .nav-round-status.open { color: var(--vote-status-open-text); }
+.vote-management .nav-round-status.archived { color: var(--vote-status-archived-text); }
+.vote-management .nav-round-status i, .vote-management .status > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vote-management .nav-round-status small { margin-left: auto; color: var(--muted); font-size: 11px; }
+.vote-management .round-nav strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  margin: 7px 0 10px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 620;
+}
+.vote-management .nav-round-footer { gap: 6px; color: var(--secondary); font-size: 12px; }
+.vote-management .nav-round-footer span::before { content: "·"; margin-right: 6px; }
+.vote-management .round-nav-arrow { margin-left: auto; color: var(--accent); }
+.vote-management .workspace-main {
+  container: vote-detail / inline-size;
+  padding: 26px clamp(22px, 2.5cqw, 40px) 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-end: 82px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.vote-management .workspace-main > * { flex: none; }
+.vote-management .workspace-top { gap: 14px; }
+.vote-management .workspace-title { font-size: 25px; font-weight: 670; line-height: 1.45; overflow-wrap: anywhere; }
+.vote-management .workspace-top .status { padding: 4px 10px; border-radius: 20px; gap: 6px; font-size: 12px; }
+.vote-management .workspace-main .round-description {
+  font-size: 13px;
+  color: var(--secondary);
+  margin-top: 7px;
+  line-height: 1.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.vote-management .round-description summary { cursor: pointer; color: var(--accent); }
+.vote-management .workspace-facts { margin-top: 14px; gap: 6px 20px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.vote-management .workspace-facts span { gap: 6px; }
+.vote-management .workspace-tabs { gap: 28px; border-bottom: 1px solid var(--line); margin-top: 18px; }
+.vote-management .workspace-tabs button {
+  padding: 13px 0;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 520;
+  position: relative;
+}
+.vote-management .workspace-tabs button.active,
+.vote-management .workspace-tabs button:hover:not(:disabled) { color: var(--accent); }
+.vote-management .workspace-tabs button.active { font-weight: 650; }
+.vote-management .workspace-tabs button.active::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.vote-management .workspace-results { padding: 23px 0 30px; }
+.vote-management .workspace-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.vote-management .workspace-stats > div {
+  --tone: var(--accent);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  padding: 16px 18px;
+  column-gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--tone) 6%, transparent), transparent);
+}
+.vote-management .workspace-stats > div:nth-child(2) { --tone: #22ac9c; }
+.vote-management .workspace-stats > div:nth-child(3) { --tone: #ec9846; }
+.vote-management .workspace-stats svg {
+  grid-row: 1 / 3;
+  color: var(--tone);
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+}
+.vote-management .workspace-stats span { color: var(--secondary); font-size: 12px; }
+.vote-management .workspace-stats b { margin-top: 3px; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere; }
+.vote-management .workspace-stats small { margin-left: 6px; font-weight: 400; font-size: 12px; color: var(--muted); }
+.vote-management .result-section-title { margin: 28px 0 22px; }
+.vote-management .result-section-title h3 { font-size: 16px; font-weight: 630; }
+.vote-management .result-section-title span { color: var(--muted); font-size: 12px; }
+.vote-management .distribution.with-chart {
+  display: grid;
+  grid-template-columns: clamp(140px, 23%, 184px) minmax(0,1fr);
+  align-items: center;
+  gap: 6%;
+}
+.vote-management .score-ring { position: relative; aspect-ratio: 1; display: grid; place-content: center; text-align: center; }
+.vote-management .score-ring svg { position: absolute; width: 100%; height: 100%; transform: rotate(-90deg); }
+.vote-management .score-ring b { font-size: 28px; line-height: 1.3; }
+.vote-management .score-ring small { font-size: 16px; }
+.vote-management .score-ring span { font-size: 12px; color: var(--muted); }
+.vote-management .studio-result + .studio-result { margin-top: 22px; }
+.vote-management .result-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px; }
+.vote-management .result-line i { width: 9px; height: 9px; background: var(--score-color); border-radius: 3px; }
+.vote-management .result-line strong { font-size: 14px; font-weight: 550; overflow-wrap: anywhere; }
+.vote-management .result-line .micro-tag { font-size: 10px; margin-left: 8px; background: var(--raised); vertical-align: middle; }
+.vote-management .result-line span { color: var(--secondary); font-size: 12px; }
+.vote-management .result-line b { width: 54px; font-size: 15px; text-align: right; }
+.vote-management .studio-track { height: 7px; border-radius: 8px; background: var(--raised); margin-top: 9px; }
+.vote-management .studio-track i { display: block; height: 100%; background: var(--score-color); border-radius: inherit; transition: width 0.3s ease; }
+.vote-management .workspace-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: auto;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.vote-management .workspace-footer .refresh-note { font-size: 12px; color: var(--muted); gap: 6px; }
+.vote-management .workspace-footer .refresh-note:hover { color: var(--accent); }
+.vote-management .workspace-footer .compact-button { gap: 6px; min-height: 36px; padding: 7px 12px; border-color: var(--line); }
+.vote-management .workspace-footer .icon-button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; }
+.vote-management .workspace-main.workspace-empty { padding: 28px; }
+.vote-management .toast-message { width: max-content; bottom: 96px; pointer-events: none; }
+.vote-management .workspace-records .avatar,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .section-no {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.vote-management .workspace-main.workspace-empty p,
+.vote-management .workspace-records .records-top p,
+.vote-management .workspace-records .record-view-switch button,
+.vote-management .workspace-records .voter-row small,
+.vote-management .workspace-records .record-count,
+.vote-management .inline-editor .lock-note { font-size: 12px; }
+.vote-management .workspace-records .voter-identity strong,
+.vote-management .workspace-records .voter-option,
+.vote-management .workspace-records .records-top h3 { font-size: 14px; }
+
+@container vote-panel (max-width: 840px) {
+  .vote-management .vote-workspace { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); gap: 10px; }
+  .vote-management .round-navigator { display: grid; grid-template-columns: 260px minmax(0,1fr); padding: 9px; gap: 10px; border-radius: 14px; }
+  .vote-management .round-navigator > :is(.search, .rounds-scroll, .small-empty) { display: none; }
+  .vote-management .round-navigator:not(:has(select)) .round-pages { grid-column: 1 / -1; }
+  .vote-management .round-navigator .mobile-round-picker { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .vote-management .mobile-round-picker > span { white-space: nowrap; color: var(--muted); font-size: 12px; }
+  .vote-management .round-navigator .mobile-round-picker select { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px; font-size: 13px; }
+}
+@container vote-panel (max-width: 640px) {
+  .vote-management .studio-layout.content-width { padding: 13px 10px; gap: 12px; }
+  .vote-management .page-heading h1 { gap: 7px; font-size: 19px; }
+  .vote-management .vote-mark { width: 32px; height: 32px; border-radius: 10px; }
+  .vote-management .heading-actions { gap: 6px; }
+  .vote-management .heading-actions .button { font-size: 12px; min-height: 35px; gap: 4px; padding: 7px 10px; }
+  .vote-management .heading-actions .secondary { padding: 7px; }
+  .vote-management .heading-actions .secondary span, .vote-management .mobile-round-picker > span { display: none; }
+  .vote-management .round-navigator { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .vote-management .round-pages a { min-height: 32px; }
+  .vote-management .workspace-main { padding: 18px 16px 0; border-radius: 15px; }
+}
+@container vote-detail (max-width: 650px) {
+  .vote-management .distribution.with-chart { display: block; }
+  .vote-management .score-ring { display: none; }
+  .vote-management .workspace-stats { gap: 8px; }
+  .vote-management .workspace-stats > div { padding: 12px; column-gap: 8px; }
+  .vote-management .workspace-stats svg { padding: 6px; }
+  .vote-management .workspace-stats b { font-size: 22px; }
+  .vote-management .workspace-facts { gap: 5px 12px; }
+}
+@container vote-detail (max-width: 480px) {
+  .vote-management .workspace-top { gap: 8px; }
+  .vote-management .workspace-records .records-top { flex-direction: column; align-items: stretch; }
+  .vote-management .workspace-records .records-top input { width: 100%; }
+  .vote-management .workspace-title { font-size: 20px; }
+  .vote-management .workspace-top .status { padding: 3px 7px; font-size: 11px; }
+  .vote-management .workspace-facts { margin-top: 9px; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; }
+  .vote-management .workspace-tabs { justify-content: space-between; margin-top: 9px; gap: 4px; }
+  .vote-management .workspace-tabs button { font-size: 13px; gap: 4px; padding: 11px 0; }
+  .vote-management .workspace-results { padding: 16px 0 22px; }
+  .vote-management .workspace-stats > div { display: flex; flex-direction: column; padding: 10px 3px; border-radius: 10px; }
+  .vote-management .workspace-stats svg, .vote-management .refresh-note span { display: none; }
+  .vote-management .workspace-stats b { font-size: 20px; max-width: 100%; }
+  .vote-management .workspace-stats small { font-size: 11px; margin-left: 3px; }
+  .vote-management .result-section-title { margin: 20px 0 14px; }
+  .vote-management .result-section-title h3 { font-size: 14px; }
+  .vote-management .result-section-title span { font-size: 11px; }
+  .vote-management .studio-result + .studio-result { margin-top: 16px; }
+  .vote-management .result-line { grid-template-columns: auto minmax(0,1fr) auto; gap: 2px 7px; }
+  .vote-management .result-line span { grid-column: 2; font-size: 11px; }
+  .vote-management .result-line b { grid-column: 3; grid-row: 1 / 3; }
+  .vote-management .studio-track { margin-top: 6px; height: 6px; }
+  .vote-management .workspace-footer { gap: 3px; padding: 12px 0; }
+  .vote-management .workspace-footer > div { gap: 5px; }
+  .vote-management .workspace-footer .refresh-note { flex-shrink: 0; }
+  .vote-management .workspace-footer .compact-button { font-size: 12px; padding: 6px 8px; }
+  .vote-management .workspace-footer .refresh-note { justify-content: center; width: 32px; height: 36px; }
+}
+@container vote-panel (max-width: 310px) {
+  .vote-management .vote-mark { display: none; }
+  .vote-management .workspace-main { padding-inline: 10px; }
+}

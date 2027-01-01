@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RunWorkingDirectory>$(MSBuildProjectDirectory)/../../../..</RunWorkingDirectory></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/RouterSettings.cs" Link="RouterSettings.cs" />
+    <Compile Include="../../plugin/RouterEngine.cs" Link="RouterEngine.cs" />
+    <Compile Include="../../plugin/ProcessTerminal.cs" Link="ProcessTerminal.cs" />
+    <Compile Include="../../plugin/RouterConsoleMenu.cs" Link="RouterConsoleMenu.cs" />
+    <Compile Include="../../plugin/RouterConsolePages.cs" Link="RouterConsolePages.cs" />
+    <Compile Include="../../plugin/RouterConsoleStyle.cs" Link="RouterConsoleStyle.cs" />
+    <Compile Include="../../plugin/RestWire.cs" Link="RestWire.cs" />
+  </ItemGroup>
+</Project>

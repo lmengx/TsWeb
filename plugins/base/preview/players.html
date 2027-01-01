@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TSWeb · 未登录玩家本地预览</title>
+  <style>
+    #player-preview-tools{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;box-sizing:border-box;background:var(--bg-secondary,#141b28);border-top:1px solid var(--border-color,#374151);color:var(--text-primary,#fff);font:12px system-ui}
+    #player-preview-tools button{border:1px solid var(--border-color,#374151);background:var(--bg-primary,#0f172a);color:inherit;border-radius:6px;padding:7px 10px;cursor:pointer}
+    #player-preview-tools span{margin-right:auto}
+    #player-preview-tools select,#player-preview-tools input{box-sizing:border-box;max-width:220px;border:1px solid var(--border-color,#374151);background:var(--bg-primary,#0f172a);color:inherit;padding:7px;border-radius:6px;min-width:0}
+    #preview-action-result{flex-basis:100%;font-size:12px}#app{padding-bottom:156px;box-sizing:border-box}
+    @media(max-width:600px){#player-preview-tools{max-height:250px;overflow-y:auto}#app{padding-bottom:270px}#preview-scenario{max-width:100%;flex-basis:100%}}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="tsweb-overlays" class="tsweb-ui"></div>
+  <nav id="player-preview-tools" class="tsweb-ui" aria-label="本地测试数据控制">
+    <span>本地预览 · 全部为测试数据</span>
+    <select id="preview-scenario" aria-label="测试运行场景">
+      <option value="native-open">自由游客</option><option value="ssc">仅 SSC</option><option value="registration" selected>注册登录插件</option>
+      <option value="dimension-city">维度主城</option><option value="dimension-before">维度进服前密码</option><option value="dimension-qq">维度进服前 QQ</option>
+    </select>
+    <button data-mode="mixed">混合状态</button>
+    <button data-mode="empty">无人待验证</button>
+    <button data-mode="error">模拟接口失败</button>
+    <button id="preview-login">模拟矿工登录</button>
+    <button id="preview-theme">切换明暗</button>
+    <input id="preview-password" aria-label="任意测试密码" placeholder="任意测试密码"><button id="preview-submit-password">提交测试密码</button>
+    <span id="preview-action-result" role="status">选择场景后，点击玩家测试对应操作。</span>
+  </nav>
+  <script type="module" src="./players-main.js"></script>
+</body>
+</html>

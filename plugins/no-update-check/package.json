@@ -1,0 +1,20 @@
+{
+  "name": "no-update-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "关闭 TShock 远端更新检查，减少网络失败产生的重复日志；无前端页面。",
+  "releaseNotes": "首次发布无前端 Cordis 插件，支持市场安装、启停与游戏服自动同步。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "tags": [
+      "版本兼容"
+    ],
+    "dll": [
+      "./plugin/NoUpdateCheck.dll"
+    ]
+  }
+}

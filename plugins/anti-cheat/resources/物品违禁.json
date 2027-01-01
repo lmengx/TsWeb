@@ -1,0 +1,3353 @@
+{
+  "启用": false,
+  "自动扫描": true,
+  "实时审查手持物品": true,
+  "检测存箱": true,
+  "检测丢弃": true,
+  "扫描间隔": 4,
+  "没收违禁物品": true,
+  "限制列表": [
+    {
+      "进度": "始终生效",
+      "限制物品": [
+        {
+          "id": 74,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1291,
+          "stack": 150,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2895,
+          "stack": 150,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4015,
+          "stack": 1000,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4034,
+          "stack": 9000,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 575,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3981,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3982,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3983,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3984,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3985,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3986,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3987,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4406,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4408,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4878,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5003,
+          "stack": 1500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3617,
+          "stack": 1,
+          "method": "/bc \"{playername}请勿使用{itemname}\""
+        },
+        {
+          "id": 4951,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4875,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4876,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4916,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4917,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4918,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4919,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4920,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4921,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5652,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5653,
+          "stack": 9998,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "哥布林入侵",
+      "限制物品": [
+        {
+          "id": 398,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 399,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1163,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 983,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1249,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1863,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1164,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1250,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1251,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1252,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3251,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3250,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3252,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5331,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 405,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 898,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1862,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 907,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 908,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5000,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3990,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3993,
+          "stack": 1,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "史莱姆王",
+      "限制物品": [
+        {
+          "id": 3318,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2430,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3090,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2585,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2610,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 998,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 256,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 257,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 258,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 29,
+          "stack": 100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5286,
+          "stack": 100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5384,
+          "stack": 100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 289,
+          "stack": 100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 292,
+          "stack": 100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 296,
+          "stack": 100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 298,
+          "stack": 100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 182,
+          "stack": 300,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 178,
+          "stack": 300,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 75,
+          "stack": 500,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 12,
+          "stack": 1500,
+          "method": "kick"
+        },
+        {
+          "id": 699,
+          "stack": 1500,
+          "method": "kick"
+        },
+        {
+          "id": 11,
+          "stack": 1500,
+          "method": "kick"
+        },
+        {
+          "id": 700,
+          "stack": 1500,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "克苏鲁之眼",
+      "限制物品": [
+        {
+          "id": 3319,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3097,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1299,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 74,
+          "stack": 100,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 57,
+          "stack": 100,
+          "method": "kick"
+        },
+        {
+          "id": 1257,
+          "stack": 100,
+          "method": "kick"
+        },
+        {
+          "id": 59,
+          "stack": 50,
+          "method": "log"
+        },
+        {
+          "id": 2171,
+          "stack": 50,
+          "method": "log"
+        }
+      ]
+    },
+    {
+      "进度": "世界吞噬者",
+      "限制物品": [
+        {
+          "id": 3320,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3224,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 86,
+          "stack": 70,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "克苏鲁之脑",
+      "限制物品": [
+        {
+          "id": 3321,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3223,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1329,
+          "stack": 70,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "蜂后",
+      "限制物品": [
+        {
+          "id": 3322,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1123,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1121,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2888,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2364,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5294,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1130,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2431,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2361,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2362,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2363,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1132,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3333,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2502,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1158,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1167,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1864,
+          "stack": 1,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "巨鹿",
+      "限制物品": [
+        {
+          "id": 5111,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5095,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5117,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5118,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5119,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5100,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5098,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5101,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5113,
+          "stack": 1,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "骷髅王",
+      "限制物品": [
+        {
+          "id": 3323,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1273,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1313,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3245,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3205,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5345,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 29,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 5286,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 5384,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 158,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 396,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 313,
+          "stack": 1000,
+          "method": "kick"
+        },
+        {
+          "id": 314,
+          "stack": 1000,
+          "method": "kick"
+        },
+        {
+          "id": 315,
+          "stack": 1000,
+          "method": "kick"
+        },
+        {
+          "id": 316,
+          "stack": 1000,
+          "method": "kick"
+        },
+        {
+          "id": 317,
+          "stack": 1000,
+          "method": "kick"
+        },
+        {
+          "id": 318,
+          "stack": 1000,
+          "method": "kick"
+        },
+        {
+          "id": 2358,
+          "stack": 1000,
+          "method": "kick"
+        },
+        {
+          "id": 307,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 308,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 309,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 310,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 311,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 312,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2357,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 75,
+          "stack": 2000,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "血肉墙",
+      "限制物品": [
+        {
+          "id": 3324,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 367,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3335,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 426,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 434,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 514,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4912,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 490,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 491,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 489,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2998,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 492,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 493,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 748,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 749,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 761,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 785,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 786,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 821,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 822,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 823,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 948,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1162,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1165,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1515,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1797,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1830,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1866,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1871,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2280,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2494,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2609,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2770,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3468,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3469,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3470,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3471,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3883,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4823,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4954,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 665,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1583,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1584,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1585,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1586,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3228,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3580,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3582,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3588,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3592,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3924,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3928,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4730,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4746,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4750,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4754,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5586,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5627,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5659,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5686,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 6140,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 364,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 381,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 371,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 372,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 373,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 374,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 375,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 483,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 537,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 435,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 776,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 385,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 383,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 991,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1104,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1184,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1205,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1206,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1207,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1208,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1209,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1185,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1186,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1187,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1188,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1189,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1190,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1222,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 365,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 382,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 376,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 377,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 378,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 379,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 380,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 484,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 390,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 436,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 777,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 386,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 384,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 992,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1105,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1191,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1210,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1211,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1212,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1213,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1214,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1192,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1193,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1194,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1195,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1196,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1197,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1223,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 366,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 391,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 400,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 401,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 402,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 403,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 404,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 482,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 406,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 481,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 778,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 388,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 387,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 993,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1106,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1198,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1215,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1216,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1217,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1218,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1219,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1199,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1200,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1201,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1202,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1203,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1204,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1224,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 6172,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 6175,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 6177,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 525,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1220,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 524,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1221,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 556,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 544,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 557,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4988,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2673,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4963,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 74,
+          "stack": 1000,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 29,
+          "stack": 998,
+          "method": "kick"
+        },
+        {
+          "id": 5286,
+          "stack": 998,
+          "method": "kick"
+        },
+        {
+          "id": 5384,
+          "stack": 998,
+          "method": "kick"
+        },
+        {
+          "id": 2423,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 3201,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 3225,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 3241,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 4263,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 4819,
+          "stack": 999,
+          "method": "kick"
+        },
+        {
+          "id": 3203,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 3204,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 3205,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 3206,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 3207,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 3208,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 4405,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 4407,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 4877,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 5002,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 2336,
+          "stack": 1500,
+          "method": "kick"
+        },
+        {
+          "id": 4479,
+          "stack": 500,
+          "method": "kick"
+        },
+        {
+          "id": 289,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 292,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2345,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2346,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2347,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2349,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2348,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 293,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 294,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 303,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2328,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 290,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 291,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 304,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2354,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2355,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 2356,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 13,
+          "stack": 5000,
+          "method": "kick"
+        },
+        {
+          "id": 702,
+          "stack": 5000,
+          "method": "kick"
+        },
+        {
+          "id": 14,
+          "stack": 6000,
+          "method": "kick"
+        },
+        {
+          "id": 701,
+          "stack": 6000,
+          "method": "kick"
+        },
+        {
+          "id": 173,
+          "stack": 6000,
+          "method": "kick"
+        },
+        {
+          "id": 706,
+          "stack": 3000,
+          "method": "kick"
+        },
+        {
+          "id": 175,
+          "stack": 4000,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "史莱姆皇后",
+      "限制物品": [
+        {
+          "id": 4957,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4758,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4982,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4983,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4984,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4980,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4981,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4987,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4986,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "任意三王",
+      "限制物品": [
+        {
+          "id": 1225,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 553,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 558,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 559,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4873,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 551,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 552,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4897,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4898,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4896,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4899,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4900,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4901,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 368,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 550,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4790,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 561,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 578,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4060,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4678,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2535,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 579,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 990,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "毁灭者",
+      "限制物品": [
+        {
+          "id": 3325,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 548,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3355,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 533,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 561,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "双子魔眼",
+      "限制物品": [
+        {
+          "id": 3326,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 549,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3354,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 495,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 494,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2535,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3615,
+          "stack": 1,
+          "method": "log"
+        }
+      ]
+    },
+    {
+      "进度": "机械骷髅王",
+      "限制物品": [
+        {
+          "id": 3327,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 547,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3356,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3315,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 506,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "全部三王",
+      "限制物品": [
+        {
+          "id": 990,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 579,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 675,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 674,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 935,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5289,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 947,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1006,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1001,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1002,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1003,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5524,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1004,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1005,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1226,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1227,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1228,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1229,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1179,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1235,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1230,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1231,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1262,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1232,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1233,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1234,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5296,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2792,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 2789,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1316,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1317,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1318,
+          "stack": 1,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "世纪之花",
+      "限制物品": [
+        {
+          "id": 3328,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3018,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1259,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1305,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 758,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1255,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1155,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 788,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1178,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1157,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5477,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 757,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1260,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1569,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1254,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1503,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2189,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1504,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1505,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1506,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1507,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1546,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1547,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1548,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1549,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1550,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1832,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1833,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1834,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1826,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4680,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4444,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1910,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1929,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1946,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1141,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3021,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3336,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1508,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3261,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1552,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1845,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1864,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 938,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3997,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3998,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1844,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1958,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4961,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4964,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 29,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 5286,
+          "stack": 2000,
+          "method": "kick"
+        },
+        {
+          "id": 5384,
+          "stack": 2000,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "石巨人",
+      "限制物品": [
+        {
+          "id": 3329,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1297,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1122,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1258,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1295,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1296,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1294,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2199,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2200,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2201,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2202,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2280,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3860,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3827,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3858,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3859,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3870,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3883,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2218,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4468,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 899,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1248,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3337,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 6176,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 1858,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 4005,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3110,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 6162,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 6158,
+          "stack": 1,
+          "method": "kick"
+        }
+      ]
+    },
+    {
+      "进度": "猪龙鱼公爵",
+      "限制物品": [
+        {
+          "id": 3330,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5526,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2624,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2622,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2623,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2621,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5478,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2609,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3367,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "光之女皇",
+      "限制物品": [
+        {
+          "id": 4782,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4923,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4952,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4953,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4715,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5005,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4914,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4823,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4989,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "拜月教教徒",
+      "限制物品": [
+        {
+          "id": 3331,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3549,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3572,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3601,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3458,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3473,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3543,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3456,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3475,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3540,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3457,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3476,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3542,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3459,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3474,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3531,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5479,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        }
+      ]
+    },
+    {
+      "进度": "月亮领主",
+      "限制物品": [
+        {
+          "id": 3332,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1131,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4954,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3384,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3577,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4469,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2768,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 4956,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3065,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3063,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3389,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5669,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 1553,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3930,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3541,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3570,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3569,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3571,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 5480,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2763,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2764,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2765,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2786,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2784,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3522,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3468,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2757,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2758,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2759,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2776,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2774,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3523,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3469,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2760,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2761,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2762,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2781,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 2779,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3524,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3470,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3381,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3382,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3383,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3466,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3464,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3525,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3471,
+          "stack": 1,
+          "method": "ban",
+          "banDurationMinutes": 10080
+        },
+        {
+          "id": 3460,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3467,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3461,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3472,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3567,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 3568,
+          "stack": 1,
+          "method": "kick"
+        },
+        {
+          "id": 5522,
+          "stack": 50,
+          "method": "/bc \"{playername}请勿批量使用{itemname}\""
+        },
+        {
+          "id": 5383,
+          "stack": 50,
+          "method": "/bc \"{playername}请勿批量使用{itemname}\""
+        },
+        {
+          "id": 5520,
+          "stack": 50,
+          "method": "/bc \"{playername}请勿批量使用{itemname}\""
+        },
+        {
+          "id": 5521,
+          "stack": 100,
+          "method": "/bc \"{playername}请勿批量使用{itemname}\""
+        }
+      ]
+    }
+  ]
+}

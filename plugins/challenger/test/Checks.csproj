@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Api>$(TsWebApiDir)</Api>
+    <Api Condition="'$(Api)' == ''">$(MSBuildThisFileDirectory)../../../../../TsWeb/plugin/api</Api>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../plugin/TsWebChallenger.csproj" />
+    <Reference Include="OTAPI" HintPath="$(Api)/OTAPI.dll" />
+    <Reference Include="ModFramework" HintPath="$(Api)/ModFramework.dll" />
+    <Reference Include="TShockAPI" HintPath="$(Api)/TShockAPI.dll" />
+    <Reference Include="TerrariaServer" HintPath="$(Api)/TerrariaServer.dll" />
+    <Reference Include="HttpServer" HintPath="$(Api)/HttpServer.dll" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Steamworks.NET" Version="2024.8.0" />
+  </ItemGroup>
+</Project>

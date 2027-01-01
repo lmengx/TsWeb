@@ -1,0 +1,29 @@
+{
+  "name": "gameplay-settings",
+  "version": "1.3.8",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "玩法设置：中核、原版硬核、强制 PvP 和持久化随机分队。",
+  "releaseNotes": "取消步骤向导，同页配置并直接保存；换队冷却统一使用分钟，兼容原小时配置和未到期冷却；保留自动配置、落盘与加载。",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/GameplaySettings.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "机制拓展"
+    ],
+    "accessApi": 1
+  }
+}

@@ -1,0 +1,23 @@
+const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+export function ansiHtml(text) {
+  let result = '', start = 0, active = false;
+  for (const match of text.matchAll(/\u001b\[([\d;]*)m/g)) {
+    result += escape(text.slice(start, match.index));
+    if (active) result += '</span>';
+    const codes = match[1].split(';').map(Number);
+    const classes = [codes.includes(1) ? 'bold' : '', ...codes.map(code => ({31:'red',32:'green',33:'yellow',36:'cyan',90:'muted'}[code])).filter(Boolean)].filter(Boolean);
+    active = classes.length > 0;
+    if (active) result += `<span class="${classes.join(' ')}">`;
+    start = match.index + match[0].length;
+  }
+  result += escape(text.slice(start));
+  return result + (active ? '</span>' : '');
+}
+export function consolePreview(text) {
+  const sections = text.split(/(?=\u001b\[1;36m----- 流量转发 \/)/).filter(part => part.includes('----- 流量转发 /'));
+  const names = sections.map(part => /----- 流量转发 \/ (.*?) -----/.exec(part)?.[1] || '菜单');
+  const panes = sections.map((part, i) => `<pre id="pane-${i}" ${i ? 'hidden' : ''}>${ansiHtml(part.trim())}</pre>`).join('');
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流量转发 · 独立控制台预览</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#1e293b;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}.wrap{max-width:1080px;margin:38px auto;padding:0 22px}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:25px;letter-spacing:-.5px;margin:0 0 6px}p{color:#64748b;margin:0}.tag{font-size:11px;color:#0f766e;background:#e2f4ee;border:1px solid #b9decd;padding:5px 10px;border-radius:99px}nav{display:flex;gap:8px;margin:25px 0 14px;flex-wrap:wrap}button{background:#fff;color:#475569;border:1px solid #d8e0e8;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer}button.active{background:#0f766e;border-color:#0f766e;color:#fff}.terminal{background:#fff;border:1px solid #d7e0e8;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px #243b5309}.bar{background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:20px;padding:11px 20px;font-size:11px;color:#64748b}pre{font:14px/1.8 Consolas,"Cascadia Mono","Microsoft YaHei",monospace;color:#334155;padding:20px 25px;margin:0;overflow:auto;white-space:pre;tab-size:2}.bold{font-weight:700}.red{color:#b91c1c}.green{color:#15803d}.yellow{color:#a16207}.cyan{color:#0e7490}.muted{color:#64748b}.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;font-size:12px}.notes{margin-top:17px;font-size:12px;color:#64748b}.notes p{margin:5px 0}code{background:#e1e7ed;color:#334155;padding:2px 5px;border-radius:4px}body.dark{background:#0d1420;color:#d5dfeb}.dark p,.dark .notes{color:#a5b3c5}.dark .terminal{background:#141d2b;border-color:#334155}.dark pre{color:#d5dfeb}.dark .bar{background:#1b2738;border-color:#334155;color:#a5b3c5}.dark .green{color:#4ade80}.dark .cyan{color:#67d9ef}.dark .yellow{color:#facc65}.dark .red{color:#ff8888}.dark .muted{color:#a5b3c5}@media(max-width:700px){.wrap{margin:20px auto;padding:0 12px}header{align-items:flex-start}.tag{white-space:nowrap}h1{font-size:21px}pre{font-size:12px;padding:15px}.bar span:last-child{display:none}}
+</style><div class="wrap"><header><div><h1>独立版控制台 1.0.1</h1><p>分层导航、明确状态、原地反馈。以下来自实际菜单输出。</p></div><span class="tag">PortRouter.dll</span></header><nav>${names.map((name,i)=>`<button data-pane="${i}" class="${i ? '' : 'active'}">${escape(name)}</button>`).join('')}<button id="theme">切换深色</button></nav><div class="terminal"><div class="bar"><span>TShock console · 输入 pr 进入</span><span>真实 ANSI 输出回放</span></div>${panes}</div><div class="legend"><span class="green">绿色：已开启 / 已完成</span><span class="cyan">青色：菜单 / 可输入项</span><span class="yellow">黄色：待处理 / 确认</span><span class="red">红色：失败 / 输入错误</span></div><div class="notes"><p>本页只展示真实菜单输出，不会执行服务器命令。安装新版 DLL 后在 TShock console 交互操作。</p><p><code>back</code> 返回或取消当前输入　<code>exit</code> 退出菜单　<code>help</code> 重显本页　<code>color off</code> 切为纯文本。</p></div></div><script>for(const button of document.querySelectorAll('[data-pane]'))button.addEventListener('click',()=>{for(const pane of document.querySelectorAll('pre'))pane.hidden=pane.id!=='pane-'+button.dataset.pane;for(const item of document.querySelectorAll('[data-pane]'))item.classList.toggle('active',item===button)});document.querySelector('#theme').addEventListener('click',event=>{document.body.classList.toggle('dark');event.target.textContent=document.body.classList.contains('dark')?'切换浅色':'切换深色'});</script></html>`;
+}

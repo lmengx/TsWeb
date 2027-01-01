@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+ <ItemGroup>
+  <Compile Include="../../plugin/InstallerFiles.cs" Link="InstallerFiles.cs" />
+  <Compile Include="../../plugin/InstallOptions.cs" Link="InstallOptions.cs" />
+  <Compile Include="../../plugin/ManagedPanel.cs" Link="ManagedPanel.cs" />
+  <Compile Include="../../plugin/RuntimeDownload.cs" Link="RuntimeDownload.cs" />
+  <Compile Include="../../plugin/PrivateRuntime.cs" Link="PrivateRuntime.cs" />
+  <Compile Include="../../plugin/RuntimeInstaller.cs" Link="RuntimeInstaller.cs" />
+  <Compile Include="../../plugin/RestartPlan.cs" Link="RestartPlan.cs" />
+  <Compile Include="../../plugin/TShockUpdate.cs" Link="TShockUpdate.cs" />
+  <Compile Include="../../plugin/Activation.cs" Link="Activation.cs" />
+  <Compile Include="../../../traffic-forward/plugin/RouterSettings.cs" Link="RouterSettings.cs" />
+  <EmbeddedResource Include="../../runtime/*.mjs" LogicalName="TSWebInstaller.%(Filename)%(Extension)" />
+  <EmbeddedResource Include="../../../../output/tsweb-installer/payload/tsweb-runtime.tgz" LogicalName="TSWebInstaller.runtime.tgz" />
+  <EmbeddedResource Include="../../../../output/tsweb-installer/payload/manifest.json" LogicalName="TSWebInstaller.manifest.json" />
+  <EmbeddedResource Include="../../../../output/tsweb-installer/engines/manifest.json" LogicalName="TSWebInstaller.engines.json" />
+  <EmbeddedResource Include="../../../../output/tsweb-installer/engines/common.tgz" LogicalName="TSWebInstaller.common.tgz" />
+ </ItemGroup>
+</Project>

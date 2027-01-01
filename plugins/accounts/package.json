@@ -1,0 +1,15 @@
+{
+  "name": "accounts",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "description": "本地账户存储与登录鉴权插件（scrypt 哈希 + JWT HS256 + RSA-OAEP 登录挑战）",
+  "main": "index.js",
+  "tsweb": {
+    "autoload": true,
+    "bundled": true,
+    "accessApi": 1,
+    "publish": true
+  },
+  "releaseNotes": "超级管理员可在权限组内批量调整服务器管理员的分组。整批校验名单和目标组，换组后仅保留新组权限。请搭配 Web 2.0.24 使用。从 0.2.x 升级前请备份账户数据目录，旧成员会按权限自动归组。"
+}

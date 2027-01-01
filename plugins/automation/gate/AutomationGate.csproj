@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <AssemblyName>TSWebMaintenance</AssemblyName><Version>2.0.0</Version>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">../../../../../TsWeb/plugin/api</TsWebApiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="TerrariaServer"><HintPath>$(TsWebApiDir)/TerrariaServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OTAPI"><HintPath>$(TsWebApiDir)/OTAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ModFramework"><HintPath>$(TsWebApiDir)/ModFramework.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

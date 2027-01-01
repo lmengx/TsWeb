@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>玩家投票 · TSWeb</title>
+<script type="importmap">{"imports":{"vue":"/vendor/vue.js","vue-router":"/vendor/vue-router.js","@tsweb/client":"/sdk.js"}}</script>
+<link rel="stylesheet" href="/vote-assets/style.css">
+<style>html{font-size:14px;color-scheme:light;-webkit-font-smoothing:antialiased}body{margin:0;min-height:100vh;background:#f3f5f4;color:#24342e;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}*{box-sizing:border-box}button,input,select,textarea{font:inherit}</style>
+</head><body><div id="vote-app"><p style="padding:2rem">正在加载投票…</p></div><div id="vote-overlays"></div>
+<script type="module">import {mountVoting} from '/vote-assets/index.js';mountVoting('#vote-app');</script>
+</body></html>

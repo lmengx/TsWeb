@@ -1,0 +1,800 @@
+:root {
+  color-scheme: dark;
+  --bg: #060a13;
+  --surface: rgba(17, 24, 42, 0.78);
+  --surface-solid: #11182a;
+  --surface-raised: #161f36;
+  --input: #0a0f1e;
+  --text: #e8ecf6;
+  --muted: #9aa8c0;
+  --subtle: #7786a1;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-light: rgba(148, 163, 184, 0.08);
+  --accent: #818cf8;
+  --primary: #6366f1;
+  --cyan: #22d3ee;
+  --danger: #fb7185;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #a855f7);
+  --gradient-text: linear-gradient(135deg, #818cf8, #c084fc 50%, #67e8f9);
+  --shadow-sm: 0 2px 8px #0003;
+  --shadow-md: 0 8px 24px #0005;
+  --shadow-lg: 0 20px 60px #0008;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef1f8;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #fff;
+  --surface-raised: #eef1f8;
+  --input: #f5f7fd;
+  --text: #1a2233;
+  --muted: #56617a;
+  --subtle: #68758c;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-light: rgba(15, 23, 42, 0.06);
+  --accent: #4f46e5;
+  --danger: #c22f47;
+  --ok: #087f5b;
+  --warn: #9a5b06;
+  --cyan: #087e98;
+  --gradient-text: linear-gradient(135deg, #4f46e5, #7e22ce 50%, #087e98);
+  --shadow-sm: 0 2px 8px #0f172a08;
+  --shadow-md: 0 8px 24px #0f172a12;
+  --shadow-lg: 0 20px 60px #0f172a20;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    color-scheme: light;
+    --bg: #eef1f8;
+    --surface: rgba(255, 255, 255, 0.88);
+    --surface-solid: #fff;
+    --surface-raised: #eef1f8;
+    --input: #f5f7fd;
+    --text: #1a2233;
+    --muted: #56617a;
+    --subtle: #68758c;
+    --border: rgba(15, 23, 42, 0.12);
+    --border-light: rgba(15, 23, 42, 0.06);
+    --accent: #4f46e5;
+    --danger: #c22f47;
+    --ok: #087f5b;
+    --warn: #9a5b06;
+    --cyan: #087e98;
+    --gradient-text: linear-gradient(135deg, #4f46e5, #7e22ce 50%, #087e98);
+    --shadow-sm: 0 2px 8px #0f172a08;
+    --shadow-md: 0 8px 24px #0f172a12;
+    --shadow-lg: 0 20px 60px #0f172a20;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+.tsweb-ui {
+  --bg-base: var(--bg);
+  --bg-primary: var(--input);
+  --bg-secondary: var(--surface-solid);
+  --bg-card: var(--surface);
+  --bg-input: var(--input);
+  --bg-tertiary: var(--surface-raised);
+  --bg-hover: color-mix(in srgb, var(--primary) 10%, transparent);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --text-muted: var(--subtle);
+  --border-color: var(--border);
+  --border-glow: rgba(99, 102, 241, 0.55);
+  --accent-primary: var(--primary);
+  --accent-hover: var(--accent);
+  --accent-secondary: var(--ok);
+  --accent-violet: #8b5cf6;
+  --accent-cyan: var(--cyan);
+  --accent-warning: var(--warn);
+  --accent-error: var(--danger);
+  --glass-bg: var(--surface);
+  --glass-blur: blur(18px) saturate(140%);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.18s;
+  --dur-med: 0.3s;
+  --dur-slow: 0.5s;
+  font:
+    13px/1.6 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.tsweb-ui * {
+  box-sizing: border-box;
+}
+.tsweb-ui [hidden] {
+  display: none !important;
+}
+.tsweb-ui button,
+.tsweb-ui input,
+.tsweb-ui select,
+.tsweb-ui textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  max-width: 100%;
+  min-width: 0;
+  transition:
+    border-color 0.18s,
+    background 0.18s,
+    box-shadow 0.18s;
+}
+.tsweb-ui input,
+.tsweb-ui select {
+  min-height: 36px;
+}
+.tsweb-ui input::placeholder,
+.tsweb-ui textarea::placeholder {
+  color: var(--subtle);
+}
+.tsweb-ui button {
+  cursor: pointer;
+  background: var(--surface-raised);
+  font-weight: 500;
+}
+.tsweb-ui button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+.tsweb-ui button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.tsweb-ui :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.tsweb-ui input:focus,
+.tsweb-ui select:focus,
+.tsweb-ui textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.tsweb-ui button.primary {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-color: transparent;
+}
+.tsweb-ui button.primary:hover:not(:disabled) {
+  background: var(--gradient-primary);
+  box-shadow: 0 0 16px #6366f133;
+  filter: brightness(1.1);
+}
+.tsweb-ui button.danger {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 7%, transparent);
+}
+.tsweb-ui button.danger:hover:not(:disabled) {
+  border-color: var(--danger);
+}
+.tsweb-ui .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 7px;
+  background: transparent;
+}
+.nav-icon {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.tsweb-ui label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.tsweb-ui label input,
+.tsweb-ui label select,
+.tsweb-ui label textarea {
+  color: var(--text);
+  font-size: 13px;
+}
+.tsweb-ui input[type="checkbox"],
+.tsweb-ui input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--primary);
+}
+.tsweb-ui label:has(> input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tsweb-ui a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.tsweb-ui h1 {
+  font-size: 21px;
+  font-weight: 650;
+  margin: 3px 0 0;
+}
+.tsweb-ui h3 {
+  font-size: 14px;
+}
+.tsweb-ui p {
+  overflow-wrap: anywhere;
+}
+.tsweb-ui .muted {
+  color: var(--muted);
+}
+.tsweb-ui .error {
+  color: var(--danger);
+}
+.tsweb-ui .notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  background: var(--bg-hover);
+  border-radius: 8px;
+}
+.tsweb-ui .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.tsweb-ui .stack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.tsweb-ui .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.tsweb-ui .table-scroll {
+  overflow: auto;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+}
+.tsweb-ui table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tsweb-ui th,
+.tsweb-ui td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+.tsweb-ui th {
+  color: var(--subtle);
+  font-weight: 600;
+  font-size: 11px;
+  background: var(--input);
+  white-space: nowrap;
+}
+.tsweb-ui tbody tr {
+  transition: background 0.18s;
+}
+.tsweb-ui tbody tr:hover {
+  background: var(--bg-hover);
+}
+.tsweb-ui tbody tr:last-child td {
+  border-bottom: 0;
+}
+.tsweb-ui td button {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.tsweb-ui td.actions {
+  display: table-cell;
+}
+.tsweb-ui td.actions button {
+  margin: 2px 5px 2px 0;
+}
+.tsweb-ui pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+}
+.tsweb-ui .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tsweb-ui .badge {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--bg-hover);
+}
+.tsweb-ui .auth {
+  width: min(420px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 12vh 0 40px;
+}
+.tsweb-ui .auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.tsweb-ui .auth-brand .brand-title {
+  font-size: 30px;
+}
+.tsweb-ui .auth .ui-card {
+  padding: 28px;
+  border-top: 2px solid var(--primary);
+}
+.tsweb-ui .auth .ui-card h2 {
+  font-size: 20px;
+}
+.tsweb-ui .auth form > button {
+  width: 100%;
+  margin-top: 10px;
+}
+.tsweb-ui .shell {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-rows: 60px minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+.tsweb-ui .topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  z-index: 40;
+}
+.tsweb-ui .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.tsweb-ui .brand-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--gradient-primary);
+}
+.tsweb-ui .brand-title {
+  font-size: 21px;
+  font-weight: 750;
+  background: var(--gradient-text);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tsweb-ui .brand small {
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+.tsweb-ui .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.tsweb-ui .connection-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.tsweb-ui .status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--subtle);
+}
+.tsweb-ui .status-dot.online {
+  background: var(--ok);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 30%, transparent);
+}
+.tsweb-ui .user-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tsweb-ui aside {
+  padding: 20px 12px 14px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.tsweb-ui .server-switcher {
+  margin: 0 4px 4px;
+}
+.tsweb-ui .server-switcher > span {
+  font-size: 11px;
+  color: var(--subtle);
+}
+.tsweb-ui .server-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input);
+}
+.tsweb-ui .server-select select {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding-left: 0;
+  font-size: 12px;
+}
+.tsweb-ui aside nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.tsweb-ui #main-sidebar > nav {
+  --sidebar-scrollbar-thumb: color-mix(in srgb, var(--muted) 30%, transparent);
+  overflow-x: hidden;
+  padding-right: 4px;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--sidebar-scrollbar-thumb) transparent;
+}
+.tsweb-ui #main-sidebar > nav:hover,
+.tsweb-ui #main-sidebar > nav:focus-within {
+  --sidebar-scrollbar-thumb: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+.tsweb-ui #main-sidebar > nav::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tsweb-ui #main-sidebar > nav::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 8px;
+}
+.tsweb-ui #main-sidebar > nav::-webkit-scrollbar-thumb {
+  background: var(--sidebar-scrollbar-thumb);
+  background-clip: padding-box;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.tsweb-ui #main-sidebar > nav::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.tsweb-ui nav h2 {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--subtle);
+  margin: 20px 12px 8px;
+}
+.tsweb-ui aside nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 8px 12px;
+  margin: 3px 0;
+  color: var(--muted);
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.tsweb-ui aside nav a:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+.tsweb-ui aside nav a.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 25%, transparent);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.tsweb-ui .nav-group {
+  margin: 3px 0;
+}
+.tsweb-ui .nav-group-toggle {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 8px 12px;
+  color: var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tsweb-ui .nav-group-chevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: transform 220ms cubic-bezier(.2,.7,.2,1);
+}
+.tsweb-ui .nav-group-chevron.expanded {
+  transform: rotate(90deg);
+}
+.tsweb-ui .nav-group-toggle:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+.tsweb-ui .nav-group-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 240ms cubic-bezier(.2,.7,.2,1), opacity 180ms ease, visibility 0s 240ms;
+}
+.tsweb-ui .nav-group-content.expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.tsweb-ui .nav-group-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 380px) {
+  .tsweb-ui .topbar .workspace-location > span {
+    display: none;
+  }
+  .tsweb-ui .topbar .workspace-location {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tsweb-ui .topbar-brand,
+  .tsweb-ui .topbar-actions {
+    flex-shrink: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tsweb-ui .nav-group-content,
+  .tsweb-ui .nav-group-chevron {
+    transition: none;
+  }
+}
+.tsweb-ui .nav-children {
+  margin-left: 12px;
+  border-left: 1px solid var(--border-light);
+  padding-left: 4px;
+}
+.tsweb-ui .sidebar-settings-table small { display: block; color: var(--muted); }
+.tsweb-ui .sidebar-settings-table input[type="checkbox"] { width: auto; }
+.tsweb-ui .sidebar-settings-section th { color: var(--text); background: var(--bg-hover); }
+.tsweb-ui .sidebar-settings-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.tsweb-ui .sidebar-bottom {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 12px;
+  flex-shrink: 0;
+}
+.tsweb-ui .sidebar-bottom select {
+  min-height: 32px;
+  font-size: 12px;
+}
+.tsweb-ui .sidebar-settings-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  color: var(--muted);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+}
+.tsweb-ui .sidebar-settings-link:hover { color: var(--text); background: var(--bg-hover); }
+.tsweb-ui .sidebar-settings-link.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.tsweb-ui .sidebar-caption {
+  color: var(--subtle);
+  font-size: 11px;
+  text-align: center;
+}
+.tsweb-ui .workspace {
+  padding: 26px 28px;
+  min-width: 0;
+  overflow-y: auto;
+}
+.tsweb-ui .workspace.servers-workspace {
+  padding: 22px 20px;
+}
+.tsweb-ui .workspace.bans-workspace {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tsweb-ui .bans-workspace > .ban-list {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tsweb-ui .bans-workspace .ban-overview-bar {
+  flex-shrink: 0;
+}
+.tsweb-ui .bans-workspace .ban-content {
+  flex: 1;
+  height: auto;
+  min-height: 360px;
+}
+.tsweb-ui .workspace.plugins-workspace {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.tsweb-ui .workspace.plugins-workspace > :not(.installed-page) {
+  flex-shrink: 0;
+}
+.tsweb-ui .workspace.world-workspace {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.tsweb-ui .workspace.world-workspace > :not(.world-page) {
+  flex-shrink: 0;
+}
+@media (max-width: 680px) {
+  .tsweb-ui .workspace.servers-workspace {
+    padding: 16px 12px;
+  }
+}
+.tsweb-ui .eyebrow {
+  color: var(--subtle);
+  font-size: 11px;
+}
+.tsweb-ui .mobile-menu,
+.tsweb-ui .nav-scrim {
+  display: none;
+}
+.tsweb-ui ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tsweb-ui ::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+.tsweb-ui ::-webkit-scrollbar-thumb:hover {
+  background: var(--subtle);
+}
+@media (max-width: 760px) {
+  .tsweb-ui .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr);
+  }
+  .tsweb-ui .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .tsweb-ui .mobile-menu {
+    display: inline-flex;
+  }
+  .tsweb-ui .brand {
+    margin-right: auto;
+    gap: 8px;
+  }
+  .tsweb-ui .brand small,
+  .tsweb-ui .connection-label,
+  .tsweb-ui .user-name {
+    display: none;
+  }
+  .tsweb-ui .topbar-actions {
+    gap: 6px;
+  }
+  .tsweb-ui aside {
+    position: fixed;
+    top: 56px;
+    bottom: 0;
+    left: 0;
+    width: min(280px, 85%);
+    z-index: 35;
+    background: var(--surface-solid);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.2s,
+      visibility 0.2s;
+  }
+  .tsweb-ui .nav-open aside {
+    transform: translateX(0);
+    visibility: visible;
+  }
+  .tsweb-ui .nav-scrim {
+    display: block;
+    position: fixed;
+    inset: 56px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: #02050d99;
+    z-index: 30;
+  }
+  .tsweb-ui .workspace {
+    padding: 20px 16px;
+  }
+  .tsweb-ui .ui-card {
+    padding: 16px;
+  }
+  .tsweb-ui th,
+  .tsweb-ui td {
+    padding: 10px;
+  }
+  .tsweb-ui .ui-modal {
+    padding: 18px;
+  }
+  .tsweb-ui .ui-backdrop {
+    padding: 12px;
+  }
+  .tsweb-ui .ui-pager {
+    gap: 8px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tsweb-ui *,
+  .tsweb-ui *::before,
+  .tsweb-ui *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

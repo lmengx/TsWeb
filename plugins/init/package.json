@@ -1,0 +1,13 @@
+{
+  "name": "init",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "服务器接入与初始化引导：手动／本机／远程接入，SSC、注册登录、反作弊与玩家组权限设置",
+  "tsweb": {
+    "autoload": true,
+    "bundled": true,
+    "accessApi": 1
+  }
+}

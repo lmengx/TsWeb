@@ -1,0 +1,393 @@
+.json-configurator {
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+.json-configurator * {
+  box-sizing: border-box;
+}
+.json-configurator button,
+.json-configurator input,
+.json-configurator textarea,
+.json-configurator select {
+  font: inherit;
+  color: inherit;
+}
+.json-configurator button {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.json-configurator button:hover:not(:disabled) {
+  background: var(--surface-raised);
+}
+.json-configurator button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.json-configurator input,
+.json-configurator textarea,
+.json-configurator select {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-solid);
+  padding: 8px 10px;
+  width: 100%;
+  outline-offset: 2px;
+}
+.json-configurator textarea {
+  resize: vertical;
+  line-height: 1.5;
+  min-height: 72px;
+}
+.json-config-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-solid);
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.json-config-toolbar > input {
+  max-width: 340px;
+}
+.json-config-toolbar > div {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.json-root-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+.json-root-heading h3 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 650;
+}
+.json-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 260px) 34px;
+  gap: 14px;
+  align-items: center;
+  min-height: 75px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+.json-field-label {
+  min-width: 0;
+}
+.json-field-label label {
+  display: grid;
+  gap: 6px;
+}
+.json-field-label strong {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.json-field-label small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.json-control {
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.json-control > input,
+.json-control > textarea,
+.json-control > select {
+  width: 100%;
+}
+.json-configurator .json-section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  text-align: left;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 100%;
+}
+.json-section-toggle strong {
+  font-size: 15px;
+}
+.json-section-toggle small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.json-expand {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.15s;
+}
+.json-expand.expanded {
+  transform: rotate(90deg);
+}
+.json-section-key {
+  display: block;
+  margin: 5px 0 0 20px;
+}
+.json-number-wrap {
+  width: 100%;
+  max-width: 190px;
+}
+.json-number {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.json-configurator .json-number input {
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+  width: 100%;
+  padding: 8px 3px;
+}
+.json-configurator .json-number button {
+  flex: 0 0 34px;
+  border: 0;
+  border-radius: 0;
+  padding: 7px;
+  font-size: 16px;
+}
+.json-number button:first-child {
+  border-right: 1px solid var(--border);
+}
+.json-number button:last-child {
+  border-left: 1px solid var(--border);
+}
+.json-number:has([aria-invalid="true"]) {
+  border-color: var(--danger);
+}
+.json-configurator .json-field-error {
+  display: block;
+  font-size: 11px;
+  color: var(--danger);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.json-secret {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.json-configurator .json-secret input {
+  border: 0;
+  padding-right: 0;
+}
+.json-configurator .json-secret button {
+  padding: 5px 7px;
+  border: 0;
+  display: grid;
+  place-items: center;
+}
+.json-secret svg {
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+}
+.json-configurator .json-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  min-height: 32px;
+}
+.json-switch > span {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  background: var(--border);
+  border-radius: 20px;
+  transition: background 0.15s;
+}
+.json-switch > span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.15s;
+}
+.json-switch.enabled > span {
+  background: var(--accent);
+}
+.json-switch.enabled > span::after {
+  transform: translateX(15px);
+  background: white;
+}
+.json-switch small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.json-field-menu {
+  position: relative;
+  align-self: center;
+}
+.json-field-menu > summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.json-field-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.json-field-menu > summary:hover {
+  background: var(--surface-raised);
+}
+.json-field-menu svg {
+  width: 16px;
+  height: 16px;
+}
+.json-field-actions {
+  position: fixed;
+  z-index: 10002;
+  width: 170px;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px;
+  box-shadow: 0 8px 24px #0003;
+  display: grid;
+  gap: 3px;
+}
+.json-field-actions button {
+  border: 0;
+  text-align: left;
+  padding: 8px;
+}
+.json-field-actions label {
+  padding: 5px;
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.json-field-actions select {
+  font-size: 12px;
+}
+.json-field-actions .json-delete {
+  color: var(--danger);
+}
+.json-nested {
+  margin-left: 18px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+.json-add-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--surface-raised);
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+.json-add-form > input {
+  flex: 1;
+  min-width: 100px;
+}
+.json-add-form > select {
+  width: 100px;
+}
+.json-add-form small {
+  width: 100%;
+  margin: 0;
+}
+.json-empty {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 15px 0;
+  margin: 0;
+}
+.json-load-more {
+  margin: 12px 0;
+}
+.json-config-error {
+  color: var(--danger);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 0 0 12px;
+}
+@media (max-width: 650px) {
+  .json-field-row {
+    grid-template-columns: minmax(0, 1fr) 34px;
+    gap: 10px;
+    padding: 13px 0;
+  }
+  .json-field-label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .json-control {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+  .json-field-menu {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: start;
+  }
+  .json-number-wrap {
+    max-width: 210px;
+  }
+  .json-nested {
+    margin-left: 7px;
+    padding-left: 9px;
+  }
+  .json-root-heading h3 {
+    font-size: 17px;
+  }
+  .json-config-toolbar {
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .json-config-toolbar > input {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .json-config-toolbar > div {
+    margin-left: auto;
+  }
+  .json-field-label strong {
+    font-size: 13px;
+  }
+}

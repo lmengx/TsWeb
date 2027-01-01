@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <AssemblyName>TsWebTrafficForward</AssemblyName><Version>1.0.1</Version>
+    <OutputPath>.</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">../../../../../TsWeb/plugin/api</TsWebApiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="TShockAPI"><HintPath>$(TsWebApiDir)/TShockAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TerrariaServer"><HintPath>$(TsWebApiDir)/TerrariaServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OTAPI"><HintPath>$(TsWebApiDir)/OTAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HttpServer"><HintPath>$(TsWebApiDir)/HttpServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ModFramework"><HintPath>$(TsWebApiDir)/ModFramework.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

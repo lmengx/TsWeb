@@ -1,0 +1,24 @@
+{
+  "name": "performance",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "description": "性能诊断：更新耗时、网络流量、连接质量与卡顿事件回放",
+  "releaseNotes": "改善玩家 TCP 延迟读取：兼容私有继承字段、多层与 object 包装，Linux 改用 .NET 原生 Socket 选项接口；显示连接实现、读取路径与系统错误码，便于定位仍不可读的连接。新增后台监控、手动基础留档与深度诊断对照说明，记录列表标明来源；明确关闭浏览器仍采集、内存历史与落盘事件的区别。面板端与游戏端 DLL 需同时更新。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/TsWebPerformance.dll"
+    ],
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  }
+}

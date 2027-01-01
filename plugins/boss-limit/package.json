@@ -1,0 +1,29 @@
+{
+  "name": "boss-limit",
+  "version": "1.0.5",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "Boss 召唤策略、时间解锁、死亡幽灵与晚入血量补偿。",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/BossLimit.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "修复浏览器缺少 structuredClone 时无法读取和保存 Boss 限制配置的问题。"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "house",
+  "version": "1.3.1",
+  "type": "module",
+  "main": "index.js",
+  "description": "房屋保护、进入指令及建筑存档管理与图格预览",
+  "releaseNotes": "支持在自动化重开档任务中按旧世界清理房屋保护。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/House.dll"
+    ],
+    "requires": [
+      "world-preview"
+    ],
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  }
+}

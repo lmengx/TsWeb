@@ -1,0 +1,24 @@
+{
+  "name": "vote",
+  "version": "2.1.14",
+  "type": "module",
+  "main": "index.js",
+  "description": "玩家投票：网页与 QQ 群参与、游玩时长加权、自主提案和轮次管理",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "tags": [
+      "QQ管理"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "玩家投票登录复用面板的加密登录逻辑，兼容缺少 WebCrypto 但支持安全随机数的浏览器。修复旧浏览器的键盘焦点切换。"
+}

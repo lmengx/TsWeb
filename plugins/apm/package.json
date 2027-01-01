@@ -1,0 +1,26 @@
+{
+  "name": "apm",
+  "version": "1.3.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "浏览和搜索 TShock 插件文档，安装、更新和卸载插件，对照文档编辑独立授权的配置页。",
+  "releaseNotes": "入门指南使用面板通用弹窗，兼容无原生对话框支持的浏览器，并改善候选路径显示。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "requires": [
+      "file-manager",
+      "config-anything"
+    ],
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  }
+}

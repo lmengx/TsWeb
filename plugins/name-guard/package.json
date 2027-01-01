@@ -1,0 +1,17 @@
+{
+  "name": "name-guard",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "玩家名防护：入服时拒绝完整保留名、单个星号名称、换行、控制符和不可见格式字符。",
+  "releaseNotes": "修正星号误判：只拒绝名称恰好为 *，允许玩家*、*玩家、玩*家等包含星号的正常名称。控制符和保留名防护保持生效。",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "tags": ["漏洞修复"],
+    "dll": ["./plugin/NameGuard.dll"]
+  }
+}

@@ -1,0 +1,171 @@
+/* Shared by the item / projectile editors, log filters and local plans preview.
+   Preserve native form semantics, keyboard navigation and touch pickers. */
+:is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+  select {
+  --ac-line: var(--line, var(--border-color, var(--border)));
+  --ac-menu: var(--paper, var(--surface-solid, var(--bg-card)));
+  --ac-ink: var(--ink, var(--text-primary, var(--text)));
+  --ac-brand: var(--active, var(--accent-primary, var(--accent)));
+  --ac-hover: color-mix(in srgb, var(--ac-brand) 8%, var(--ac-menu));
+  --ac-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%237885a0' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  appearance: none;
+  background: var(--ac-menu) var(--ac-arrow) no-repeat right 8px center;
+  border: 1px solid var(--ac-line);
+  border-radius: 8px;
+  padding-inline: 10px 27px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  transition:
+    border-color 0.14s,
+    box-shadow 0.14s;
+}
+:is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+  select:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+:is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+  select:enabled:hover {
+  border-color: color-mix(in srgb, var(--ac-brand) 64%, var(--ac-line));
+}
+:is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+  select:focus-visible {
+  outline: 2px solid var(--ac-brand);
+  outline-offset: 1px;
+}
+:is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+  select
+  option {
+  color: var(--ac-ink);
+  background: var(--ac-menu);
+  font-weight: 400;
+}
+@supports (appearance: base-select) {
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select,
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select::picker(select) {
+    appearance: base-select;
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select {
+    align-items: center;
+    gap: 5px;
+    padding-inline-end: 10px;
+    background-image: none;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select::picker-icon {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    margin: -3px 2px 0 auto;
+    border: solid currentColor;
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+    opacity: 0.72;
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select:open::picker-icon {
+    transform: rotate(225deg);
+    margin-top: 4px;
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select:open {
+    border-color: var(--ac-brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac-brand) 13%, transparent);
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select::picker(select) {
+    background: var(--ac-menu);
+    border: 1px solid var(--ac-line);
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow:
+      0 10px 34px #0c153425,
+      0 2px 6px #0c153410;
+    margin-block: 4px;
+    min-width: max(148px, anchor-size(width));
+    max-width: calc(100vw - 20px);
+    max-height: min(312px, 47dvh);
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select
+    option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 34px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    line-height: 1.5;
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select
+    option:checked {
+    background: var(--ac-hover);
+    color: var(--ac-brand);
+    font-weight: 600;
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select
+    option::checkmark {
+    order: 1;
+    color: var(--ac-brand);
+    font-weight: bold;
+  }
+  :is(.ac-plans, .aclog-content, .rule-command-editor, .ban-duration-picker)
+    select
+    option:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--ac-brand) 14%, var(--ac-menu));
+  }
+}
+#app .proj-restrict-view .config-controls > .rule-settings {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--surface-solid);
+}
+#app .proj-restrict-view .config-controls .config-row .interval-input {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--input);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+#app
+  :is(
+    .proj-restrict-view .rule-card,
+    .misc-page .settings-card,
+    .aclog-content .facet-panel,
+    .proj-restrict-view .rule-workspace
+  ) {
+  box-shadow: 0 2px 8px #101e3906;
+  border-radius: 12px;
+}
+#app :is(.misc-page .feature-row, .proj-restrict-view .rule-card):hover {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+}
+#app .aclog-content .filter-bar :is(input, select) {
+  min-height: 34px;
+  border-radius: 8px;
+}
+#app .aclog-content .facet-mode select {
+  padding-inline: 8px 24px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+@supports (appearance: base-select) {
+  #app .aclog-content .facet-mode select {
+    padding-inline-end: 8px;
+  }
+}

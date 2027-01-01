@@ -1,0 +1,41 @@
+{
+  "name": "tsweb-cordis",
+  "version": "0.1.3",
+  "private": true,
+  "type": "module",
+  "description": "TSWeb cordis 插件宿主（仅 cordis 框架 + 插件加载，无任何业务逻辑）",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "build:client": "node scripts/build-client.mjs",
+    "test:client": "node --test client/test/*.test.mjs",
+    "test:auth": "node --test plugins/accounts/test/*.test.mjs",
+    "check:access": "node scripts/check-access.mjs",
+    "test:architecture": "node scripts/test-architecture.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "bcryptjs": "^3.0.3",
+    "express": "^5.2.1",
+    "saxes": "^6.0.0",
+    "sharp": "^0.35.5",
+    "tar": "^7.5.22",
+    "vue": "^3.5.44",
+    "vue-router": "^4.6.4",
+    "ws": "^8.22.0",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/test-utils": "^2.5.1",
+    "jsdom": "^26.1.0",
+    "markdown-it": "^14.3.3",
+    "node-forge": "1.4.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.9.10",
+    "vite": "^6.4.4"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

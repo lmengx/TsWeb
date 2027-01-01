@@ -1,0 +1,52 @@
+// Shared host page metadata keeps route, sidebar and settings catalog in sync.
+import { NAV_ORDER, SYSTEM_NAV_ORDER } from "./navigation-order.js";
+export const builtinPages = [
+  {
+    id: "overview",
+    feature: "web:overview",
+    icon: "grid",
+    title: "总览",
+    path: "/s/overview",
+    section: "server",
+    sidebar: { order: NAV_ORDER.OVERVIEW },
+  },
+  {
+    id: "servers",
+    feature: "web:servers",
+    icon: "server",
+    title: "服务器管理",
+    path: "/b/servers",
+    section: "backend",
+    ownHeader: true,
+    hidden: true,
+    sidebar: { order: 0 },
+  },
+  {
+    id: "plugins",
+    feature: "web:plugins",
+    icon: "layers",
+    title: "已安装插件",
+    path: "/b/plugins",
+    section: "backend",
+    ownHeader: true,
+    sidebar: false,
+  },
+  {
+    id: "accounts",
+    feature: "accounts:self",
+    icon: "key",
+    title: "账户管理",
+    path: "/b/accounts",
+    section: "backend",
+    sidebar: { order: SYSTEM_NAV_ORDER.ACCOUNTS },
+  },
+  {
+    id: "sidebar",
+    feature: "web:sidebar",
+    icon: "layers",
+    title: "侧边栏设置",
+    path: "/b/sidebar",
+    section: "backend",
+    sidebar: false,
+  },
+];

@@ -1,0 +1,503 @@
+.ac-plans.projectile {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  --space: clamp(10px, 1.8dvh, 18px);
+  --scroll-thumb: color-mix(in srgb, var(--gray) 43%, transparent);
+}
+.ac-plans.projectile .bar .top {
+  gap: 14px;
+  height: 66px;
+}
+.ac-plans.projectile .bar .crumb {
+  padding-left: 14px;
+}
+.ac-plans.projectile .projectile-settings {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 8px;
+}
+.ac-plans.projectile .projectile-settings .detect-switch {
+  margin: 0;
+  padding-left: 16px;
+  border-radius: 0;
+  border-left: 1px solid var(--line);
+}
+.ac-plans.projectile .damage-help {
+  font-size: 13px;
+  color: var(--gray);
+  padding: 5px;
+}
+.ac-plans.projectile .damage-help:hover {
+  color: var(--active);
+  background: var(--tint);
+}
+@container plan-area (min-width:1120px) {
+  .ac-plans.projectile .damage-help span {
+    display: none;
+  }
+  .ac-plans.projectile .damage-help {
+    margin-left: -10px;
+  }
+}
+@container plan-area (max-width:1119px) {
+  .ac-plans.projectile .bar .top {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0;
+    column-gap: 10px;
+  }
+  .ac-plans.projectile .bar .crumb {
+    height: 54px;
+  }
+  .ac-plans.projectile .projectile-settings {
+    order: 1;
+    width: 100%;
+    margin: 0;
+    padding-block: 7px;
+    border-top: 1px solid var(--hair);
+  }
+  .ac-plans.projectile .projectile-settings .detect-switch {
+    margin-left: auto;
+    padding-left: 0;
+    border: 0;
+  }
+}
+.projectile-settings .server-tabs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--base);
+  border-radius: 10px;
+}
+.ac-plans.projectile .server-tabs button {
+  height: 32px;
+  min-width: 70px;
+  font-size: 13px;
+  color: var(--gray);
+  padding: 0 12px;
+  border: 1px solid transparent;
+}
+.ac-plans.projectile .server-tabs button:is(:hover, [aria-pressed="true"]) {
+  background: var(--tint);
+  color: var(--active);
+  border-color: color-mix(in srgb, var(--active) 28%, var(--tint));
+  font-weight: 600;
+}
+.ac-plans.projectile .server-tabs button i {
+  width: 6px;
+  height: 6px;
+  background: var(--hot);
+  border-radius: 50%;
+}
+
+.ac-plans.projectile .damage-footer {
+  flex: none;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 7px 10px;
+  background: var(--paper);
+}
+.ac-plans.projectile .damage-card {
+  padding: 6px 10px;
+  width: 100%;
+  gap: 11px;
+  text-align: left;
+}
+.ac-plans.projectile .damage-card:hover,
+.ac-plans.projectile .damage-mobile:hover {
+  background: var(--soft);
+}
+.ac-plans.projectile .damage-card strong,
+.ac-plans.projectile .damage-card small {
+  display: block;
+  line-height: 1.6;
+}
+.ac-plans.projectile .damage-card small,
+.ac-plans.projectile .damage-card > svg,
+.ac-plans.projectile .damage-scope {
+  color: var(--gray);
+  font-size: 12px;
+}
+.ac-plans.projectile .damage-badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--active);
+}
+.ac-plans.projectile .damage-badge svg {
+  width: 21px;
+  height: 21px;
+}
+.ac-plans.projectile .damage-mobile {
+  display: none;
+}
+.ac-plans.projectile dialog.damage-dialog {
+  width: min(460px, 94%);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+.ac-plans.projectile .damage-dialog .panel-title > svg {
+  color: var(--active);
+  width: 20px;
+  height: 20px;
+}
+.ac-plans.projectile .damage-dialog .limit-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: -5px;
+}
+.ac-plans.projectile .limit-options button {
+  padding: 6px 0;
+  color: var(--gray);
+  font-size: 12px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.ac-plans.projectile .limit-options button:is(:hover, [aria-pressed="true"]) {
+  background: var(--tint);
+  border-color: var(--active);
+  color: var(--active);
+}
+.ac-plans.projectile .damage-dialog .ban-duration-picker {
+  margin-top: 0;
+}
+.ac-plans.projectile .damage-summary,
+.ac-plans.projectile .damage-error {
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--gray);
+  border-radius: 9px;
+  background: var(--soft);
+}
+.ac-plans.projectile .damage-summary b {
+  color: var(--ink);
+}
+.ac-plans.projectile .damage-error {
+  background: var(--cream);
+  color: var(--hot);
+}
+
+.ac-plans.projectile .global-label {
+  display: inline-flex;
+  vertical-align: 2px;
+  margin-left: 8px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--active);
+  background: var(--tint);
+  border-radius: 5px;
+}
+.ac-plans.projectile .library {
+  background: color-mix(in srgb, var(--soft) 80%, var(--tint));
+}
+.ac-plans.projectile .plan.selected {
+  background: color-mix(in srgb, var(--active) 11%, var(--paper));
+  border-color: color-mix(in srgb, var(--active) 45%, var(--line));
+}
+.ac-plans.projectile .library-title,
+.ac-plans.projectile .editor > .panel-title {
+  min-height: 62px;
+}
+.ac-plans.projectile .library-title {
+  height: 63px;
+}
+.ac-plans.projectile .rule-scroll,
+.ac-plans.projectile .plans {
+  scrollbar-color: var(--scroll-thumb) transparent;
+  scrollbar-width: thin;
+}
+.ac-plans.projectile .rule-row {
+  min-height: 51px;
+}
+.ac-plans.projectile .rule-row .item-link img {
+  box-sizing: content-box;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  padding: 3px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--soft) 80%, var(--line));
+}
+.ac-plans.projectile .rule-row .item-link {
+  gap: 9px;
+}
+.ac-plans.projectile .rule-row .identity > small {
+  color: var(--gray);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ac-plans.projectile .group-line {
+  background: color-mix(in srgb, var(--tint) 60%, var(--paper));
+}
+.ac-plans.projectile .group-line small {
+  font-weight: 500;
+  color: var(--active);
+  border-radius: 5px;
+  padding: 1px 6px;
+  background: color-mix(in srgb, var(--active) 10%, transparent);
+}
+.ac-plans.projectile .rule-row .ops button.danger:not(:hover, :focus-visible) {
+  background: none;
+  color: var(--gray);
+}
+.ac-plans.projectile .cols {
+  --id-width: 58px;
+  grid-template-columns: minmax(0, 1fr) clamp(132px, 23%, 180px) 76px;
+  gap: 16px;
+}
+.ac-plans.projectile .proj-source {
+  display: none;
+}
+@container (min-width:715px) {
+  .ac-plans.projectile .cols {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, 24%) clamp(128px, 17%, 158px)
+      74px;
+    gap: clamp(12px, 1.5vw, 24px);
+  }
+  .ac-plans.projectile .proj-source {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .ac-plans.projectile .rule-row .proj-source {
+    font-size: 13px;
+    color: color-mix(in srgb, var(--ink) 52%, var(--gray));
+  }
+  .ac-plans.projectile .proj-source img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    flex: none;
+  }
+  .ac-plans.projectile .proj-source span {
+    line-height: 1.4;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.ac-plans.projectile .rule-row .identity .proj-english {
+  color: var(--gray);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (min-width:925px) {
+  .ac-plans.projectile .identity:has(.proj-english) {
+    grid-template-columns: auto auto minmax(0, 1fr) var(--id-width);
+  }
+  .ac-plans.projectile .identity .proj-english {
+    grid-column: 3;
+    padding: 0 12px 0 6px;
+  }
+  .ac-plans.projectile .identity:has(.proj-english) > small {
+    grid-column: 4;
+  }
+}
+@container (max-width:924px) {
+  .ac-plans.projectile .proj-english {
+    display: none;
+  }
+}
+@container (max-width:649px) {
+  .ac-plans.projectile .cols {
+    grid-template-columns: minmax(0, 1fr) 119px 64px;
+    gap: 10px;
+  }
+}
+@container (max-width: 635px) {
+  .ac-plans.projectile .editor-tools:not(:has(.stage-filter)) .secondary {
+    flex: 1;
+    margin: 0;
+  }
+  .ac-plans.projectile .editor-tools:not(:has(.stage-filter)) .button-detail {
+    display: inline;
+  }
+  .ac-plans.projectile .editor-tools:not(:has(.stage-filter)) .secondary svg {
+    display: block;
+  }
+  .ac-plans.projectile .footnote > span {
+    text-wrap: pretty;
+  }
+}
+@container (max-width:490px) {
+  .ac-plans.projectile .rule-row.cols {
+    grid-template-columns: minmax(0, 1fr) 100px 62px;
+    gap: 6px;
+    padding: 8px 9px;
+  }
+  .ac-plans.projectile .rule-row .identity {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1px 0;
+    align-items: center;
+  }
+  .ac-plans.projectile .rule-row .identity > .item-link {
+    grid-column: 2;
+    gap: 7px;
+  }
+  .ac-plans.projectile .rule-row .identity > .item-link img {
+    width: 21px;
+    height: 21px;
+    padding: 2px;
+  }
+  .ac-plans.projectile .rule-row .identity > :is(small, .cmd-preview, .qty) {
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 32px;
+    font-size: 11px;
+  }
+  .ac-plans.projectile .identity :is(.drag-handle, input[type="checkbox"]) {
+    margin-right: 5px;
+  }
+  .ac-plans.projectile .rule-row .ops {
+    gap: 0;
+  }
+  .ac-plans.projectile .rule-row select.action-select {
+    font-size: 12px;
+    padding-left: 7px;
+  }
+  .ac-plans.projectile .rule-row.moving > span,
+  .ac-plans.projectile .rule-row.selecting > span {
+    font-size: 12px;
+  }
+  .ac-plans.projectile .rule-row.selecting > small {
+    text-align: center;
+  }
+}
+.ac-plans.projectile dialog .fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ac-plans.projectile .help {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 850px) {
+  .ac-plans.projectile .rule-fields-preview + .rule-picker:before {
+    content: "选择弹幕";
+  }
+}
+
+@container plan-area (max-width: 767px) {
+  .ac-plans.projectile .damage-footer {
+    display: none;
+  }
+  .ac-plans.projectile .damage-mobile {
+    display: inline-flex;
+    color: var(--active);
+    font-size: 13px;
+  }
+  .ac-plans.projectile .projectile-settings {
+    gap: 12px;
+  }
+  .ac-plans.projectile .server-tabs button {
+    min-width: 0;
+    padding: 0 9px;
+  }
+  .ac-plans.projectile .damage-help span {
+    display: none;
+  }
+  .ac-plans.projectile .damage-help {
+    padding-left: 9px;
+  }
+}
+@container plan-area (max-width: 480px) {
+  .ac-plans.projectile .server-tabs button {
+    height: 27px;
+    padding: 0 5px;
+    font-size: 12px;
+  }
+  .ac-plans.projectile .projectile-settings {
+    gap: 6px;
+    padding: 6px 0;
+  }
+  .ac-plans.projectile .projectile-settings .detect-switch {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .ac-plans.projectile .damage-mobile {
+    padding: 6px 8px;
+    background: var(--tint);
+    font-size: 12px;
+  }
+  .ac-plans.projectile .damage-mobile svg {
+    display: none;
+  }
+  .ac-plans.projectile .damage-help {
+    padding-left: 5px;
+  }
+}
+@container plan-area (max-width: 362px) {
+  .ac-plans.projectile .projectile-settings {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .ac-plans.projectile .projectile-settings .detect-switch {
+    margin-left: 0;
+  }
+  .ac-plans.projectile .damage-help {
+    display: none;
+  }
+}
+
+@container plan-area (max-width: 650px) {
+  .ac-plans.projectile .bar .top {
+    column-gap: 4px;
+  }
+  .ac-plans.projectile .bar .crumb {
+    height: 48px;
+    padding-left: 4px;
+  }
+}
+@container plan-area (max-width: 420px) {
+  .ac-plans.projectile .bar .top {
+    column-gap: 2px;
+  }
+}
+@media (max-height: 810px) {
+  .ac-plans.projectile .plan .choose {
+    padding-block: 9px;
+  }
+}
+@media (max-height: 700px) {
+  .ac-plans.projectile .plan .choose {
+    padding-block: 6px;
+  }
+  .ac-plans.projectile .library-title,
+  .ac-plans.projectile .editor > .panel-title {
+    min-height: 50px;
+    height: auto;
+  }
+  .ac-plans.projectile .damage-footer {
+    padding-block: 4px;
+  }
+}
+
+@container plan-area (min-width: 920px) {
+  .ac-plans.projectile:not(.standalone) .bar .top {
+    flex-wrap: nowrap;
+    height: 62px;
+    gap: 10px;
+  }
+  .ac-plans.projectile:not(.standalone) .projectile-settings {
+    order: 0;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    gap: 8px;
+    border: none;
+  }
+  .ac-plans.projectile:not(.standalone) .damage-help span { display: none }
+  .ac-plans.projectile:not(.standalone) .damage-help { margin: 0 }
+}
