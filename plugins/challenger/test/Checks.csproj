@@ -4,7 +4,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Api>$(MSBuildThisFileDirectory)../../../../../TsWeb/plugin/api</Api>
+    <Api>$(TsWebApiDir)</Api>
+    <Api Condition="'$(Api)' == ''">$(MSBuildThisFileDirectory)../../../../../TsWeb/plugin/api</Api>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../plugin/TsWebChallenger.csproj" />

@@ -30,7 +30,7 @@ test('actual Boss guard replays summon packets, fish packets, world transitions 
   fs.mkdirSync(path.join(root, 'tmp'), { recursive: true })
   const dir = fs.mkdtempSync(path.join(root, 'tmp/boss-summon-checks-'))
   // NPCID constants come from the same API used by the production DLL; game state and hooks are isolated.
-  const api = path.resolve(root, '../../TsWeb/plugin/api/OTAPI.dll')
+  const api = path.resolve(process.env.TsWebApiDir || process.env.TSWEB_API_DIR || path.resolve(root, '../../TsWeb/plugin/api'), 'OTAPI.dll')
   const source = path.join(root, 'plugins/anti-cheat/plugin/BossSummonGuard.cs')
   const fixture = path.join(root, 'plugins/anti-cheat/test/fixtures/boss-summon.cs')
   fs.writeFileSync(path.join(dir, 'Checks.csproj'), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><NoWarn>CS0436</NoWarn></PropertyGroup><ItemGroup><Reference Include="OTAPI"><HintPath>${xml(api)}</HintPath></Reference><Compile Include="${xml(source)}"/><Compile Include="${xml(fixture)}"/></ItemGroup></Project>`)
@@ -45,7 +45,7 @@ test('Boss biome validation scans actual OTAPI tiles and uses vanilla thresholds
   const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
   fs.mkdirSync(path.join(root, 'tmp'), { recursive: true })
   const dir = fs.mkdtempSync(path.join(root, 'tmp/boss-biome-native-'))
-  const api = path.resolve(root, '../../TsWeb/plugin/api')
+  const api = (process.env.TsWebApiDir || process.env.TSWEB_API_DIR || path.resolve(root, '../../TsWeb/plugin/api'))
   const source = path.join(root, 'plugins/anti-cheat/plugin/BossSummonGuard.cs')
   const fixture = path.join(root, 'plugins/anti-cheat/test/fixtures/boss-biome-native.cs')
   fs.writeFileSync(path.join(dir, 'Checks.csproj'), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><NoWarn>CS0436</NoWarn></PropertyGroup><ItemGroup><PackageReference Include="Newtonsoft.Json" Version="13.0.3"/><Reference Include="OTAPI"><HintPath>${xml(path.join(api, 'OTAPI.dll'))}</HintPath></Reference><Reference Include="ModFramework"><HintPath>${xml(path.join(api, 'ModFramework.dll'))}</HintPath></Reference><Compile Include="${xml(source)}"/><Compile Include="${xml(fixture)}"/></ItemGroup></Project>`)

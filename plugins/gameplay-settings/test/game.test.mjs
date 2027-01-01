@@ -19,7 +19,7 @@ test('compiled game plugin: legacy conflict detection, idle REST queue, errors a
  const dir=fs.mkdtempSync(path.join(root,'tmp/gameplay-main-'));
  const project=fileURLToPath(new URL('../plugin/GameplaySettings.csproj',import.meta.url));
  const program=fileURLToPath(new URL('./fixtures/main-checks.cs',import.meta.url));
- const api=path.resolve(root,'../../TsWeb/plugin/api');
+ const api=(process.env.TsWebApiDir || process.env.TSWEB_API_DIR || path.resolve(root, '../../TsWeb/plugin/api'));
  const refs=['TShockAPI','TerrariaServer','OTAPI','HttpServer','ModFramework'].map(name=>`<Reference Include="${name}"><HintPath>${api}/${name}.dll</HintPath></Reference>`).join('');
  fs.writeFileSync(path.join(dir,'Checks.csproj'),`<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup><Compile Include="${program}"/><ProjectReference Include="${project}"/>${refs}</ItemGroup></Project>`);
  const r=spawnSync('dotnet',['run','--project',path.join(dir,'Checks.csproj'),'-c','Release','--verbosity','quiet'],{cwd:root,encoding:'utf8',timeout: 240000});

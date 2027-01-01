@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 
 test('matching native TShock parser requires a prefix before the command name', { timeout: 300000 }, async t => {
-  const root = process.cwd(), api = path.resolve(root, '../../TsWeb/plugin/api')
+  const root = process.cwd(), api = (process.env.TsWebApiDir || process.env.TSWEB_API_DIR || path.resolve(root, '../../TsWeb/plugin/api'))
   const dir = await mkdtemp(path.join(root, 'tmp/native-console-test-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
   const references = ['TShockAPI', 'OTAPI', 'TerrariaServer', 'HttpServer', 'ModFramework']

@@ -17,7 +17,7 @@ test(
       program = fileURLToPath(
         new URL("./fixtures/native-checks.cs", import.meta.url),
       ),
-      api = path.resolve(root, "../../TsWeb/plugin/api");
+      api = (process.env.TsWebApiDir || process.env.TSWEB_API_DIR || path.resolve(root, '../../TsWeb/plugin/api'));
     const refs = [
       "TShockAPI",
       "TerrariaServer",

@@ -24,7 +24,7 @@ test('C# production ghost lifecycle: reconnect, death packets, expiry, revive ac
 });
 test('compiled production assembly maps all 28 bosses and their constituent NPCs to shared manual rules', { timeout: 300000 }, () => {
   const project = fileURLToPath(new URL('../plugin/BossLimit.csproj', import.meta.url));
-  const api = path.resolve(root, '../../TsWeb/plugin/api');
+  const api = (process.env.TsWebApiDir || process.env.TSWEB_API_DIR || path.resolve(root, '../../TsWeb/plugin/api'));
   const references = ['TShockAPI','TerrariaServer','OTAPI','HttpServer','ModFramework'].map(name => `<Reference Include="${name}"><HintPath>${api}/${name}.dll</HintPath></Reference>`).join('');
   assert.match(run('policy', ['./fixtures/policy-checks.cs'], `<ProjectReference Include="${project}" />${references}`), /boss policy checks passed/);
 });

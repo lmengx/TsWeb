@@ -49,7 +49,7 @@ test('native item balance hooks observe real accepted pickups and instanced reci
   const root = fileURLToPath(new URL('../../../', import.meta.url));
   mkdirSync(path.join(root, 'tmp'), { recursive: true });
   const dir = mkdtempSync(path.join(root, 'tmp/item-balance-native-'));
-  const api = path.resolve(root, '../../TsWeb/plugin/api');
+  const api = (process.env.TsWebApiDir || process.env.TSWEB_API_DIR || path.resolve(root, '../../TsWeb/plugin/api'));
   const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
   const files = ['../plugin/ItemBalanceNativeHooks.cs', './fixtures/item-balance-native.cs']
     .map(file => fileURLToPath(new URL(file, import.meta.url)));
