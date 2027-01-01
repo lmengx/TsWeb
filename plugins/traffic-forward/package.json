@@ -1,0 +1,20 @@
+{
+  "name": "traffic-forward",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "流量转发：游戏端口分流 HTTP 与经过挑战认证的 SSH 运维连接，支持 Windows / Linux。",
+  "releaseNotes": "独立控制台改为彩色分层菜单与首次使用引导；状态不再输出 JSON，支持上下文返回、重试、凭据确认和按编号断开会话；无关配置修改不再中断运维连接。",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "accessApi": 1,
+    "client": "./dist/index.js",
+    "styles": ["./dist/style.css"],
+    "dll": ["./plugin/TsWebTrafficForward.dll"],
+    "tags": ["管理工具"]
+  }
+}
