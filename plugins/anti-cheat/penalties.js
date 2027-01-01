@@ -144,7 +144,10 @@ export function initial() {
   ];
 }
 export function stepFor(p, n) {
-  return p.levels.findLast((l) => l.start <= n) || p.levels[0];
+  for (let i = p.levels.length - 1; i >= 0; i--) {
+    if (p.levels[i].start <= n) return p.levels[i];
+  }
+  return p.levels[0];
 }
 export function range(p, i) {
   const a = p.levels[i].start,

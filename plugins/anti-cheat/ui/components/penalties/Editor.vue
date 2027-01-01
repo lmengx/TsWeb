@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from "vue";
 import { useDirtyGuard } from "@tsweb/client";
+import { randomId } from "../../../../../client/core/ids.js";
 import { gatedRequest } from "../../utils/api.js";
 import Icon from "../../components/plans/Icon.js";
 import {
@@ -149,7 +150,7 @@ function accept() {
       ? JSON.parse(JSON.stringify(template))
       : policy("", "", "layers", [level()]);
     Object.assign(item, {
-      id: crypto.randomUUID(),
+      id: randomId(),
       builtin: false,
       name: entry.value.trim(),
       group: "",
