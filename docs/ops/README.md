@@ -4,6 +4,17 @@
 
 **快速入口**　[故障排查](#3-常见现象) · [现场摘要模板](#4-可复制的现场摘要) · [组件版本快照](components.md) · [仓库导航](../../AGENTS.md)
 
+## 在没有本机源码的情况下查阅 Cordis
+
+源码已公开在 [migration/cordis-vue 分支](https://github.com/lmengx/TsWeb/tree/migration/cordis-vue)。下面的链接固定到本次迁移快照 `24098fc`，可单独分享给排障人员或 AI 助手。该快照包含开发中的改动，使用前先核对现场版本。
+
+| 排查目标 | 可直接查阅的源码与说明 |
+| --- | --- |
+| 如何从界面追踪请求 | [三端架构](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/docs/architecture/overview.md) · [组件版本差异](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/docs/migration.md) |
+| 确认实际目录、启动方式 | [面板启动入口](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/src/index.js) · [TShock 安装器](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/plugins/tsweb-installer/README.md) |
+| 插件未出现、更新或下发异常 | [插件目录](https://github.com/lmengx/TsWeb/tree/24098fce132159d74608bf54b70291c2a04793c4/plugins) · [市场服务](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/plugins/market/index.js) · [逐服同步](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/src/plugin-sync.js) |
+| 备份、角色或跨服交接异常 | [开档与备份](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/plugins/automation/README.md) · [维度 1.x](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/plugins/dimensions/README.md) · [维度 2.x](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/dimensions-v2/README.md) |
+
 ## 交接给运维人员或 AI 助手
 
 先判断用户使用旧版 TSWeb 还是 Cordis 版，确认目标服与本次操作范围。先做只读检查。回答时分开列出现场已确认的信息、发行资料、开发版推断和仍缺的证据。无法确认当前版本时，说明差异可能影响哪一步。不要根据市场最新版猜测已安装版本。修改前说明影响范围、备份位置、验证和恢复步骤，取得相应授权。不要索取密码、令牌、Cookie、完整配置、原始玩家数据或未脱敏日志。
