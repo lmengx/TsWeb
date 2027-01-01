@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/ItemCoverage.cs" />
+    <Compile Include="../../plugin/ItemAudit.cs" />
+    <Compile Include="../../plugin/ItemAuditWindow.cs" />
+    <Compile Include="../../plugin/ItemAuditGrowth.cs" />
+    <Compile Include="../../plugin/ItemAuditSources.cs" />
+    <EmbeddedResource Include="../../plugin/review-catalog.json" LogicalName="AntiCheat.review-catalog.json" />
+    <EmbeddedResource Include="../../resources/container-loot.json" LogicalName="AntiCheat.container-loot.json" />
+    <Compile Include="../../plugin/ItemReview.cs" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+  </ItemGroup>
+</Project>

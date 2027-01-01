@@ -1,0 +1,45 @@
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--bg-primary, var(--bg));
+  color: var(--text-primary);
+  max-width: 1540px;
+  margin: auto;
+}
+.mockbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px 12px;
+}
+.mockbar strong {
+  font-size: 21px;
+}
+.mockbar span,
+.mockbar button {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.mockbar button {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media (max-width: 600px) {
+  .mockbar {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .mockbar strong {
+    font-size: 16px;
+  }
+  .mockbar span,
+  .mockbar button {
+    font-size: 11px;
+  }
+}

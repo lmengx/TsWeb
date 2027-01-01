@@ -1,0 +1,20 @@
+{
+  "name": "connection-guard",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "连接防护：畸形包拦截、临时 IP 封禁与连接限流；无前端页面。",
+  "releaseNotes": "首次发布无前端 Cordis 插件，支持市场安装、启停与分服同步；修正检测与卸载边界。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "tags": [
+      "漏洞修复"
+    ],
+    "dll": [
+      "./plugin/ConnectionGuard.dll"
+    ]
+  }
+}

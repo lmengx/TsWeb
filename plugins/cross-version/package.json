@@ -1,0 +1,29 @@
+{
+  "name": "cross-version",
+  "version": "0.2.1",
+  "displayName": "跨版本联机",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "通用 Terraria 跨版本联机插件。按服务端与客户端协议配对管理兼容包，展示可进入的游戏版本，并提供分服协议准入设置。",
+  "releaseNotes": "兼容包按服务端与客户端协议配对展示，同协议的游戏版本共用一个下载项。\n下载前可看到明确的客户端版本，协议 329 新增 1.4.6.2（待实测）标注。\n页首按已生效规则汇总原生和已启用适配的客户端版本，并反映最低协议号限制。\n保留已下载兼容包与启用状态。",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/CrossVersion.dll"
+    ],
+    "tags": [
+      "版本兼容"
+    ]
+  }
+}

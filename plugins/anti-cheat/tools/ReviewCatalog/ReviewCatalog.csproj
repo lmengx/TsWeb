@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">../../../../../../TsWeb/plugin/api</TsWebApiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="OTAPI"><HintPath>$(TsWebApiDir)/OTAPI.dll</HintPath></Reference>
+    <Reference Include="ModFramework"><HintPath>$(TsWebApiDir)/ModFramework.dll</HintPath></Reference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3"/>
+    <PackageReference Include="Steamworks.NET" Version="2024.8.0"/>
+    <Compile Include="../../plugin/ItemBalanceShops.cs" Link="ItemBalanceShops.cs"/>
+  </ItemGroup>
+</Project>

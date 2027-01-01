@@ -1,0 +1,20 @@
+{
+  "name": "antiangel",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "检测 TerraAngel 隐藏存在感指纹，可配置警告与踢出；无前端页面。",
+  "releaseNotes": "首次发布无前端 Cordis 插件，支持市场安装、启停与分服同步；修正检测与卸载边界。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "tags": [
+      "反作弊"
+    ],
+    "dll": [
+      "./plugin/antiangel.dll"
+    ]
+  }
+}

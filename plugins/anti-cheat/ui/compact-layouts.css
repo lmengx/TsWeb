@@ -1,0 +1,172 @@
+/* Candidate layouts share the production SFCs. Set data-anticheat-layout on
+   the preview root to compare; normal plugin pages retain their current layout. */
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .config-controls {
+  min-height: 0;
+  flex: 0 0 auto;
+  overflow: visible;
+  margin-bottom: 10px;
+}
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .preset-bar {
+  padding: 9px 12px;
+}
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .picker-trigger {
+  min-height: 36px;
+  padding: 5px 9px;
+  gap: 8px;
+}
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .picker-icon {
+  flex-basis: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .picker-icon svg { width: 17px; height: 17px; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .picker-caption { display: flex; align-items: center; gap: 10px; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .picker-caption small { flex: 0 0 auto; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .preset-new { min-height: 34px; padding: 6px 10px; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .preset-state { padding: 2px 6px; font-size: 10px; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .rule-settings { padding: 10px 12px; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .config-header { gap: 8px 18px; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .config-row { justify-content: flex-start; gap: 10px; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .scan-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .scan-toolbar button { min-height: 30px; padding: 5px 9px; }
+
+/* A: keep the familiar hierarchy, but use one line for the preset and one
+   desktop line for detection settings and scan actions. */
+html[data-anticheat-family="a"] #app .proj-restrict-view .preset-bar { display: flex; align-items: center; gap: 16px; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .preset-toolbar { flex: 1; min-width: 0; gap: 10px; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .main-preset-picker { max-width: 480px; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .preset-hint { margin: 0; flex: 0 1 255px; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .config-controls > .preset-bar { margin-bottom: 8px; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .rule-settings { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .settings-title { margin: 0; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .config-header { display: flex; flex-wrap: wrap; flex: 1; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .scan-section { margin: 0 0 0 auto; padding: 0; border: 0; }
+html[data-anticheat-family="a"] #app .proj-restrict-view .search-hint-badge { display: none; }
+
+/* A1: same two rows, closer preset actions and balanced spacing. */
+html[data-anticheat-layout="a1"] #app .proj-restrict-view .preset-bar { padding: 8px 10px; gap: 18px; }
+html[data-anticheat-layout="a1"] #app .proj-restrict-view .preset-toolbar { flex: 0 1 580px; justify-content: flex-start; }
+html[data-anticheat-layout="a1"] #app .proj-restrict-view .main-preset-picker { max-width: 390px; }
+html[data-anticheat-layout="a1"] #app .proj-restrict-view .preset-hint { flex: 1; text-align: right; }
+html[data-anticheat-layout="a1"] #app .proj-restrict-view .config-controls > .preset-bar { margin-bottom: 6px; }
+html[data-anticheat-layout="a1"] #app .proj-restrict-view .rule-settings { padding: 8px 10px; gap: 8px 16px; }
+html[data-anticheat-layout="a1"] #app .proj-restrict-view .config-header { gap: 8px 15px; }
+
+/* A2: lighter toolbar surfaces, one-line picker and restrained action buttons.
+   The existing helper text stays visible; form and modal semantics are intact. */
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .preset-bar { padding: 0 0 8px; border: 0; border-radius: 0; background: transparent; gap: 18px; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .preset-toolbar { flex: 0 1 540px; justify-content: flex-start; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .main-preset-picker { max-width: 360px; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .picker-caption small { display: none; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .picker-trigger { min-height: 36px; padding: 4px 9px; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .preset-new { border-color: transparent; background: transparent; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .preset-hint { flex: 1; text-align: right; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .config-controls > .preset-bar { margin-bottom: 0; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .rule-settings { padding: 9px 0; border-width: 1px 0; border-radius: 0; background: transparent; gap: 8px 14px; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .settings-title { display: none; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .config-header { gap: 8px 12px; }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .config-row + .config-row { padding-left: 12px; border-left: 1px solid var(--border-light); }
+html[data-anticheat-layout="a2"] #app .proj-restrict-view .scan-search-btn { color: var(--accent); background: var(--accent-subtle, color-mix(in srgb, var(--primary) 13%, transparent)); box-shadow: none; border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border-light)); }
+
+/* A3: keep the same hierarchy and expose each setting as a compact switch
+   group. Checked groups have a subtle highlight driven by the real input. */
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .preset-bar { padding: 8px 10px; }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .preset-toolbar { flex: 0 1 600px; justify-content: flex-start; }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .main-preset-picker { max-width: 410px; }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .preset-hint { flex: 1; text-align: right; }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .rule-settings { padding: 8px 10px; gap: 8px 12px; }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .settings-title { font-size: 11px; }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .config-header { gap: 6px; }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .config-row { box-sizing: border-box; min-height: 36px; padding: 5px 8px; gap: 8px; border: 1px solid var(--border-light); border-radius: 8px; background: var(--bg-card); }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .config-row:has(input:checked) { border-color: color-mix(in srgb, var(--primary) 27%, var(--border-light)); background: color-mix(in srgb, var(--primary) 7%, var(--bg-card)); }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .config-row > label:not(.toggle) { font-size: 11px; }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .scan-section { padding-left: 12px; border-left: 1px solid var(--border-light); }
+html[data-anticheat-layout="a3"] #app .proj-restrict-view .interval-input { width: 50px; }
+
+/* B: a single bordered control deck. The first column holds presets; the
+   second contains a short settings row and an aligned action row. */
+html[data-anticheat-layout="b"] #app .proj-restrict-view .config-controls { display: grid; grid-template-columns: minmax(270px, 340px) minmax(0, 1fr); gap: 0; border: 1px solid var(--border-light); border-radius: 12px; background: var(--bg-primary); }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .config-controls > .preset-bar { margin: 0; border: 0; border-right: 1px solid var(--border-light); border-radius: 12px 0 0 12px; padding: 12px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .preset-toolbar { gap: 8px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .picker-caption { display: grid; gap: 0; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .picker-caption strong { font-size: 12px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .picker-icon { display: none; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .preset-new { font-size: 11px; padding: 6px 8px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .preset-hint { margin-top: 5px; font-size: 10px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .rule-settings { border: 0; border-radius: 0 12px 12px 0; padding: 10px 14px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .settings-title { display: none; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .config-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .config-row > label:not(.toggle) { font-size: 11px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .scan-section { margin-top: 8px; padding-top: 7px; }
+html[data-anticheat-layout="b"] #app .proj-restrict-view .scan-toolbar button { min-height: 28px; padding-top: 3px; padding-bottom: 3px; }
+
+/* C: use a control rail so the rule workspace starts at the very top. */
+html[data-anticheat-layout="c"] #app .proj-restrict-view .config-content { display: grid; grid-template-columns: 256px minmax(0,1fr); gap: 12px; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .config-controls { margin: 0; min-height: 0; overflow-y: auto; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .preset-toolbar { flex-wrap: wrap; gap: 8px; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .main-preset-picker { flex-basis: 100%; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .preset-new { width: 100%; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .picker-caption { display: grid; gap: 1px; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .preset-hint { margin-top: 8px; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .settings-title { margin-bottom: 14px; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .config-header { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .config-row { justify-content: space-between; min-height: 42px; border-bottom: 1px solid var(--border-light); }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .config-row:last-child { border-bottom: 0; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .scan-toolbar { display: grid; grid-template-columns: minmax(0,1fr); }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .search-hint-badge { display: none; }
+html[data-anticheat-layout="c"] #app .proj-restrict-view .boss-rule-workspace { min-height: 300px; height: 100%; grid-template-columns: 180px minmax(0,1fr); }
+
+@media(max-width: 1300px) {
+  html[data-anticheat-family="a"] #app .proj-restrict-view .preset-hint { flex-basis: 210px; }
+  html[data-anticheat-family="a"] #app .proj-restrict-view .config-header { flex-basis: calc(100% - 80px); }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .config-content { grid-template-columns: 224px minmax(0,1fr); }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .boss-rule-workspace { grid-template-columns: 156px minmax(0,1fr); }
+}
+@media(max-width: 1000px) {
+  html[data-anticheat-layout="b"] #app .proj-restrict-view .config-controls { grid-template-columns: minmax(0,1fr); }
+  html[data-anticheat-layout="b"] #app .proj-restrict-view .config-controls > .preset-bar { border-right: 0; border-bottom: 1px solid var(--border-light); border-radius: 12px 12px 0 0; }
+  html[data-anticheat-layout="b"] #app .proj-restrict-view .preset-bar { display: flex; align-items: center; gap: 12px; }
+  html[data-anticheat-layout="b"] #app .proj-restrict-view .preset-toolbar { flex: 1; min-width: 0; }
+  html[data-anticheat-layout="b"] #app .proj-restrict-view .preset-hint { margin: 0; max-width: 210px; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .config-content { display: flex; flex-direction: column; gap: 0; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .config-controls { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 8px; margin-bottom: 10px; overflow: visible; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .config-header { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .config-row { min-height: 32px; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .scan-toolbar { display: flex; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .settings-title { margin-bottom: 6px; }
+}
+@media(max-width: 760px) {
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .config-controls { max-height: 42dvh; overflow-y: auto; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .picker-caption { display: grid; gap: 0; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .preset-toolbar { flex-wrap: nowrap; gap: 6px; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .main-preset-picker { flex: 1; min-width: 0; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .preset-new { width: auto; padding: 6px 8px; font-size: 11px; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .picker-icon { display: none; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .preset-bar { display: block; padding: 8px; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .preset-hint { margin-top: 5px; max-width: none; font-size: 10px; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .rule-settings { padding: 8px 10px; }
+  html[data-anticheat-family="a"] #app .proj-restrict-view .settings-title { display: none; }
+  html[data-anticheat-family="a"] #app .proj-restrict-view .config-header,
+  html[data-anticheat-layout="b"] #app .proj-restrict-view .config-header { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 12px; }
+  html:is([data-anticheat-family="a"],[data-anticheat-layout="b"],[data-anticheat-layout="c"]) #app .proj-restrict-view .config-row { justify-content: space-between; }
+  html[data-anticheat-family="a"] #app .proj-restrict-view .scan-section { width: 100%; margin-top: 2px; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .config-controls { display: block; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .config-row { border: 0; min-height: 26px; }
+  html[data-anticheat-layout="c"] #app .proj-restrict-view .boss-rule-workspace { grid-template-columns: 124px minmax(0,1fr); }
+}
+
+@media(max-width: 1100px) {
+  html:is([data-anticheat-layout="a1"],[data-anticheat-layout="a2"],[data-anticheat-layout="a3"]) #app .proj-restrict-view .preset-toolbar { flex: 1; }
+  html:is([data-anticheat-layout="a1"],[data-anticheat-layout="a2"],[data-anticheat-layout="a3"]) #app .proj-restrict-view .preset-hint { flex: 0 1 215px; }
+  html[data-anticheat-layout="a3"] #app .proj-restrict-view .config-header { flex-basis: calc(100% - 75px); }
+  html[data-anticheat-layout="a3"] #app .proj-restrict-view .scan-section { padding-left: 0; border-left: 0; }
+}
+@media(max-width: 760px) {
+  html:is([data-anticheat-layout="a1"],[data-anticheat-layout="a2"],[data-anticheat-layout="a3"]) #app .proj-restrict-view .preset-hint { text-align: left; }
+  html[data-anticheat-layout="a2"] #app .proj-restrict-view .preset-bar { padding: 0 0 7px; }
+  html[data-anticheat-layout="a2"] #app .proj-restrict-view .rule-settings { padding: 9px 0; }
+  html[data-anticheat-layout="a2"] #app .proj-restrict-view .config-row + .config-row { padding-left: 0; border-left: 0; }
+  html[data-anticheat-layout="a3"] #app .proj-restrict-view .config-header { flex-basis: 100%; }
+  html[data-anticheat-layout="a3"] #app .proj-restrict-view .config-row { min-height: 32px; padding: 4px 6px; }
+  html[data-anticheat-layout="a3"] #app .proj-restrict-view .scan-section { padding-left: 0; border-left: 0; }
+}

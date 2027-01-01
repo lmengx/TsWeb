@@ -1,0 +1,28 @@
+{
+  "name": "risk-control",
+  "version": "1.0.4",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "实时风控：沿用旧版群体选择、禁入、禁言与踢出操作",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/RiskControl.dll"
+    ],
+    "tags": [
+      "反作弊"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "兼容账户权限 v2：风控审计按操作对应的服务器授权过滤，避免交叉授权读取；游戏服 DLL 保持不变。"
+}

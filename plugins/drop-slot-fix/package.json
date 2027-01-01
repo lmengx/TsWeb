@@ -1,0 +1,18 @@
+{
+  "name": "drop-slot-fix",
+  "displayName": "物品消失补丁",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "修复 Terraria 1.4.5.8 地面满槽时新物品无法拾取、腾出空位后仍被 TShock 拒绝丢物的问题。适用于 OTAPI 1.4.5.8。",
+  "releaseNotes": "原版选槽失败时轮换替换目标，尽量避开刚生成、正在拾取和仍在保留期的物品。独立重置异常的 400 号槽，不改动共享物品，不自动补发。保留原版容量、合堆机制和 TShock 检查。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "deploy": "ask",
+    "tags": ["漏洞修复"],
+    "dll": ["./plugin/DropSlotFix.dll"]
+  }
+}

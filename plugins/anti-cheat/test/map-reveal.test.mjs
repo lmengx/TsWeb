@@ -1,0 +1,39 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { spawnSync } from 'node:child_process'
+import { Context } from '@deepseek-ai/cordis'
+import { businessAuth } from '../../accounts/test/business-auth.mjs'
+import { apply } from '../index.js'
+
+test('Map reveal protection forwards its own false switch without modifying other switches', async () => {
+  const ctx = new Context(), routes = new Map(), writes = []
+  ctx.auth = businessAuth({ verifyAuth: () => (_req, _res, next) => next(), requireServerManager: () => (_req, _res, next) => next() })
+  ctx.webServer = { app: { get() {}, post: (url, ...handlers) => routes.set(url, handlers.at(-1)) } }
+  ctx.servers = { list: async () => [{ id: 'test' }], getRaw: () => ({ id: 'test' }) }
+  ctx.tshock = { postFor: async (...args) => { writes.push(args); return { ok: true, status: 200, data: { status: '200' } } } }
+  await apply(ctx)
+  for (const value of [false, true]) {
+    const res = { status() { return this }, json(body) { this.body = body } }
+    await routes.get('/api/anticheat/bugfix/set')({ headers: { 'x-server-id': 'test' }, body: { mapRevealDetection: value } }, res)
+    assert.equal(res.body.status, '200')
+    const params = new URL(writes.at(-1)[1], 'http://localhost').searchParams
+    assert.deepEqual([...params], [['mapRevealDetection', String(value)]])
+  }
+})
+
+test('actual map guard replays Hero scans, normal loads, rope, malformed packets and lifecycle', { timeout: 300000 }, () => {
+  const root = fileURLToPath(new URL('../../../', import.meta.url))
+  const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+  fs.mkdirSync(path.join(root, 'tmp'), { recursive: true })
+  const dir = fs.mkdtempSync(path.join(root, 'tmp/map-reveal-checks-'))
+  const source = path.join(root, 'plugins/anti-cheat/plugin/MapRevealGuard.cs')
+  const fixture = path.join(root, 'plugins/anti-cheat/test/fixtures/map-reveal.cs')
+  fs.writeFileSync(path.join(dir, 'Checks.csproj'), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><NoWarn>CS0436</NoWarn></PropertyGroup><ItemGroup><Compile Include="${xml(source)}"/><Compile Include="${xml(fixture)}"/></ItemGroup></Project>`)
+  const result = spawnSync('dotnet', ['run', '--project', path.join(dir, 'Checks.csproj'), '-c', 'Release', '--verbosity', 'quiet'], { cwd: root, encoding: 'utf8', timeout: 240000 })
+  assert.equal(result.error, undefined, String(result.error))
+  assert.equal(result.status, 0, result.stdout + result.stderr)
+  assert.match(result.stdout, /map reveal checks passed/)
+})

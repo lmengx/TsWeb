@@ -1,0 +1,18 @@
+{
+  "name": "walker-boundary-fix",
+  "displayName": "NPC 边界卡死补丁",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "修复 Terraria 1.4.5.8 中哥布林鲨鱼等使用 AI 107 的 NPC 越过世界右边界时，脚下方块扫描可能陷入死循环的问题。仅支持 OTAPI 1.4.5.8。",
+  "releaseNotes": "将脚下方块扫描限制在地图内，跳过越界行和空区间。保留原有怪物生成、钓鱼与碰撞逻辑。支持停用还原，版本或方法结构不匹配时拒绝加载。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "deploy": "ask",
+    "tags": ["漏洞修复"],
+    "dll": ["./plugin/WalkerBoundaryFix.dll"]
+  }
+}
