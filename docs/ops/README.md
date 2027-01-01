@@ -2,7 +2,7 @@
 
 本手册适用于使用 Cordis、Vue 3 和 TsWebHost 的面板。先核对实际安装版本，再用下表查阅对应代码。旧版用户可到 [legacy/monolith](https://github.com/lmengx/TsWeb/tree/legacy/monolith) 查阅原有实现。
 
-**快速入口**　[故障排查](#3-常见现象) · [现场摘要模板](#4-可复制的现场摘要) · [组件版本快照](components.md) · [仓库导航](../../AGENTS.md)
+**快速入口**　[常见现象](#3-常见现象) · [现场摘要模板](#4-可复制的现场摘要) · [发行包排障](#用发行包排查插件问题) · [组件版本快照](components.md) · [仓库导航](../../AGENTS.md)
 
 ## 在没有本机源码的情况下查阅 Cordis
 
@@ -34,8 +34,8 @@
 1. 记录面板运行方式、系统、问题发生时间与时区，给目标服务器取匿名代号。确认当前账号能查看哪些服务器。共用宿主上的全局启停和分服生效范围会产生不同影响。
 2. 独立 Windows 包如有 `release.json`，提取 `releaseId`、`version`、`source.revision`、`source.dirty`、`source.sha256` 及 `receiver.sha256`。这是出包时的信息。`dirty=true` 表示提交号不能完整描述该构建。单独更新后还要查看实时清单。
 3. 从「已安装插件」记录相关组件版本、启用意图、后端是否就绪、该服是否在生效范围及同步状态。Web 前端可以单独投放，另记实际前端版本。若有合法访问权限，开发版提供只读的 `GET /api/plugins` 和 `GET /api/market/installed`。不同版本和权限可能返回不同字段，后者还依赖市场插件。只摘录排障需要的字段。
-4. 在市场汇总中区分 `version`（登记版本）、`currentVersion`（考虑独立投放后的版本）、`marketVersion`（可更新版本）。若存在 `hostUi.version`，一并记录。CDN 发布不代表现场已更新。
-5. 含 DLL 的插件按目标服务器核对目标、落盘 `installedHash` 和运行 `runningHash`。插件压缩包的 SHA-256、接收端文件 SHA-256 和业务 DLL 组合哈希各有用途，不能直接互比。
+4. 在[市场汇总](../../plugins/market/index.js)的 `items[]` 中区分 `version`（登记版本）、`currentVersion`（用于比较更新的版本）和 `marketVersion`（索引版本）。看 `hasUpdate` 判断是否有更新。Web 独立投放只替换 `web/public/`，另记响应顶层的 `hostUi.version`。投放版本不低于登记版本时，市场用投放版本比较更新。条目内的 `hostUi` 只是布尔标志。
+5. 通过接收端同步业务 DLL 时，按目标服查看本次连接的清单或回执。在 `sync[目标服 ID]` 中核对目标 `desiredHash`、落盘 `installedHash` 和运行 `runningHash`。三者采用同一套 [DLL 组合哈希算法](../../src/plugin-sync.js)。即使只有一个 DLL，也不能直接拿单文件、接收端或 TGZ 的 SHA-256 与之比较。
 
 ## 3. 常见现象
 
@@ -59,15 +59,64 @@
 Web 后端登记版本 / 前端投放版本 =
 接收端版本 / 连接状态 =
 问题插件名 / 已装版本 / 市场版本 =
+市场来源 / 对照的 TGZ 版本与 SHA-256 / 是否与现场原包匹配 =
 全局启用 / 后端就绪 / 该服生效 =
 DLL 同步阶段 / 目标、落盘、运行哈希是否吻合 =
-脱敏错误摘要 =
+同一时段的面板错误 / 接收端回执 / 游戏服日志摘要（脱敏） =
+已确认的事实 / 仍需验证的推断 =
 允许操作范围 / 可用备份 =
 ```
 
 ## 5. 发行信息的边界
 
 [Cloudflare 市场索引](https://cdn.plugin.tlry.me/market.json) 是所查开发版默认的在线来源，2027-01-01 12:28 UTC 的快照有 48 项。[GitHub 发行索引快照](https://github.com/lmengx/tsweb-plugins/blob/aa5b5cbd8b57a36333bddac3be083eba8a01e136/market.json) 有 37 项。两份索引都无法证明某台面板实际安装了什么。索引无法打开时可以查看[发行快照](components.md)。正式排障以目标面板为准。
+
+### 用发行包排查插件问题
+
+没有本机源码时，能联网并使用终端的 Codex 可以直接读取公开索引和发行包。先按[第 2 节](#2-先确定现场版本)确定要查的组件和版本。以下操作都在独立分析环境完成，无需在生产服安装工具或加载插件。
+
+**1. 找到对应版本的原包**
+
+- 先确认[市场服务](../../plugins/market/index.js)使用的来源。`localDir` 非空时优先读取离线目录，否则使用 `mirrorOverride` 指定的基址或[默认在线索引](https://cdn.plugin.tlry.me/market.json)。索引中的 `repo`、`branch` 不能证明实际下载来源。
+- 在 `market.json` 的 `packages[]` 中按 `name` 和 `version` 精确匹配。以索引所在目录为基址解析条目的 `url`，记录 `size`（字节）、`sha256` 和索引时间 `updated`。若现场版已下架或索引只列新版，查历史索引、可信存档或经授权取得的现场原包。
+- 同版本可能重新发包。若能读取安装时的[登记记录](../../src/registry.js)，用 `packageHash` 核对当时的 TGZ，Web 独立投放另核对 `hostUi.sha256`。只读接口未必返回这些字段。无匹配原包时，可只读比对现场文件，注明哪些结论仅来自相近版本。
+
+**2. 校验并检查 TGZ**
+
+把下载的包保存为临时目录里的 `plugin.tgz`。核对字节数，用 PowerShell 的 `Get-FileHash ./plugin.tgz -Algorithm SHA256` 或 Linux 的 `sha256sum plugin.tgz` 对照可信索引。大小或摘要不符时停止解包，重新确认来源。校验通过只能说明包与该索引一致。
+
+先用 `tar -tvzf plugin.tgz` 查看清单。确认文件都在预期插件目录内，没有绝对路径、上级目录跳转、链接或特殊文件，再解到空目录。只做静态检查，不执行包内脚本或加载 DLL。
+
+| 要查的问题 | 解包后从哪里看 |
+| --- | --- |
+| 插件身份与依赖 | 核对 `<插件名>/package.json` 的 `name`、`version`、`tsweb.requires`，与现场依赖及后端就绪状态对照 |
+| 请求或菜单异常 | 从 `index.js` 跟到路由、权限和配置读取逻辑。按 `tsweb.client`、`tsweb.styles` 检查 `dist/`，宿主 Web 前端另查 `web/public/` |
+| 服内命令或事件异常 | 按 `tsweb.dll` 查找 `plugin/*.dll`，核对出问题的游戏服实际收到和加载了什么 |
+
+[打包规则](../../scripts/pack-plugin.mjs)会排除开发目录、测试和 C# 工程。缺少 Vue 或 C# 源文件本身不能说明运行功能缺失。
+
+**3. 必要时反编译游戏服 DLL**
+
+在分析机上查找 [ILSpy 命令行工具](https://www.nuget.org/packages/ilspycmd)。若未安装且有兼容的 .NET SDK，可在临时目录运行 `dotnet tool install ilspycmd --tool-path ./tools`，随后用 `./tools/ilspycmd` 代替下面的 `ilspycmd`。
+
+以 `task-scheduler` 2.0.3 为例，在存放已校验的 `plugin.tgz` 的临时目录中只提取需要的文件。先根据清单确认路径，其他插件按实际文件名替换。
+
+```sh
+tar -xzf plugin.tgz task-scheduler/package.json task-scheduler/index.js task-scheduler/plugin/TaskScheduler.dll
+ilspycmd task-scheduler/plugin/TaskScheduler.dll > TaskScheduler.cs
+```
+
+- 用日志里的错误文本、异常类型或堆栈方法名定位代码，检查触发条件、失败分支和重试行为。缺少依赖时可用 `-r` 指定匹配版本的程序集目录。仍有类型解析警告时，标注受影响的推断。反编译结果仅供分析。
+- [维度 2.x](../../dimensions-v2/panel/deployment.js) 还需读取 `dimensions-v2/bundle.json`。对 `files["Dimensions.Core.dll"]` 和 `files["Dimensions.Loader.dll"]` 各自的 `content` 做 Base64 解码，核对解码后字节的 SHA-256 与同项 `sha256` 再分析。仅查看市场的 `dll` 列表会漏掉这两个文件。
+
+**4. 用现场日志验证判断**
+
+按目标服代号、插件名、时间与时区对齐面板和 TShock 日志。[安装器托管的面板](../../plugins/tsweb-installer/plugin/ManagedPanel.cs)查 `<面板根目录>/logs/panel-yyyyMMdd.log`，独立进程查控制台或服务日志。只摘录相关时段的脱敏信息。
+
+- **安装成功但功能没生效时**，在面板查加载状态和同步阶段，在游戏服查[接收端日志](../../plugins/tsweb-host/PluginSync.cs)。出现“[TsWebHost] 插件已接收并校验”后，若落盘哈希匹配、运行哈希为空且报告 `waiting-for-world`，当前仍是 `staged`。继续查“业务插件已生效”或“暂存插件激活失败”，并复核本次连接的运行哈希。
+- **定时任务报超时时**，在反编译结果中查找 [`MainThreadDispatcher.Post`](../../plugins/task-scheduler/plugin/TaskSchedulerDispatcher.cs)。主线程尚未就绪时命令没有入队。若报“等待游戏主线程执行超时”，命令已入队，仍可能稍后执行。先核对任务记录、游戏服日志和实际效果，避免重复发奖等操作。
+
+若 GitHub 源码、发行包与现场行为有差异，以已核实的运行文件、有效配置和现场记录为准。说明查过哪个包、哪台服和哪个时间段，列出尚未证实的判断。确认原因后再按[变更与恢复](#6-变更与恢复)处理。
 
 ## 6. 变更与恢复
 
