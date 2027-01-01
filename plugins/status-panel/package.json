@@ -1,0 +1,29 @@
+{
+  "name": "status-panel",
+  "version": "2.1.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "description": "状态面板（独立插件）：在玩家屏幕上方显示服务器信息面板，内容由「面板 + 行」模板组成，行文本支持 26 个占位符插值（玩家属性、本服/全服在线、渔夫任务、BOSS 进度、生态群落等）与富文本（[c/HEX:] 颜色、[i:ID] 物品图标）。游戏服半 TsWebStatusPanel.dll 负责渲染并经 Terraria 9 号 StatusText 包下发，宿主半直接读写所选游戏服配置并计算全服在线数；全服在线数取自 online-stats（ctx.onlineStats），不再重建旧版的自研 SSE + HMAC 通道",
+  "releaseNotes": "修复部分浏览器加载状态面板配置失败的问题，保留草稿与已保存配置的隔离。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "client": "./dist/index.js",
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "管理工具"
+    ],
+    "clientApi": 2,
+    "styles": [
+      "./dist/style.css"
+    ],
+    "accessApi": 1
+  }
+}

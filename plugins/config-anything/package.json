@@ -1,0 +1,28 @@
+{
+  "name": "config-anything",
+  "version": "1.5.3",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "原生 TShock 插件列表、加载期配置发现、手工绑定与可授权配置子页。",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/ConfigAnything.dll"
+    ],
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "修复旧浏览器在配置候选路径显示与弹窗键盘导航时依赖数组 at 方法的问题。"
+}

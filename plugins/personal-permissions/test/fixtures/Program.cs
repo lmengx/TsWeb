@@ -1,0 +1,71 @@
+using Microsoft.Data.Sqlite;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Rests;
+using TShockAPI;
+using TShockAPI.DB;
+using TShockAPI.Hooks;
+using TsWebPersonalPermissions;
+int count=0;
+void Check(bool value,string message){if(!value)throw new Exception(message);count++;}
+using var db=new SqliteConnection("Data Source="+Path.Combine(args[0],"permissions.sqlite"));db.Open();TShock.DB=db;
+TShock.UserAccounts.Items.AddRange([new(){ID=1,Name="甲"},new(){ID=2,Name="乙"}]);
+var plugin=new PersonalPermissionsPlugin(new Terraria.Main());plugin.Initialize();plugin.Initialize();
+Check(PlayerHooks.PermissionCount==1&&PlayerHooks.LoginCount==1&&GeneralHooks.Count==1,"initialization is idempotent");
+Check(TShock.RestApi.Commands.Count==8&&TShock.RestApi.Commands.All(r=>r.Permission=="tsweb.personal-permissions.manage"),"eight owned routes use dedicated token permission");
+JObject Call(string suffix,object? body=null){var input=body==null?new JObject():JObject.FromObject(body);var parameters=input.Properties().ToDictionary(p=>p.Name,p=>p.Value.Type==JTokenType.String?(string)p.Value!:p.Value.ToString(Formatting.None));var command=TShock.RestApi.Commands.Single(c=>c.UriTemplate=="/data/personal-permissions/"+suffix);return JObject.FromObject(command.Callback(new(){Parameters=parameters}));}
+void Grant(string player,string permission,int seconds=0){var data=seconds>0?Call("grant",new{player,permission,expiresIn=seconds,grantedBy="admin",note="测试"}):Call("grant",new{player,permission,grantedBy="admin",note="测试"});Check((string?)data["status"]=="200","grant succeeds: "+data);}
+var a=new TSPlayer{Account=TShock.UserAccounts.Items[0]};var b=new TSPlayer{Account=TShock.UserAccounts.Items[1]};
+Check(PlayerHooks.Check(a,"tshock.tp.self")==PermissionHookResult.Unhandled,"missing personal permission falls through to group");
+Grant("甲","tshock.tp.self");Check(PlayerHooks.Check(a,"TSHOCK.TP.SELF")==PermissionHookResult.Granted,"exact permission matching is case insensitive");
+Check(PlayerHooks.Check(b,"tshock.tp.self")==PermissionHookResult.Unhandled,"grant is account scoped");
+Check(PlayerHooks.Check(new(){Account=null},"tshock.tp.self")==PermissionHookResult.Unhandled,"anonymous player never inherits account permission");
+foreach(var invalid in new[]{"*","tshock.*","a*b","!a","tshock.su","tshock.superadmin.user","tshock.admin.group","tshock.admin.tempgroup"})Check((string?)Call("grant",new{player="甲",permission=invalid})["status"]=="400","reject "+invalid);
+foreach(var duration in new[]{"bad","-1","0"})Check((string?)Call("grant",new{player="甲",permission="test.a",expiresIn=duration})["status"]=="400","invalid duration is not permanent");
+Check((string?)Call("grant",new{player="甲",permission="test.a",expireAt="bad"})["status"]=="400","invalid date is not permanent");
+Grant("甲","tshock.tp.self",120);Check(((JArray)Call("list")["items"]!).Count==1,"reissue overwrites instead of duplicating");
+var wire=Call("list")["items"]![0]!;Check(((string)wire["expireAt"]!).EndsWith('Z'),"wire dates carry explicit UTC timezone");
+db.Query("UPDATE PersonalPermissions SET ExpireAt=@0 WHERE UserId=1",DateTime.Now.AddSeconds(-1).ToString("yyyy-MM-dd HH:mm:ss"));GeneralHooks.Reload();
+Check(PlayerHooks.Check(a,"tshock.tp.self")==PermissionHookResult.Unhandled,"expiry fails immediately before cleanup");
+Check((int)Call("cleanup")["cleaned"]! ==1,"cleanup deletes expired record");
+foreach(var user in new[]{"甲","乙"})foreach(var permission in new[]{"test.a","test.b"})Grant(user,permission);
+var revoke=Call("revoke-batch",new{items=new object[]{new{userId=1,permission="test.a"},new{userId=2,permission="test.b"}}});
+Check((int)revoke["success"]! ==2,"exact selected pairs removed");
+Check(PlayerHooks.Check(a,"test.b")==PermissionHookResult.Granted&&PlayerHooks.Check(b,"test.a")==PermissionHookResult.Granted,"unselected cross pairs survive");
+Check(PlayerHooks.Check(a,"test.a")==PermissionHookResult.Unhandled,"revoke invalidates already-loaded cache");
+TShock.UserAccounts.Items[0].Name="改名";
+Check((string)Call("list")["items"]![0]!["player"]! =="改名","list resolves current account name");
+Check((int)Call("revoke-batch",new{items=new[]{new{userId=1,permission="test.b"}}})["success"]! ==1,"account ID permits revoke after rename");
+var batch=Call("grant-batch",new{players=new[]{"改名","不存在"},permissions=new[]{"test.c","test.d"},grantedBy="admin"});
+Check((int)batch["success"]! ==2&&(int)batch["failed"]! ==2&&(int)batch["total"]! ==4,"batch counts partial failures per player-permission pair");
+Check(((JArray)batch["failures"]!).All(item=>(string?)item["player"]=="不存在"&&item["permission"]!=null),"each failed grant identifies its exact pair");
+var foreign=new SecureRestCommand("/data/unrelated",_=>new RestObject(),"other");TShock.RestApi.Register(foreign);
+var stale=TShock.RestApi.Commands.First(c=>c.UriTemplate.EndsWith("/grant"));plugin.Dispose();
+Check(PlayerHooks.PermissionCount==0&&PlayerHooks.LoginCount==0&&GeneralHooks.Count==0,"unload removes hooks");
+Check(TShock.RestApi.Commands.Count==1&&ReferenceEquals(TShock.RestApi.Commands[0],foreign),"unload removes only owned routes");
+Check((string)JObject.FromObject(stale.Callback(new()))["status"]! =="503","stale route rejects requests");
+Check(PlayerHooks.Check(b,"test.a")==PermissionHookResult.Unhandled,"unload stops grants without deleting records");
+var next=new PersonalPermissionsPlugin(new Terraria.Main());next.Initialize();Check(PlayerHooks.Check(b,"test.a")==PermissionHookResult.Granted,"reload preserves stored grants");next.Dispose();
+db.Query("INSERT INTO PersonalPermissions (UserId,PlayerName,Permission,GrantedBy,CreatedAt,ExpireAt) VALUES (1,'改名','review.legacy','admin','2026-01-01 00:00:00',NULL)");
+db.Query("INSERT INTO PersonalPermissions (UserId,PlayerName,Permission,GrantedBy,CreatedAt,ExpireAt) VALUES (1,'改名','REVIEW.LEGACY','admin','2026-01-02 00:00:00',@0)",DateTime.Now.AddSeconds(-1).ToString("yyyy-MM-dd HH:mm:ss"));
+db.Query("CREATE TRIGGER fail_permission_migration BEFORE UPDATE OF Permission ON PersonalPermissions WHEN NEW.Permission='review.legacy' BEGIN SELECT RAISE(ABORT,'migration failure'); END");
+try{new PersonalPermissionsPlugin(new Terraria.Main()).Initialize();throw new Exception("expected migration failure");}catch(SqliteException){}
+using(var reader=db.QueryReader("SELECT COUNT(*) AS Cnt FROM PersonalPermissions WHERE LOWER(Permission)='review.legacy'")){reader.Read();Check(reader.Get<long>("Cnt")==2,"failed migration atomically restores deleted duplicates");}
+Check(PlayerHooks.PermissionCount==0&&GeneralHooks.Count==0,"failed migration leaves no hooks");
+db.Query("DROP TRIGGER fail_permission_migration");
+var migrated=new PersonalPermissionsPlugin(new Terraria.Main());migrated.Initialize();
+var legacy=((JArray)Call("list")["items"]!).Where(i=>((string)i["permission"]!).Equals("review.legacy",StringComparison.OrdinalIgnoreCase)).ToArray();
+Check(legacy.Length==1&&(string)legacy[0]["permission"]! =="review.legacy","migration merges and lowercases old case variants");
+Check(PlayerHooks.Check(a,"REVIEW.LEGACY")==PermissionHookResult.Unhandled,"latest expired grant wins over older permanent grant");
+Grant("改名","review.case");Grant("改名","REVIEW.CASE",120);
+Check(((JArray)Call("list")["items"]!).Count(i=>((string)i["permission"]!).Equals("review.case",StringComparison.OrdinalIgnoreCase))==1,"mixed-case reissue overwrites instead of duplicating");
+db.Query("UPDATE PersonalPermissions SET ExpireAt=@0 WHERE Permission='review.case'",DateTime.Now.AddSeconds(-1).ToString("yyyy-MM-dd HH:mm:ss"));GeneralHooks.Reload();
+Check(PlayerHooks.Check(a,"review.case")==PermissionHookResult.Unhandled,"shortened mixed-case grant expires without a hidden permanent grant");
+Grant("改名","ReViEw.CaSe");
+Check((int)Call("revoke-batch",new{items=new[]{new{userId=1,permission="REVIEW.CASE"}}})["success"]! ==1,"mixed-case exact revoke matches normalized permission");
+Check(PlayerHooks.Check(a,"review.case")==PermissionHookResult.Unhandled,"mixed-case revoke invalidates effective grant");
+migrated.Dispose();
+TShock.RestApi.FailAt=3;
+try{new PersonalPermissionsPlugin(new Terraria.Main()).Initialize();throw new Exception("expected failed initialization");}catch(Exception ex)when(ex.Message=="registration failure"){}
+Check(PlayerHooks.PermissionCount==0&&GeneralHooks.Count==0&&TShock.RestApi.Commands.Count==1,"failed initialization rolls back hooks and owned routes");
+Console.WriteLine($"{count} personal permission game checks passed");

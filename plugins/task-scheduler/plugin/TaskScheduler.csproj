@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">../../../../../TsWeb/plugin/api</TsWebApiDir>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!--
+      程序集名固定为 TaskScheduler（本次任务指定"DLL 半 TaskScheduler.dll"）。
+      注意：**类名刻意不叫 TaskScheduler**——那会与 System.Threading.Tasks.TaskScheduler 同名，
+      在本文件里 `Task.Run` / `Task.WaitAll` 等写法会被解析到本插件的类型上（旧版
+      TsWeb/plugin/TaskScheduler.cs:130 就是 `public static class TaskScheduler`，
+      它靠 `using System.Threading.Tasks;` 与全限定名混用绕开，属于隐患）。
+      本件把类型名定为 TaskSchedulerPlugin / TaskSchedulerEngine，程序集名保持 TaskScheduler，
+      两全其美（程序集名不影响 C# 名称解析）。
+    -->
+    <AssemblyName>TaskScheduler</AssemblyName>
+    <RootNamespace>TsWebTaskScheduler</RootNamespace>
+    <!--
+      产物落在 bin/Release/net9.0/ 下，由 scripts/pack-plugin.mjs 的 buildCSharp 复制到 plugin/TaskScheduler.dll，
+      与 plugins/promotion/plugin/Promotion.csproj:9、plugins/online-stats/plugin/OnlineStats.csproj 的既有布局一致。
+      刻意**不用** plugins/qq-bind/plugin/QqBind.csproj 的 `OutputPath=.`：
+      那种布局会让"构建直接写 plugin/，而打包脚本又从 bin/Release/<tfm>/ 回拷"两条路径同时存在，
+      一旦 bin 里留着陈旧产物就会把刚构建的 DLL 覆盖回去（本仓实测发生过的缺陷，
+      见 plugins/promotion/test/pack-freshness.test.mjs 的说明）。
+    -->
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!--
+    服务器同版 API（../../../../TsWeb/plugin/api，相对本 csproj 所在 plugin/ 目录）。
+    Private=false 是必须的：否则这 5 个程序集会被复制进 bin/Release/net9.0/，
+    而 ./plugin/*.dll 的 glob 会把 27MB 的 OTAPI.dll 一起下发到每台游戏服。
+    游戏服上本就有这些程序集，插件只需引用、绝不能随身携带。
+  -->
+  <ItemGroup>
+    <Reference Include="TShockAPI">
+      <HintPath>$(TsWebApiDir)/TShockAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OTAPI">
+      <HintPath>$(TsWebApiDir)/OTAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TerrariaServer">
+      <HintPath>$(TsWebApiDir)/TerrariaServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HttpServer">
+      <HintPath>$(TsWebApiDir)/HttpServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ModFramework">
+      <HintPath>$(TsWebApiDir)/ModFramework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

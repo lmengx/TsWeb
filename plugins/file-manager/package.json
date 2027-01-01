@@ -1,0 +1,28 @@
+{
+  "name": "file-manager",
+  "version": "1.4.2",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "独立文件管理：游戏服目录浏览、文本编辑、上传下载、文件删除与后端转存管理。",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  }
+}

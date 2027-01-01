@@ -1,0 +1,20 @@
+{
+  "name": "online-stats",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "在线统计插件（无前端页）：对外提供 ctx.onlineStats 服务——当前在线总数、逐时快照、累计游玩时长、排行榜。含游戏服半 OnlineStats.dll（进程内按分钟累计并落库，player_daily_stat / hourly_online_stats，兼容旧快照）。宿主半仅剩服务与 REST API，供「总览」页、qq-bind 的游玩时长列、status-panel 的 {AllOnlineCount} 使用。原独立「在线统计」页已删除",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "tags": [
+      "数据统计"
+    ],
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "在线人数按已完成握手的活跃玩家统计，每 10 秒采样，分开保留小时峰值、最新名单和登录活动。旧小时快照继续可读，累计时长与排行榜规则不变。需同步 OnlineStats.dll。"
+}

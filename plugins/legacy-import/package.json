@@ -1,0 +1,25 @@
+{
+  "name": "legacy-import",
+  "version": "2.0.6",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "description": "旧版数据导入容器：QQ 绑定台账、投票轮次及历史选票、状态面板；支持指定目标服务器、文件预览和审计，落库交回数据所属插件",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "client": "./dist/index.js",
+    "tags": [
+      "QQ管理"
+    ],
+    "clientApi": 2,
+    "styles": [
+      "./dist/style.css"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "支持状态面板贡献旧版导入模块，必须显式选择有权限的目标服务器；文件或目标变化后重新预览，确认时显示目标并先备份原配置；修复连续选文件的读取状态，保留 QQ 台账和投票导入。"
+}

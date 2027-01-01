@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!--
+      程序集名刻意是 TsWebStatusPanel（而不是 StatusPanel）：
+      旧版 TsWeb 仓库里存在前身插件 plugin-son/statuspanel/statuspanel.dll，Windows 文件名大小写不敏感，
+      若本件也叫 StatusPanel.dll，下发时会把用户服务器上可能仍装着的旧插件**覆盖**掉
+      （旧插件与新宿主互不认识，覆盖后旧插件的功能与配置都可能被顶掉）。
+      另外本件与旧版那个 statuspanel.dll 是两套独立实现，程序集名相同还会让“到底装的是哪一个”无法分辨。
+    -->
+    <AssemblyName>TsWebStatusPanel</AssemblyName>
+    <RootNamespace>TsWebStatusPanel</RootNamespace>
+    <!--
+      产物落在 bin/Release/net9.0/，由 scripts/pack-plugin.mjs 的 buildCSharp 复制到 plugin/TsWebStatusPanel.dll。
+      注意打包脚本用 **csproj 文件名**推导程序集名（scripts/pack-plugin.mjs:294），
+      所以本文件名必须与 AssemblyName 一致，否则会去找 StatusPanel.dll 而报“未找到产物”。
+      刻意不用 OutputPath=. 布局：那种布局会让“构建直接写 plugin/”与“打包从 bin/Release 回拷”两条路径并存，
+      bin 里一旦留着陈旧产物就会把刚构建的 DLL 覆盖回去（本仓实测发生过的缺陷，见 promotion 的同款注释）。
+    -->
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <Version>2.1.0</Version>
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">..\..\..\..\TsWeb\plugin\api</TsWebApiDir>
+    <TsWebApiDir Condition="!Exists('$(TsWebApiDir)\TShockAPI.dll') and Exists('..\..\..\..\..\TsWeb\plugin\api\TShockAPI.dll')">..\..\..\..\..\TsWeb\plugin\api</TsWebApiDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!--
+    服务器同版 API（../../../../TsWeb/plugin/api，相对本 csproj 所在 plugin/ 目录）。
+    Private=false 是必须的：否则这 5 个程序集会被复制进 bin/Release/net9.0/，
+    而 package.json 的 dll glob 是 ./plugin/*.dll —— 一旦有人把产物直接放到 plugin/，
+    27MB 的 OTAPI.dll 会被一起下发到每台游戏服。游戏服上本就有这些程序集。
+  -->
+  <ItemGroup>
+    <Reference Include="TShockAPI">
+      <HintPath>$(TsWebApiDir)\TShockAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OTAPI">
+      <HintPath>$(TsWebApiDir)\OTAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TerrariaServer">
+      <HintPath>$(TsWebApiDir)\TerrariaServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HttpServer">
+      <HintPath>$(TsWebApiDir)\HttpServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ModFramework">
+      <HintPath>$(TsWebApiDir)\ModFramework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

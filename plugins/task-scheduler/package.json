@@ -1,0 +1,29 @@
+{
+  "name": "task-scheduler",
+  "version": "2.0.3",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "description": "自动任务（独立插件）：按间隔或每天定时执行 TShock 命令，支持四种前提条件（无条件/在线人数/BOSS已击败/指定玩家在线）与顺序、并发两种执行方式，并保留完整执行记录。含游戏服半 TaskScheduler.dll（进程内 1 秒节拍调度 + 条件判定 + 命令执行 + 执行记录落库）。宿主半负责任务配置的存储、下发（失败重试/连接恢复补推/周期对账/自证）、界面与审计",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "client": "./dist/index.js",
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "管理工具"
+    ],
+    "clientApi": 2,
+    "styles": [
+      "./dist/style.css"
+    ],
+    "accessApi": 1
+  },
+  "releaseNotes": "兼容账户权限 v2：任务汇总、审计及推送目标按当前操作与服务器授权过滤，避免交叉授权越权；游戏服 DLL 保持不变。"
+}
