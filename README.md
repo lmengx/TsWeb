@@ -2,7 +2,9 @@
 
 TSWeb 是面向 Terraria 服主的 TShock 多服务器管理面板。你可以在浏览器里切换服务器、查看在线情况、管理玩家和权限、发送控制台命令。备份、地图历史和反作弊等功能由插件提供，能否使用取决于当前安装的插件、目标服务器和账号授权。
 
-**正在排查一台已部署的面板？** 先看[运维指南](docs/ops/README.md)，核对接收端、面板、实际投放的 Web 前端和相关插件版本。当前页面对应 Cordis 开发源码，包含可能尚未发行的改动。使用 `TSWeb.dll` 和 `plugin/Main.cs` 的旧版请查阅 [legacy/monolith](https://github.com/lmengx/TsWeb/tree/legacy/monolith)。
+**`main` 是 Cordis + Vue 3 的开发主线。** 游戏服加载 `TsWebHost.dll` 时，请从本页开始。使用 `TSWeb.dll` 和 `plugin/Main.cs` 的旧版请查阅 [legacy/monolith](https://github.com/lmengx/TsWeb/tree/legacy/monolith)。
+
+**排查已部署的面板时**，先按[运维指南](docs/ops/README.md)核对面板、接收端、已投放的 Web 前端和插件版本。主线可能包含尚未发行的改动。向维护者或 AI 助手求助时，可附上[脱敏现场摘要](docs/ops/README.md#4-可复制的现场摘要)。
 
 ## 从哪里开始
 
@@ -14,6 +16,7 @@ TSWeb 是面向 Terraria 服主的 TShock 多服务器管理面板。你可以�
 | 查找登录、切服和插件页面 | [Vue 入口](client/main.js) · [前端宿主](client/host.js) · [总览](client/views/Overview.vue) |
 | 查找后端启动和插件生命周期 | [宿主入口](src/index.js) · [加载器](src/loader.js) · [插件登记](src/registry.js) |
 | 追踪游戏服插件下发 | [同步逻辑](src/plugin-sync.js) · [TsWebHost 接收端](plugins/tsweb-host/) |
+| 区分两代维度实现 | [维度 1.x](plugins/dimensions/README.md) · [维度 2.x](dimensions-v2/README.md) |
 
 ## 在独立环境启动开发面板
 
@@ -24,7 +27,7 @@ npm ci
 npm run build:client
 ```
 
-构建会将宿主页、共享 SDK 和浏览器运行时写到 `plugins/web/public/`，并将各插件的 `ui/` 编译到对应的 `dist/`。只构建单个插件时可执行 `node scripts/build-client.mjs base`。
+构建会将宿主页、共享 SDK 和浏览器运行时写到 `plugins/web/public/`，并将 `plugins/*/ui/index.js` 对应的插件界面编译到各自的 `dist/`。只构建单个插件时可执行 `node scripts/build-client.mjs base`。[维度 2.x 面板](dimensions-v2/panel/)位于独立目录，需另行执行 `node dimensions-v2/build-panel.mjs`。
 
 以下示例使用 PowerShell。请先限制测试端口只能从本机访问，确认使用独立数据目录，避免接入生产服。宿主没有将监听地址限定在回环接口。
 
@@ -76,7 +79,6 @@ npm start
 
 两项旧版市场升级测试依赖 2026-10-31 r15 的 Cordis Windows Lite 发行目录。可将环境变量 `TSWEB_BASELINE_ROOT` 指向解压后的 `tsweb-0.1.1-win-lite-x64`。直接使用当前源码作为旧版基线会改变权限模型与升级断言。该发行目录不随源码提交。
 
-
 ```sh
 npm run check:access
 npm run test:architecture
@@ -86,4 +88,4 @@ npm run test:architecture
 
 Windows 基础包仅包含账户、Base、物品和弹幕数据、初始化、市场、服务器管理及 Web 这八个插件，另带接收端。查看 [GitHub Releases](https://github.com/lmengx/TsWeb/releases) 时请确认发行说明中的架构。旧版发行包使用不同的目录结构。Cordis 插件市场默认读取[在线发行索引](https://cdn.plugin.tlry.me/market.json)，也支持配置其他来源。市场版本与已安装版本可能不同。
 
-提交代码、构建发行包、更新市场、投放 Web 和向游戏服同步 DLL 是不同操作。涉及现场排障时，优先记录实际运行状态、`release.json`（若有）和相应组件的哈希，再选择对应的源码提交。
+[仓库检查工作流](.github/workflows/cordis-checks.yml)在面向 `main` 的拉取请求或手动运行时执行前端构建、权限检查与部分测试。合入主线不会通过此工作流创建发行包、更新市场、投放 Web 或向游戏服下发 DLL。

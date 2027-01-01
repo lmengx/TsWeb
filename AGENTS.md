@@ -1,11 +1,18 @@
 # TSWeb Cordis 开发与排障约定
 
-本目录是 Cordis + Vue 3 源码。处理已部署实例时先读[运维指南](docs/ops/README.md)，确认所用架构、安装方式、相关组件版本和目标服务器。使用 `plugin/Main.cs` 的旧版请查阅 [legacy/monolith](https://github.com/lmengx/TsWeb/tree/legacy/monolith)。开发环境准备见 [README](README.md)。
+`main` 维护 Cordis + Vue 3 源码。使用 `TSWeb.dll` 和 `plugin/Main.cs` 的旧版请查阅 [legacy/monolith](https://github.com/lmengx/TsWeb/tree/legacy/monolith)。开发环境准备见 [README](README.md)。
+
+## 远程排障
+
+1. 先读[运维指南](docs/ops/README.md)，按[现场摘要模板](docs/ops/README.md#4-可复制的现场摘要)确认安装方式、目标服务器和症状。只收集必要的脱敏信息。
+2. 分别核对宿主、Web 前端投放、接收端和相关插件的实际版本。用[迁移对照](docs/migration.md)定位代码，用[发行快照](docs/ops/components.md)核对历史包。主线代码和市场索引都无法单独证明目标服正在运行哪个版本。
+3. 优先引用与现场版本对应的提交。若只能查阅主线，说明尚未确认的差异，再给出可验证的排查步骤。
 
 ## 定位改动
 
-- 面板启动和目录解析从 `src/index.js` 开始。插件加载、登记和同步分别由 `src/loader.js`、`src/registry.js`、`src/plugin-sync.js` 负责。
-- 客户端从 `client/main.js` 和 `client/host.js` 开始。内置页面放在 `client/views/`。业务页面按名称查找 `plugins/<name>/ui/index.js`。
+- 面板启动和目录解析从 [src/index.js](src/index.js) 开始。插件加载、登记和同步分别由 [loader.js](src/loader.js)、[registry.js](src/registry.js)、[plugin-sync.js](src/plugin-sync.js) 负责。
+- 客户端从 [client/main.js](client/main.js) 和 [client/host.js](client/host.js) 开始。内置页面放在 `client/views/`。业务页面按名称查找 `plugins/<name>/ui/index.js`。
+- [维度 1.x](plugins/dimensions/) 与 [维度 2.x](dimensions-v2/) 分开维护。2.x 的面板代码位于 [dimensions-v2/panel/](dimensions-v2/panel/)，单独运行 `node dimensions-v2/build-panel.mjs` 构建界面。
 - 检查插件时联读 `package.json`、`index.js`、权限声明及对应测试。涉及游戏服时继续检查该插件的 C# 工程和 `plugins/tsweb-host/`。具体链路见[架构说明](docs/architecture/overview.md)。
 - 先确认当前分支和已有工作区修改。保留与任务无关的改动。只编辑源文件，客户端编译输出由构建脚本生成。
 

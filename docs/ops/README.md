@@ -1,19 +1,19 @@
 # TSWeb Cordis + Vue 运维速查
 
-适用于使用 Cordis、Vue 3 和 TsWebHost 的 TSWeb 面板。若你负责排障，请先核对实际安装版本，再参考下表。本文的源码路径以 Cordis 工程为根目录。旧版 main 快照没有这些目录。
+本手册适用于使用 Cordis、Vue 3 和 TsWebHost 的面板。先核对实际安装版本，再用下表查阅对应代码。旧版用户可到 [legacy/monolith](https://github.com/lmengx/TsWeb/tree/legacy/monolith) 查阅原有实现。
 
 **快速入口**　[故障排查](#3-常见现象) · [现场摘要模板](#4-可复制的现场摘要) · [组件版本快照](components.md) · [仓库导航](../../AGENTS.md)
 
 ## 在没有本机源码的情况下查阅 Cordis
 
-源码已公开在 [migration/cordis-vue 分支](https://github.com/lmengx/TsWeb/tree/migration/cordis-vue)。下面的链接固定到本次迁移快照 `24098fc`，可单独分享给排障人员或 AI 助手。该快照包含开发中的改动，使用前先核对现场版本。
+[主仓库](https://github.com/lmengx/TsWeb)的 `main` 分支已包含 Cordis 源码。下表链接跟随当前文档所在的分支或提交。需要复查迁移时的实现，可查看[固定源码快照 24098fc](https://github.com/lmengx/TsWeb/tree/24098fce132159d74608bf54b70291c2a04793c4)。核对现场版本时，请优先采用与该版本对应的提交和发行记录。
 
 | 排查目标 | 可直接查阅的源码与说明 |
 | --- | --- |
-| 如何从界面追踪请求 | [三端架构](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/docs/architecture/overview.md) · [组件版本差异](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/docs/migration.md) |
-| 确认实际目录、启动方式 | [面板启动入口](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/src/index.js) · [TShock 安装器](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/plugins/tsweb-installer/README.md) |
-| 插件未出现、更新或下发异常 | [插件目录](https://github.com/lmengx/TsWeb/tree/24098fce132159d74608bf54b70291c2a04793c4/plugins) · [市场服务](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/plugins/market/index.js) · [逐服同步](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/src/plugin-sync.js) |
-| 备份、角色或跨服交接异常 | [开档与备份](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/plugins/automation/README.md) · [维度 1.x](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/plugins/dimensions/README.md) · [维度 2.x](https://github.com/lmengx/TsWeb/blob/24098fce132159d74608bf54b70291c2a04793c4/dimensions-v2/README.md) |
+| 如何从界面追踪请求 | [三端架构](../architecture/overview.md) · [组件版本差异](../migration.md) |
+| 确认实际目录、启动方式 | [面板启动入口](../../src/index.js) · [TShock 安装器](../../plugins/tsweb-installer/README.md) |
+| 插件未出现、更新或下发异常 | [插件目录](../../plugins/) · [市场服务](../../plugins/market/index.js) · [逐服同步](../../src/plugin-sync.js) |
+| 备份、角色或跨服交接异常 | [开档与备份](../../plugins/automation/README.md) · [维度 1.x](../../plugins/dimensions/README.md) · [维度 2.x](../../dimensions-v2/README.md) |
 
 ## 交接给运维人员或 AI 助手
 
