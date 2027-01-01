@@ -1,0 +1,1501 @@
+/* Isolate controls from the surrounding admin panel. */
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  :is(button, input, select, textarea) {
+  padding: 0;
+  margin: 0;
+  min-height: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  button:hover:not(:disabled) {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) label {
+  display: block;
+  margin: 0;
+  gap: 0;
+  color: inherit;
+  font-size: inherit;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) label input,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) label textarea,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) label select {
+  font-size: inherit;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) input:focus,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) textarea:focus,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) select:focus {
+  box-shadow: none;
+  border-color: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  :is(h1, h2, h3, h4) {
+  color: inherit;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) * {
+  box-sizing: border-box;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) button,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) input,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) textarea,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) select {
+  font: inherit;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) button {
+  cursor: pointer;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) button,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) a,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) input,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) textarea {
+  outline-offset: 4px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  button:focus-visible,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  a:focus-visible {
+  outline: 2px solid var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) button {
+  color: inherit;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) h1,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) h2,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) h3,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) h4,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) p {
+  margin: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) a {
+  color: inherit;
+  text-decoration: none;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) input,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) textarea {
+  min-width: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) button {
+  border: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) fieldset {
+  margin: 0;
+  min-width: 0;
+  border: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) small {
+  font-size: 12px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) {
+  --bg: #f5f6fa;
+  --surface: #fff;
+  --raised: #f8f9fc;
+  --text: #252638;
+  --muted: #8b8d9e;
+  --secondary: #696b7e;
+  --line: #eaeaf1;
+  --accent: #6954d6;
+  --accent-strong: #5844c0;
+  --accent-soft: #f0edfc;
+  --success: #288568;
+  --success-soft: #eaf5ef;
+  --shadow: 0 16px 60px #2620390b;
+  --overlay: #191a374d;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .icon-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .content-width {
+  max-width: 1280px;
+  margin: auto;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  border: 1px solid transparent;
+  min-height: 39px;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+  white-space: nowrap;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 3px 6px #6954d617;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .primary:hover {
+  background: var(--accent-strong);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--secondary);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .text-button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 550;
+  padding: 3px 0;
+  white-space: nowrap;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .text-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .text-button.muted {
+  color: var(--secondary);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .search input {
+  width: 155px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  padding: 0;
+  outline: none;
+  font-size: 11px;
+  line-height: 1.5;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .search:focus-within {
+  border-color: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  input::placeholder,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  textarea::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .micro-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--secondary);
+  font-size: 9px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .status > i {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .status.open {
+  color: #338c6a;
+  background: #edf7f1;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .status.closed {
+  color: #888896;
+  background: #f2f2f5;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .status.archived {
+  color: #ae8b59;
+  background: #fbf5eb;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) {
+  --bg: #0e131b;
+  --surface: #151c26;
+  --raised: #1a222e;
+  --text: #edf1f5;
+  --muted: #697787;
+  --secondary: #a0acb9;
+  --line: #25303e;
+  --accent: #63d2b2;
+  --accent-strong: #7ee0c2;
+  --accent-soft: #203c37;
+  --overlay: #060a13b8;
+  --shadow: 0 20px 80px #0003;
+  background:
+    radial-gradient(
+      ellipse 60% 30% at 70% 10%,
+      var(--vote-page-glow),
+      transparent
+    ),
+    var(--bg);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .primary {
+  color: var(--vote-primary-ink);
+  box-shadow: none;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .status.open {
+  background: var(--vote-status-open-bg);
+  color: var(--vote-status-open-text);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .status.closed {
+  background: var(--vote-status-closed-bg);
+  color: var(--vote-status-closed-text);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .status.archived {
+  background: var(--vote-warn-bg);
+  color: var(--vote-status-archived-text);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .compact-button {
+  padding: 7px 11px;
+  font-size: 10px;
+  min-height: 30px;
+  border-color: var(--vote-compact-border);
+  background: transparent;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .danger-text {
+  color: var(--vote-danger-text);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .workspace-records {
+  padding: 24px 0 30px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .records-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .records-top
+  h3 {
+  font-size: 12px;
+  font-weight: 550;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .records-top p {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .records-top
+  .search
+  input {
+  width: 120px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .inline-editor {
+  padding-top: 25px;
+  padding-bottom: 28px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .inline-editor
+  .form-section {
+  padding-left: 0;
+  padding-right: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .form-section
+  input,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .form-section
+  textarea {
+  color: var(--text);
+  color-scheme: var(--vote-color-scheme);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .section-no {
+  background: var(--vote-section-bg);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .primary:hover {
+  color: var(--vote-primary-ink);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .editor-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .editor-intro
+  p {
+  font-size: 12px;
+  font-weight: 500;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .editor-intro
+  p
+  > small {
+  font-size: 10px;
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 4px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .form-section {
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .form-section:last-of-type {
+  border-bottom: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .section-heading {
+  display: flex;
+  gap: 11px;
+  margin-bottom: 22px;
+  align-items: flex-start;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .section-no {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-size: 9px;
+  letter-spacing: 0.3px;
+  border-radius: 5px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .section-heading
+  h3 {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 550;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .section-heading
+  p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .field {
+  display: block;
+  margin-top: 18px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .field > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--secondary);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  > span
+  > b {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 500;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  > span
+  > small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 400;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  > span
+  > em {
+  font-size: 9px;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 400;
+  margin-left: 5px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .field > input,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  > textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.15s;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  > input:focus,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  > textarea:focus {
+  border-color: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .field > small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.7;
+  margin-top: 7px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .option-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 5px 7px 5px 12px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .option-input:focus-within {
+  border-color: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .option-input
+  > span {
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .option-input
+  > input {
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  font-size: 12px;
+  padding: 7px 2px;
+  flex: 1;
+  outline: none;
+  min-width: 0;
+  width: 100%;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .option-input
+  > .icon-button {
+  height: 25px;
+  width: 25px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .toggle-row
+  strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .toggle-row
+  small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.8;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .form-error {
+  padding: 10px 12px;
+  background: #fff0ed;
+  color: #b45d4b;
+  border: 1px solid #f1d2ca;
+  border-radius: 7px;
+  font-size: 11px;
+  margin-top: 15px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .lock-note {
+  font-size: 10px;
+  color: var(--vote-warn-text);
+  background: var(--vote-warn-bg);
+  border: 1px solid var(--vote-warn-border);
+  border-radius: 7px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .voter-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #899aaa;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .voter-identity {
+  width: 105px;
+  flex-shrink: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .voter-identity
+  > strong {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .voter-identity
+  small,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .voter-option
+  small {
+  display: block;
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .voter-option {
+  font-size: 10px;
+  color: var(--secondary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .voter-weight {
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: auto;
+  color: var(--accent);
+  white-space: nowrap;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .voter-weight
+  > small {
+  font-size: 9px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 4px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .proposal-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 18px 15px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .proposal-card
+  h4 {
+  font-size: 12px;
+  font-weight: 550;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .proposal-card
+  p {
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .proposal-card
+  p
+  > span {
+  margin-left: 7px;
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .proposal-card
+  > strong {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 17px;
+  color: var(--accent);
+  font-weight: 500;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .proposal-card
+  > strong
+  > small {
+  display: block;
+  font-size: 8px;
+  color: var(--muted);
+  font-weight: 400;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .confirmation {
+  width: 400px;
+  max-width: 100%;
+  padding: 30px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  animation: overlay-in 0.18s ease;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .confirmation
+  h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .confirmation-round {
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 12px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .confirmation
+  > p:last-of-type {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 6px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .confirmation
+  > footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .danger {
+  background: #b85d5d;
+  color: #fff;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .danger:hover {
+  background: #a54f4f;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .small-empty {
+  padding: 30px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .toast-message {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 30px #0001;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  font-size: 12px;
+  max-width: calc(100vw - 28px);
+  text-align: left;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .toast-message
+  > span {
+  background: var(--success-soft);
+  color: var(--success);
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog) .records-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .records-top
+    > .search {
+    width: 100%;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .records-top
+    .search
+    input {
+    width: 100%;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog) .voter-row {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .voter-identity {
+    width: 85px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .voter-identity
+    > strong {
+    font-size: 10px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .voter-option {
+    font-size: 9px;
+    flex: 1;
+    min-width: 80px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .voter-weight {
+    font-size: 11px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .voter-identity
+    small,
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .voter-option
+    small {
+    font-size: 7px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog) .avatar {
+    width: 25px;
+    height: 25px;
+    font-size: 9px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .editor-intro {
+    padding: 12px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .editor-intro
+    p {
+    font-size: 11px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .editor-intro
+    p
+    > small {
+    font-size: 9px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .section-heading
+    h3 {
+    font-size: 13px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .section-heading
+    p {
+    font-size: 9px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .proposal-card {
+    gap: 8px;
+    padding: 15px 10px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .proposal-card
+    h4 {
+    font-size: 11px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .proposal-card
+    p {
+    font-size: 7px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .proposal-card
+    p
+    > span {
+    display: block;
+    width: fit-content;
+    margin: 5px 0 0;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .confirmation {
+    padding: 25px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .confirmation
+    h2 {
+    font-size: 19px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .toast-message {
+    font-size: 10px;
+    padding: 12px 15px;
+    bottom: 20px;
+    gap: 8px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .search
+    input {
+    font-size: 11px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .field
+    > span {
+    font-size: 10px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .toggle-row
+    strong {
+    font-size: 10px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .toggle-row
+    small {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog) *,
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog) *::before,
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog) *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Production-only controls use the selected demo's local palette. */
+.vote-management.vote-management,
+.vote-dialog.vote-dialog,
+.tsweb-ui .ui-modal:has(> .vote-dialog) {
+  --bg: #0e131b;
+  --surface: #151c26;
+  --raised: #1a222e;
+  --text: #edf1f5;
+  --muted: #697787;
+  --secondary: #a0acb9;
+  --line: #25303e;
+  --accent: #63d2b2;
+  --accent-strong: #7ee0c2;
+  --accent-soft: #203c37;
+  --overlay: #060a13b8;
+  --shadow: 0 20px 80px #0003;
+  --vm-text: var(--text);
+  --vm-secondary: var(--secondary);
+  --vm-muted: var(--muted);
+  --vm-line: var(--line);
+  --vm-input: var(--raised);
+  --vm-surface: var(--surface);
+  --vm-raised: var(--raised);
+  --vm-accent: var(--accent);
+  --vm-accent-soft: var(--accent-soft);
+  --vm-accent-border: var(--vote-weight-border);
+  --vm-primary-ink: var(--vote-switch-knob);
+  --vm-track: var(--line);
+  --vm-hover: var(--vote-nav-hover);
+  --danger: #d38288;
+  color-scheme: var(--vote-color-scheme);
+}
+.vote-management.vote-management {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 13px;
+  overflow: clip;
+}
+.vote-dialog.vote-dialog {
+  min-height: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: transparent;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .secondary:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .icon-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .button {
+  font-weight: 550;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .page-notice,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .page-error,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .form-error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--vote-warn-border);
+  border-radius: 7px;
+  color: var(--vote-warn-text);
+  background: var(--vote-warn-bg);
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .page-error,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .form-error {
+  color: var(--vote-error-text);
+  background: var(--vote-error-bg);
+  border-color: var(--vote-error-border);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .page-error
+  button {
+  color: var(--accent);
+  margin-left: 12px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .updating {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 9px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .refresh-note,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .record-count {
+  color: var(--muted);
+  font-size: 9px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .workspace-empty {
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 32px;
+  color: var(--muted);
+  text-align: center;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .workspace-empty
+  h2 {
+  font-size: 20px;
+  color: var(--text);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .workspace-empty
+  p {
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .record-view-switch {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .record-view-switch
+  button {
+  font-size: 10px;
+  color: var(--muted);
+  padding: 0 0 6px;
+  border-bottom: 1px solid transparent;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .record-view-switch
+  button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .avatar {
+  background: var(--vote-avatar-bg);
+  color: var(--vote-avatar-text);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .voter-identity {
+  overflow-wrap: anywhere;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .unsaved-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .proposal-avatar {
+  color: var(--accent);
+  padding: 9px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .proposal-card
+  > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .proposal-card
+  > div
+  > small {
+  color: var(--muted);
+  font-size: 9px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0 28px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .save-row
+  > span {
+  font-size: 10px;
+  color: var(--muted);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .options-manager {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .options-manager
+  h3
+  > span {
+  color: var(--muted);
+  font-size: 9px;
+  margin-left: 8px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .managed-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .managed-option
+  > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .managed-option
+  small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .add-option-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .add-option-bar
+  input {
+  flex: 1;
+  width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--raised);
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .vote-fields {
+  font-size: 13px;
+  line-height: 1.6;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .form-section {
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .form-section:last-child {
+  border-bottom: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .form-section:disabled {
+  opacity: 0.55;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .section-heading
+  p {
+  line-height: 1.6;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .section-heading
+  > .section-no {
+  width: 25px;
+  height: 25px;
+  border-radius: 5px;
+  font-size: 9px;
+  background: var(--vote-section-bg);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .field {
+  gap: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .field input,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  textarea {
+  color-scheme: var(--vote-color-scheme);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  input:focus,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .field
+  textarea:focus {
+  box-shadow: none;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .field-grid {
+  gap: 16px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .unit-input {
+  background: var(--raised);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .unit-input
+  input {
+  padding: 10px 12px;
+  font-size: 12px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .option-input {
+  margin-bottom: 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .toggle-row:has(> input[type="checkbox"]) {
+  display: flex;
+  gap: 16px;
+  padding: 17px 0;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .toggle-row
+  input {
+  width: 33px;
+  height: 19px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .toggle-row
+  i:after {
+  width: 15px;
+  height: 15px;
+  margin: 2px;
+  background: white;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .toggle-row
+  input:checked
+  + i:after {
+  background: var(--vote-switch-knob);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .weight-heading
+  p {
+  font-size: 10px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .weight-heading
+  h4 {
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .rule-sentence {
+  font-size: 11px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .rule-sentence
+  input,
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .rule-sentence
+  select {
+  font-size: 11px;
+  background: var(--surface);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .add-rule {
+  border: 1px dashed var(--line);
+  font-size: 11px;
+  color: var(--secondary);
+  padding: 10px;
+  border-radius: 7px;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .add-rule:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+  .dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 30px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .danger-text {
+  color: var(--danger);
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .button.danger {
+  background: var(--vote-danger-bg);
+  color: #fff;
+}
+.tsweb-ui .ui-backdrop:has(> .ui-modal > .vote-dialog) {
+  background: var(--vote-overlay);
+  backdrop-filter: blur(2px);
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog) {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.tsweb-ui .ui-backdrop:has(> .ui-modal > .vote-dialog:not(.confirmation)) {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog:not(.confirmation)) {
+  width: 600px;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog) > header {
+  padding: 27px 30px 23px;
+  margin: 0;
+  border-color: var(--line);
+  flex-shrink: 0;
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog) > header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.6;
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog:not(.confirmation)) > header h2:before {
+  content: "VOTE EDITOR";
+  display: block;
+  color: var(--accent);
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog) > header .icon-button {
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog:not(.confirmation)) > .vote-dialog {
+  flex: 1;
+  overflow-y: auto;
+}
+.tsweb-ui
+  .ui-modal:has(> .vote-dialog:not(.confirmation))
+  > .vote-dialog:not(.vote-render-settings)
+  > form {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.vote-dialog.vote-dialog .editor-intro {
+  margin: 26px 30px 10px;
+}
+.vote-dialog.vote-dialog .vote-fields {
+  padding: 0 30px 26px;
+}
+.vote-dialog.vote-dialog .dialog-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  z-index: 1;
+}
+.vote-dialog.vote-dialog .form-error {
+  margin: 0 30px 20px;
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog.confirmation) {
+  width: 420px;
+  max-width: 100%;
+  padding: 26px;
+  border-radius: 13px;
+}
+.tsweb-ui .ui-modal:has(> .vote-dialog.confirmation) > header {
+  padding: 0 0 18px;
+  margin-bottom: 18px;
+}
+.vote-dialog.confirmation {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.vote-dialog.confirmation .confirmation-round {
+  color: var(--text);
+  font-weight: 550;
+  margin-bottom: 8px;
+}
+.vote-dialog.confirmation > p {
+  color: var(--secondary);
+}
+.vote-dialog.confirmation .dialog-actions {
+  position: static;
+  padding: 22px 0 0;
+  margin-top: 22px;
+}
+@media (max-width: 480px) {
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog) .field-grid {
+    grid-template-columns: 1fr;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .section-heading
+    p {
+    font-size: 9px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .unit-input
+    input {
+    font-size: 11px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .rule-sentence {
+    gap: 7px;
+    font-size: 10px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .rule-sentence
+    input {
+    width: 63px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .save-row
+    > .button {
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+  :is(.vote-management.vote-management, .vote-dialog.vote-dialog)
+    .dialog-actions {
+    padding: 16px 20px;
+  }
+  .tsweb-ui .ui-modal:has(> .vote-dialog) > header {
+    padding: 23px 20px 20px;
+  }
+  .tsweb-ui .ui-modal:has(> .vote-dialog) > header h2 {
+    font-size: 18px;
+  }
+  .vote-dialog.vote-dialog .vote-fields {
+    padding: 0 20px 20px;
+  }
+  .vote-dialog.vote-dialog .editor-intro {
+    margin: 20px 20px 10px;
+  }
+  .tsweb-ui .ui-modal:has(> .vote-dialog.confirmation) > header {
+    padding: 0 0 18px;
+  }
+}

@@ -1,0 +1,247 @@
+/* Light mode follows the panel setting, including teleported drawers. */
+.vote-management.vote-management,
+.vote-dialog.vote-dialog {
+  /* Switch the whole palette together, without pale text on light surfaces. */
+  transition: none;
+}
+:is(.vote-management.vote-management, .vote-dialog.vote-dialog) .button {
+  transition: box-shadow 0.15s;
+}
+:is(
+  .vote-management.vote-management,
+  .vote-dialog.vote-dialog,
+  .tsweb-ui .ui-modal:has(> .vote-dialog),
+  .tsweb-ui .ui-backdrop:has(> .ui-modal > .vote-dialog)
+) {
+  --vote-color-scheme: dark;
+  --bg: #0c1120;
+  --surface: #151c2f;
+  --raised: #1c253b;
+  --text: #eef1fc;
+  --secondary: #bdc7df;
+  --muted: #99a6c2;
+  --line: #2a344d;
+  --accent: #aa9cff;
+  --accent-strong: #c3b9ff;
+  --accent-soft: #292949;
+  --vote-page-glow: #38318b33;
+  --vote-primary-ink: #ffffff;
+  --vote-status-open-bg: #1b3930;
+  --vote-status-open-text: #6acaac;
+  --vote-status-closed-bg: #262d37;
+  --vote-status-closed-text: #92a0b1;
+  --vote-warn-bg: #343025;
+  --vote-status-archived-text: #c5ad82;
+  --vote-workspace-shadow: #0002;
+  --vote-navigator-bg: #121923;
+  --vote-search-bg: #18212c;
+  --vote-nav-hover: #1d2740;
+  --vote-selection-start: #302e58;
+  --vote-selection-end: #222943;
+  --vote-selection-border: #554e99;
+  --vote-status-dot: #647181;
+  --vote-open-dot: #71c7a8;
+  --vote-archived-dot: #bba16a;
+  --vote-nav-text: #c4cdd7;
+  --vote-nav-selected-text: #ecf7ef;
+  --vote-nav-meta: #607486;
+  --vote-note-icon: #496c61;
+  --vote-round-id: #536573;
+  --vote-fact-dot: #4a5969;
+  --vote-stats-bg: #19232f4d;
+  --vote-winning: #a5d7c1;
+  --vote-rank: #566475;
+  --vote-tag-text: #6ba893;
+  --vote-tag-border: #344d43;
+  --vote-score-text: #b9c7cf;
+  --vote-bar-track: #28323e;
+  --vote-bar-fill: #5fac95;
+  --vote-bar-leading: #7fd8b8;
+  --vote-bar-label: #658374;
+  --vote-summary-border: #2b3b3a;
+  --vote-summary-bg: #1c302930;
+  --vote-summary-icon: #638b7a;
+  --vote-compact-border: #2d3947;
+  --vote-danger-text: #b9767e;
+  --vote-section-bg: #22372f;
+  --vote-mobile-nav-border: #28313e;
+  --vote-weight-border: #464177;
+  --vote-switch-knob: #ffffff;
+  --vote-lavender-bg: #2a2941;
+  --vote-lavender-text: #b1a2ed;
+  --vote-blue-bg: #203046;
+  --vote-blue-text: #86abdf;
+  --vote-peach-bg: #3a3029;
+  --vote-peach-text: #d2aa87;
+  --vote-warn-border: #655137;
+  --vote-warn-text: #d4b483;
+  --vote-error-text: #e4a0a5;
+  --vote-error-bg: #39272d;
+  --vote-error-border: #62404b;
+  --vote-avatar-bg: #345347;
+  --vote-avatar-text: #b3e6d0;
+  --vote-danger-bg: #a75661;
+  --vote-overlay: #060a13b8;
+}
+:root[data-theme="light"]
+  :is(
+    .vote-management.vote-management,
+    .vote-dialog.vote-dialog,
+    .tsweb-ui .ui-modal:has(> .vote-dialog),
+    .tsweb-ui .ui-backdrop:has(> .ui-modal > .vote-dialog)
+  ) {
+  --bg: #f4f6fc;
+  --surface: #ffffff;
+  --raised: #f4f6fc;
+  --text: #19213a;
+  --muted: #68738b;
+  --secondary: #475472;
+  --line: #e2e6f1;
+  --accent: #5b4bda;
+  --accent-strong: #493abc;
+  --accent-soft: #eeecff;
+  --overlay: #233b4d66;
+  --shadow: 0 20px 80px #35407e0d;
+  --danger: #ad4c5c;
+  --vote-color-scheme: light;
+  --vote-page-glow: #d4ceff52;
+  --vote-primary-ink: #ffffff;
+  --vote-status-open-bg: #e4f3eb;
+  --vote-status-open-text: #287651;
+  --vote-status-closed-bg: #edf1f4;
+  --vote-status-closed-text: #626f80;
+  --vote-warn-bg: #fff7e9;
+  --vote-status-archived-text: #876b36;
+  --vote-workspace-shadow: #35407e0d;
+  --vote-navigator-bg: #f6f9f9;
+  --vote-search-bg: #eef3f4;
+  --vote-nav-hover: #f5f6fc;
+  --vote-selection-start: #eeecff;
+  --vote-selection-end: #f2f5ff;
+  --vote-selection-border: #c7c2fd;
+  --vote-status-dot: #74848f;
+  --vote-open-dot: #328966;
+  --vote-archived-dot: #a28144;
+  --vote-nav-text: #354a55;
+  --vote-nav-selected-text: #184e3b;
+  --vote-nav-meta: #68738b;
+  --vote-note-icon: #638776;
+  --vote-round-id: #697c85;
+  --vote-fact-dot: #8c9b9f;
+  --vote-stats-bg: #f6f9fa;
+  --vote-winning: #317052;
+  --vote-rank: #6c7b87;
+  --vote-tag-text: #397c5c;
+  --vote-tag-border: #c0d8c8;
+  --vote-score-text: #425d6a;
+  --vote-bar-track: #e1e9e7;
+  --vote-bar-fill: #489b7f;
+  --vote-bar-leading: #348b6c;
+  --vote-bar-label: #456f5b;
+  --vote-summary-border: #d4e5db;
+  --vote-summary-bg: #f1f8f4;
+  --vote-summary-icon: #50705e;
+  --vote-compact-border: #d5e0e3;
+  --vote-danger-text: #ad4c5c;
+  --vote-section-bg: #e6f2e9;
+  --vote-mobile-nav-border: #dce5e7;
+  --vote-weight-border: #cdc9fc;
+  --vote-switch-knob: #ffffff;
+  --vote-lavender-bg: #f0edfc;
+  --vote-lavender-text: #8067d8;
+  --vote-blue-bg: #edf3fd;
+  --vote-blue-text: #6590d1;
+  --vote-peach-bg: #fdf1e9;
+  --vote-peach-text: #c58d65;
+  --vote-warn-border: #e8d7b9;
+  --vote-warn-text: #84622f;
+  --vote-error-text: #a23d49;
+  --vote-error-bg: #fff0f0;
+  --vote-error-border: #e8c6cb;
+  --vote-avatar-bg: #dceee4;
+  --vote-avatar-text: #2d6c4c;
+  --vote-danger-bg: #b75060;
+  --vote-overlay: #233b4d66;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"]
+    :is(
+      .vote-management.vote-management,
+      .vote-dialog.vote-dialog,
+      .tsweb-ui .ui-modal:has(> .vote-dialog),
+      .tsweb-ui .ui-backdrop:has(> .ui-modal > .vote-dialog)
+    ) {
+    --bg: #f4f6fc;
+    --surface: #ffffff;
+    --raised: #f4f6fc;
+    --text: #19213a;
+    --muted: #68738b;
+    --secondary: #475472;
+    --line: #e2e6f1;
+    --accent: #5b4bda;
+    --accent-strong: #493abc;
+    --accent-soft: #eeecff;
+    --overlay: #233b4d66;
+    --shadow: 0 20px 80px #35407e0d;
+    --danger: #ad4c5c;
+    --vote-color-scheme: light;
+    --vote-page-glow: #d4ceff52;
+    --vote-primary-ink: #ffffff;
+    --vote-status-open-bg: #e4f3eb;
+    --vote-status-open-text: #287651;
+    --vote-status-closed-bg: #edf1f4;
+    --vote-status-closed-text: #626f80;
+    --vote-warn-bg: #fff7e9;
+    --vote-status-archived-text: #876b36;
+    --vote-workspace-shadow: #35407e0d;
+    --vote-navigator-bg: #f6f9f9;
+    --vote-search-bg: #eef3f4;
+    --vote-nav-hover: #f5f6fc;
+    --vote-selection-start: #eeecff;
+    --vote-selection-end: #f2f5ff;
+    --vote-selection-border: #c7c2fd;
+    --vote-status-dot: #74848f;
+    --vote-open-dot: #328966;
+    --vote-archived-dot: #a28144;
+    --vote-nav-text: #354a55;
+    --vote-nav-selected-text: #184e3b;
+    --vote-nav-meta: #68738b;
+    --vote-note-icon: #638776;
+    --vote-round-id: #697c85;
+    --vote-fact-dot: #8c9b9f;
+    --vote-stats-bg: #f6f9fa;
+    --vote-winning: #317052;
+    --vote-rank: #6c7b87;
+    --vote-tag-text: #397c5c;
+    --vote-tag-border: #c0d8c8;
+    --vote-score-text: #425d6a;
+    --vote-bar-track: #e1e9e7;
+    --vote-bar-fill: #489b7f;
+    --vote-bar-leading: #348b6c;
+    --vote-bar-label: #456f5b;
+    --vote-summary-border: #d4e5db;
+    --vote-summary-bg: #f1f8f4;
+    --vote-summary-icon: #50705e;
+    --vote-compact-border: #d5e0e3;
+    --vote-danger-text: #ad4c5c;
+    --vote-section-bg: #e6f2e9;
+    --vote-mobile-nav-border: #dce5e7;
+    --vote-weight-border: #cdc9fc;
+    --vote-switch-knob: #ffffff;
+    --vote-lavender-bg: #f0edfc;
+    --vote-lavender-text: #8067d8;
+    --vote-blue-bg: #edf3fd;
+    --vote-blue-text: #6590d1;
+    --vote-peach-bg: #fdf1e9;
+    --vote-peach-text: #c58d65;
+    --vote-warn-border: #e8d7b9;
+    --vote-warn-text: #84622f;
+    --vote-error-text: #a23d49;
+    --vote-error-bg: #fff0f0;
+    --vote-error-border: #e8c6cb;
+    --vote-avatar-bg: #dceee4;
+    --vote-avatar-text: #2d6c4c;
+    --vote-danger-bg: #b75060;
+    --vote-overlay: #233b4d66;
+  }
+}
