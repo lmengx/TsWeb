@@ -1,4 +1,10 @@
-# TsWeb 项目文档
+# TSWeb
+
+**使用 Cordis + Vue 版面板？** 如果游戏服装有 `TsWebHost.dll`，请先看 [Cordis 运维手册](docs/ops/README.md) 和 [组件版本快照](docs/ops/components.md)。向维护人员或 AI 助手求助时，可附上手册里的脱敏现场摘要。
+
+当前主线的面板源码仍采用旧架构。Cordis 源码正在分批整理，以下旧版目录、接口和安装方式仅适用于使用 `TSWeb.dll` 的旧版。参阅 [两种架构的识别方法](AGENTS.md)。
+
+## 旧版项目文档
 
 TSWeb 是面向 **Terraria（泰拉瑞亚）** 服务器的综合管理与工具平台，由两个大模块组成：
 
