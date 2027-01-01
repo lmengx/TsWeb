@@ -1,0 +1,27 @@
+{
+  "name": "history",
+  "version": "2.10.0",
+  "type": "module",
+  "main": "index.js",
+  "description": "地图编辑历史、玩家活动区域与框选回退",
+  "releaseNotes": "支持按物品或坐标定位、按选区统计玩家破坏量并单独回档。优化大范围预览，完整展示建筑前后对比，默认保护其他玩家后续修改。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/History.dll"
+    ],
+    "requires": [
+      "world-preview"
+    ],
+    "tags": [
+      "管理工具"
+    ],
+    "accessApi": 1
+  }
+}

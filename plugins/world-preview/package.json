@@ -1,0 +1,19 @@
+{
+  "name": "world-preview",
+  "version": "1.0.1",
+  "type": "module",
+  "main": "index.js",
+  "description": "世界预览：地图区块采集、流式贴图与建筑预览资源（原 Base 内置能力，独立插件；历史与房屋插件依赖它）",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "publish": true,
+    "tags": [
+      "管理工具"
+    ],
+    "dll": [
+      "./plugin/*.dll"
+    ],
+    "accessApi": 1
+  }
+}
