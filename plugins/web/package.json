@@ -1,0 +1,15 @@
+{
+  "name": "web",
+  "version": "2.0.30",
+  "releaseNotes": "总览的封禁记录按同一次封禁合并计数，优先显示账户名和关联的 IP、UUID 数量。配合基础功能 2.11.2 可查看各票号。投放前端后请刷新页面。",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "TSWeb Vue 3 插件界面宿主",
+  "tsweb": {
+    "autoload": true,
+    "bundled": true,
+    "accessApi": 1,
+    "publish": true
+  }
+}

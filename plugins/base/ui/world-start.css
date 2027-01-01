@@ -1,0 +1,770 @@
+.world-start-card {
+  container: world-start / inline-size;
+  min-width: 0;
+  width: 100%;
+  color: var(--text);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  font: inherit;
+}
+.world-start-card *,
+.world-start-card *::before,
+.world-start-card *::after {
+  box-sizing: border-box;
+}
+.world-start-card :is(h1, h2, h3, h4, p) {
+  margin: 0;
+}
+.world-start-card :is(button, input, select) {
+  font: inherit;
+  min-width: 0;
+}
+.world-start-card button {
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.world-start-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.world-start-card :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.world-start-card i {
+  font-style: normal;
+}
+.world-start-card .b-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.world-start-card .app-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.world-start-card .logo-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 18px;
+}
+.world-start-card .b-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.world-start-card .presence {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.world-start-card .b-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 28%) minmax(0, 1fr);
+}
+.world-start-card .journey {
+  border-right: 1px solid var(--border);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 40px 28px 240px;
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface-solid));
+}
+.world-start-card .eyebrow {
+  display: block;
+  color: var(--subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.world-start-card .journey h1 {
+  margin: 24px 0 18px;
+  color: var(--text);
+  font:
+    400 clamp(32px, 4cqi, 48px)/1.4 "Songti SC",
+    SimSun,
+    serif;
+  letter-spacing: 0.06em;
+}
+.world-start-card .journey p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+.world-start-card .journey-foot {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  color: var(--subtle);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  line-height: 2;
+}
+.world-start-card .journey-foot b {
+  color: var(--muted);
+  font-weight: 400;
+}
+.world-start-card .landscape {
+  position: absolute;
+  inset: auto 0 90px;
+  height: 190px;
+  z-index: -1;
+  overflow: hidden;
+}
+.world-start-card .sun {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  top: 12%;
+  left: 58%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--warn) 45%, transparent);
+}
+.world-start-card .mountain {
+  position: absolute;
+  bottom: 0;
+  height: 75%;
+  width: 130%;
+  left: -10%;
+  clip-path: polygon(
+    0 70%,
+    25% 0,
+    50% 60%,
+    80% 20%,
+    100% 70%,
+    100% 100%,
+    0 100%
+  );
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface-solid));
+}
+.world-start-card .mountain.front {
+  height: 50%;
+  transform: scaleX(-1);
+  background: color-mix(in srgb, var(--accent) 35%, var(--surface-solid));
+}
+.world-start-card .ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 12%;
+  background: color-mix(in srgb, var(--accent) 45%, var(--surface-solid));
+}
+.world-start-card .b-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  width: 100%;
+  max-width: 920px;
+  padding: 28px;
+  margin: 0 auto;
+}
+.world-start-card .b-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.world-start-card .b-progress button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+}
+.world-start-card .b-progress button:disabled {
+  opacity: 1;
+}
+.world-start-card .b-progress i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--muted);
+}
+.world-start-card .b-progress .current {
+  color: var(--accent);
+  font-weight: 600;
+}
+.world-start-card .b-progress :is(.current, .finished) i {
+  background: var(--primary);
+  color: #fff;
+}
+.world-start-card .b-stage {
+  min-width: 0;
+}
+.world-start-card .b-stage > h2 {
+  margin: 8px 0;
+  font-size: 24px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.world-start-card .b-sub {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.world-start-card .section-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.world-start-card .section-line h4 {
+  font-size: 13px;
+  font-weight: 600;
+}
+.world-start-card .folder-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.world-start-card .folder-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--input);
+  text-align: left;
+}
+.world-start-card .folder-option > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.world-start-card .folder-option b {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.world-start-card .folder-option small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.world-start-card .folder-icon {
+  color: var(--accent);
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.world-start-card :is(.folder-option, .b-world) > i {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.world-start-card :is(.folder-option, .b-world, .seed-item).selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--primary) 10%, var(--input));
+}
+.world-start-card .mode-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 20px;
+  border-radius: 9px;
+  background: var(--input);
+}
+.world-start-card .mode-switch button {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+.world-start-card .mode-switch button.active {
+  background: var(--surface-raised);
+  color: var(--accent);
+  border-color: var(--border);
+}
+.world-start-card .b-worlds {
+  display: grid;
+  gap: 10px;
+  max-height: 340px;
+  overflow: auto;
+  margin-top: 16px;
+  padding: 3px;
+  overscroll-behavior: contain;
+}
+.world-start-card .b-world {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--input);
+  text-align: left;
+  color: var(--text);
+}
+.world-start-card .b-world > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.world-start-card .b-world b {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.world-start-card .b-world small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.world-start-card :is(.world-thumb, .review-land) {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 54px;
+  border-radius: 6px;
+  font-size: 34px;
+  color: var(--accent);
+  background: linear-gradient(
+    155deg,
+    var(--surface-raised) 45%,
+    color-mix(in srgb, var(--primary) 20%, var(--input)) 46%,
+    color-mix(in srgb, var(--primary) 45%, var(--input))
+  );
+}
+.world-start-card .land-1 {
+  filter: hue-rotate(35deg);
+}
+.world-start-card .land-2 {
+  filter: hue-rotate(-35deg);
+}
+.world-start-card .empty {
+  grid-column: 1 / -1;
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.world-start-card :is(.new-form, .b-connection) {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+}
+.world-start-card .field {
+  margin-bottom: 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.world-start-card .field > span {
+  display: block;
+}
+.world-start-card :deep(.ui-select),
+.world-start-card
+  :is(
+    .field input,
+    .seed-tools input,
+    .seed-result input
+  ) {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.world-start-card .three-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.world-start-card .two-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.world-start-card .seed-generator {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.world-start-card .seed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.world-start-card .seed-head b {
+  font-size: 13px;
+}
+.world-start-card :is(.seed-picks, .seed-picked) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.world-start-card
+  :is(
+    .seed-picks button,
+    .seed-picked button,
+    .seed-random,
+    .seed-result button
+  ) {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--input);
+  color: var(--muted);
+  font-size: 12px;
+}
+.world-start-card
+  :is(.seed-picks button[aria-pressed="true"], .seed-picked button) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--primary) 10%, var(--input));
+}
+.world-start-card .seed-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: 10px;
+}
+.world-start-card .seed-catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 3px;
+  overscroll-behavior: contain;
+}
+.world-start-card .seed-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--input);
+  color: var(--text);
+  text-align: left;
+}
+.world-start-card .seed-item > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.world-start-card .seed-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--surface-raised);
+  color: var(--accent);
+}
+.world-start-card .seed-item b {
+  display: block;
+  font-size: 12px;
+}
+.world-start-card .seed-item small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.world-start-card .seed-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.world-start-card .seed-result input {
+  font-family: var(--mono);
+}
+.world-start-card .inline-check {
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.world-start-card .inline-check input {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--primary);
+}
+.world-start-card .seed-note {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.world-start-card .b-tip {
+  padding: 16px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--primary) 8%, var(--input));
+  color: var(--muted);
+  font-size: 12px;
+}
+.world-start-card .b-tip b {
+  color: var(--text);
+}
+.world-start-card .b-tip p {
+  margin-top: 6px;
+}
+.world-start-card .b-review {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input);
+}
+.world-start-card .review-land {
+  width: 100px;
+  height: 80px;
+}
+.world-start-card .selection-summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.world-start-card .selection-summary small {
+  color: var(--muted);
+}
+.world-start-card .selection-summary h3 {
+  margin-top: 6px;
+  font-size: 21px;
+}
+.world-start-card .b-review dl {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.world-start-card .b-review dl > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  font-size: 12px;
+}
+.world-start-card .b-review dt {
+  color: var(--muted);
+}
+.world-start-card .b-review dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.world-start-card .confirmation-note {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.world-start-card .b-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.world-start-card .b-footer > small {
+  color: var(--subtle);
+  font-size: 11px;
+}
+.world-start-card .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.world-start-card .secondary {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+.world-start-card .error {
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 8%, var(--input));
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.world-start-card .launch-status {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  min-height: 320px;
+  text-align: center;
+}
+.world-start-card .launch-status > span {
+  font-size: 40px;
+  color: var(--accent);
+}
+.world-start-card .launch-status h2 {
+  font-size: 20px;
+}
+.world-start-card .launch-status p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.world-start-card .launch-status small {
+  color: var(--muted);
+}
+@container world-start (max-width:960px) {
+  .world-start-card .journey {
+    padding: 32px 20px 220px;
+  }
+  .world-start-card .b-main {
+    padding: 24px;
+  }
+  .world-start-card .folder-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world-start-card .b-footer > small {
+    display: none;
+  }
+}
+@container world-start (max-width:720px) {
+  .world-start-card .b-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world-start-card .journey {
+    display: none;
+  }
+}
+@container world-start (max-width:480px) {
+  .world-start-card .b-top {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px;
+  }
+  .world-start-card .b-status {
+    font-size: 11px;
+  }
+  .world-start-card .b-main {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+  .world-start-card .b-progress {
+    gap: 8px;
+  }
+  .world-start-card .b-progress button {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 11px;
+  }
+  .world-start-card .b-stage > h2 {
+    font-size: 22px;
+  }
+  .world-start-card .seed-catalog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world-start-card .seed-generator {
+    padding: 12px;
+  }
+  .world-start-card .three-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world-start-card .b-review {
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding: 14px;
+    gap: 12px;
+  }
+  .world-start-card .review-land {
+    width: 72px;
+    height: 64px;
+  }
+  .world-start-card .b-review dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .world-start-card .b-review dd {
+    text-align: left;
+  }
+  .world-start-card :deep(.ui-select),
+  .world-start-card
+    :is(
+      .field input,
+      .seed-tools input,
+      .seed-result input
+    ) {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-start-card * {
+    transition: none !important;
+  }
+}

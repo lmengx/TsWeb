@@ -1,0 +1,15 @@
+{
+  "name": "servers",
+  "version": "0.1.7",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "TShock 服务器注册表 + REST token 代理 + 命令接口",
+  "tsweb": {
+    "autoload": true,
+    "bundled": true,
+    "accessApi": 1,
+    "publish": true
+  },
+  "releaseNotes": "限制慢连接的 SSE 推送积压和并发鉴权，避免异常连接持续占用面板内存。限制单服日志缓存和异常长帧，删除服务器时清理缓存。修复热更新期间旧实例仍可能接收新连接的问题。无需更新游戏服 DLL。"
+}

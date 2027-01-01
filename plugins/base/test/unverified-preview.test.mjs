@@ -1,0 +1,128 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { createServer } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+test('production player page previews pending sessions in desktop/mobile light/dark layouts', { timeout: 150000 }, async t => {
+  const modulePath = process.env.TSWEB_PLAYWRIGHT_PATH || path.resolve('node_modules/playwright/index.mjs')
+  const { chromium } = await import(pathToFileURL(modulePath).href)
+  const out = path.resolve(`tmp/unverified-preview-${process.pid}`)
+  await mkdir(out, { recursive: true })
+  const server = await createServer({ configFile: false, root: process.cwd(), plugins: [vue()],
+    resolve: { alias: { '@tsweb/client': path.resolve('client/sdk.js') } },
+    optimizeDeps: { noDiscovery: true, include: ['vue', 'vue-router'] },
+    server: { host: '127.0.0.1', port: 0, watch: null } })
+  await server.listen()
+  t.after(() => server.close())
+  const url = `http://127.0.0.1:${server.httpServer.address().port}/plugins/base/preview/players.html#/s/players`
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.TSWEB_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe' })
+  t.after(() => browser.close())
+  const errors = [], checks = []
+  for (const theme of ['light', 'dark']) for (const width of [1440, 768, 390, 320]) {
+    const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme: theme })
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`) })
+    await page.addInitScript(theme => localStorage.setItem('tsweb_theme', theme), theme)
+    await page.goto(url)
+    await page.getByRole('button', { name: '查看未登录玩家 月下矿工', exact: true }).waitFor()
+    assert.equal(await page.locator('.unverified-item').count(), 3)
+    assert.match(await page.locator('.unverified-section').innerText(), /注册/)
+    assert.match(await page.locator('.unverified-section').innerText(), /待验证/)
+    const size = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }))
+    assert.ok(size.scroll <= size.width + 1, `${theme}/${width} overflows: ${JSON.stringify(size)}`)
+    await page.screenshot({ path: path.join(out, `${theme}-${width}.png`), fullPage: true })
+    await page.getByRole('button', { name: '查看未登录玩家 月下矿工', exact: true }).click()
+    const dialog = page.getByRole('dialog', { name: '玩家连接与验证' })
+    await dialog.waitFor()
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('.base-dialog-panel')
+      return panel && !document.querySelector('.base-dialog-enter-active') && getComputedStyle(panel).opacity === '1'
+    })
+    assert.notEqual(await dialog.evaluate(node => getComputedStyle(node).backgroundColor), 'rgba(0, 0, 0, 0)', 'settled modal must have an opaque theme surface')
+    assert.match(await dialog.innerText(), /198\.51\.100\.42/)
+    assert.match(await dialog.innerText(), /22222222-2222-4222-8222-222222222222/)
+    const box = await dialog.boundingBox()
+    assert.ok(box.x >= 0 && box.x + box.width <= width + 1, `${theme}/${width} dialog fits`)
+    if ([1440, 390].includes(width)) await page.screenshot({ path: path.join(out, `${theme}-${width}-detail.png`), fullPage: true })
+    await page.getByRole('button', { name: '关闭玩家连接与验证', exact: true }).click()
+    await page.getByRole('button', { name: '模拟矿工登录', exact: true }).click()
+    await page.waitForFunction(() => document.querySelectorAll('.unverified-item').length === 2)
+    assert.match(await page.locator('.online-count-badge').innerText(), /3 人在线/)
+    await page.getByRole('button', { name: '无人待验证', exact: true }).click()
+    await page.getByText('当前没有未登录或待验证的玩家', { exact: true }).waitFor()
+    await page.getByRole('button', { name: '模拟接口失败', exact: true }).click()
+    await page.locator('.unverified-section [role="alert"]').waitFor()
+    assert.equal(await page.getByText('当前没有未登录或待验证的玩家', { exact: true }).count(), 0)
+    await page.getByRole('button', { name: '混合状态', exact: true }).click()
+    await page.waitForFunction(() => document.querySelectorAll('.unverified-item').length === 3)
+    // The public preview controls only change local fixtures. No native or mutation API is contacted.
+    const calls = await page.evaluate(() => window.playerPreview.calls)
+    assert.equal(calls.some(call => /^\/api\/servers\/[^/]+\/players$/.test(call.path)), false)
+    assert.equal(calls.some(call => /\/(force-login|register|kick|ban)$/.test(call.path)), false)
+    checks.push({ theme, width, passed: true })
+    await page.close()
+  }
+  const page = await browser.newPage({ viewport: { width: 1280, height: 1100 } })
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto(url)
+  await page.locator('.unverified-item').first().waitFor()
+  const scene = page.getByLabel('测试运行场景')
+  const miner = () => page.getByRole('button', { name: '查看未登录玩家 月下矿工', exact: true })
+  const open = async () => { await miner().click(); await page.getByRole('dialog', { name: '玩家连接与验证' }).waitFor() }
+  const close = () => page.getByRole('button', { name: '关闭玩家连接与验证', exact: true }).click()
+  const login = async () => {
+    await page.getByRole('button', { name: '立即登录', exact: true }).click()
+    await page.getByLabel('我已核对当前连接身份及操作范围').check()
+    await page.getByRole('button', { name: '确认执行', exact: true }).click()
+  }
+  await scene.selectOption('native-open')
+  await page.waitForFunction(() => document.querySelector('.unverified-section').textContent.includes('正常访客'))
+  await scene.selectOption('ssc')
+  await page.waitForFunction(() => document.querySelector('.unverified-section').textContent.includes('等待账号登录'))
+  await open(); await login()
+  await page.getByText('当前连接已登录并载入 SSC 角色（测试数据）', { exact: true }).waitFor()
+  await close()
+  for (const scenario of ['registration', 'dimension-before']) {
+    await scene.selectOption(scenario)
+    await miner().waitFor()
+    await open()
+    assert.equal(await page.getByRole('button', { name: '发送提示', exact: true }).isDisabled(), true)
+    await login()
+    await page.getByText('已为本次连接设置一次性放行。请在页面底部输入任意测试密码并提交；还没有完成登录。', { exact: true }).waitFor()
+    assert.equal(await miner().count(), 1, 'a password grant must not remove the unverified connection before client input')
+    await close()
+    await page.getByLabel('任意测试密码').fill('wrong-but-administrator-allowed')
+    await page.getByRole('button', { name: '提交测试密码', exact: true }).click()
+    await page.waitForFunction(() => ![...document.querySelectorAll('.unverified-item')].some(row => row.textContent.includes('月下矿工')))
+    assert.match(await page.locator('#preview-action-result').innerText(), /当前连接登录成功/)
+  }
+  await scene.selectOption('dimension-city'); await miner().waitFor(); await open()
+  assert.equal(await page.getByRole('button', { name: '发送提示', exact: true }).isEnabled(), true)
+  await login()
+  await page.getByText('中心已验证，按既有规则交接存档并进入世界（测试数据）', { exact: true }).waitFor(); await close()
+  await scene.selectOption('dimension-qq'); await miner().waitFor(); await open()
+  assert.match(await page.getByRole('dialog').innerText(), /当前没有活动游戏连接/)
+  for (const name of ['立即登录','发送提示','踢出当前连接','封禁当前连接标识']) assert.equal(await page.getByRole('button', { name, exact: true }).isDisabled(), true)
+  await close()
+  await scene.selectOption('dimension-city'); await miner().waitFor(); await open()
+  await page.getByRole('button', { name: '封禁当前连接标识', exact: true }).click()
+  await page.getByRole('combobox', { name: '封禁标识' }).click()
+  await page.getByRole('option', { name: /当前连接 IP/ }).click()
+  await page.getByLabel('操作原因', { exact: true }).fill('local scenario test')
+  await page.getByLabel('我已核对当前连接身份及操作范围').check()
+  await page.getByRole('button', { name: '确认执行', exact: true }).click()
+  await page.getByText('维度入口所选连接标识已封禁；未封禁同名账号（测试数据）', { exact: true }).waitFor(); await close()
+  await page.locator('.ingress-bans > summary').click()
+  await page.getByRole('button', { name: '解除入口封禁', exact: true }).click()
+  await page.getByRole('button', { name: '确认解除', exact: true }).click()
+  await page.waitForFunction(() => !document.querySelector('.ingress-bans'))
+  await page.screenshot({ path: path.join(out, 'scenarios-final.png'), fullPage: true })
+  checks.push({ scenarios: 6, immediateLogin: true, arbitraryPassword: true, banAndUnban: true, passed: true })
+  await page.close()
+  assert.deepEqual(errors, [])
+  await writeFile(path.join(out, 'result.json'), JSON.stringify({ checks, errors }, null, 2))
+  console.log(`Unverified preview: 8 layouts and login/empty/error scenarios passed; artifacts: ${out}`)
+})

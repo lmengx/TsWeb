@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TSWeb 控制台</title>
+    <script>
+      // Older WebViews may support import maps but lack these methods.
+      if (typeof Array.prototype.at !== "function") {
+        Object.defineProperty(Array.prototype, "at", {
+          configurable: true,
+          writable: true,
+          value: function at(index) {
+            "use strict";
+            const offset = Math.trunc(+index) || 0;
+            const length = this.length;
+            const key = offset < 0 ? length + offset : offset;
+            return key >= 0 && key < length ? this[key] : undefined;
+          },
+        });
+      }
+      if (typeof Object.hasOwn !== "function") {
+        Object.defineProperty(Object, "hasOwn", {
+          configurable: true,
+          writable: true,
+          value: (object, key) => Object.prototype.hasOwnProperty.call(object, key),
+        });
+      }
+      document.documentElement.dataset.theme =
+        localStorage.getItem("tsweb_theme") || "dark";
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "/vendor/vue.js",
+          "vue-router": "/vendor/vue-router.js",
+          "@tsweb/client": "/sdk.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="tsweb-overlays" class="tsweb-ui"></div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

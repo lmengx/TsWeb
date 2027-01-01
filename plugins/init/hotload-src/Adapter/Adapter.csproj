@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>TsWeb.LocalHotload.Adapter</AssemblyName>
+    <RootNamespace>TsWeb.LocalHotload.Adapter</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <!-- 默认值与 scripts/build-local-hotload.mjs 的 apiDir 一致：仓库根上两级即工作区，
+         再进 TsWeb/plugin/api（Adapter/ 起算需 6 级）。实际构建一律由 -p:TsWebApiDir 传入。 -->
+    <TsWebApiDir Condition="'$(TsWebApiDir)' == ''">$(MSBuildThisFileDirectory)../../../../../../TsWeb/plugin/api</TsWebApiDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Activation.cs" />
+    <Compile Include="Properties/AssemblyInfo.cs" />
+    <Compile Include="../shared/Request.cs" Link="Request.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="TShockAPI">
+      <HintPath>$(TsWebApiDir)/TShockAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OTAPI">
+      <HintPath>$(TsWebApiDir)/OTAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TerrariaServer">
+      <HintPath>$(TsWebApiDir)/TerrariaServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HttpServer">
+      <HintPath>$(TsWebApiDir)/HttpServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TsWebHost">
+      <HintPath>$(TsWebHostDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
