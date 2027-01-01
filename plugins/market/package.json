@@ -1,0 +1,23 @@
+{
+  "name": "market",
+  "version": "2.4.4",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "插件市场：从 tsweb-plugins 仓库拉取索引，下载 tgz 发行包并校验 sha256 后安装/更新到本机插件目录（含镜像兜底、离线本地目录模式与插件依赖先装）",
+  "releaseNotes": "新增物品与弹幕基础库成对同步。官方市场启动后和每六小时检查一次，只自动安装服务代码已审核的资源包，可在市场配置中关闭。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": true,
+    "publish": true,
+    "tags": [
+      "管理工具"
+    ],
+    "client": "./dist/index.js",
+    "clientApi": 2,
+    "styles": [
+      "./dist/style.css"
+    ],
+    "accessApi": 1
+  }
+}
