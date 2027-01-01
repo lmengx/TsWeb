@@ -1,0 +1,3851 @@
+{
+  "game": "Terraria",
+  "version": "1.4.5.8",
+  "count": 151,
+  "source": {
+    "assembly": "Terraria.exe",
+    "texture": "Content/Images/Extra_48.xnb",
+    "assemblySha256": "960a03bff6050cf7be16dfc1a7b19e10fc2c4f8f835a6a3b135a50dd9e6ba2f3",
+    "textureSha256": "33e944d568ddac659e5c573742d622c8c858d869df4f36e46429eaa1a8a9000d",
+    "names": "Embedded zh-Hans/en-US EmojiName resources",
+    "categories": "UIEmotesMenu.GetEmotes* (all unlock conditions included)"
+  },
+  "atlas": {
+    "file": "atlas.png",
+    "width": 272,
+    "height": 1092,
+    "columns": 8,
+    "rows": 39,
+    "frameWidth": 34,
+    "frameHeight": 28,
+    "framesPerEmote": 2,
+    "frameDurationMs": 166.66666666666666,
+    "bubble": {
+      "x": 34,
+      "y": 0,
+      "width": 34,
+      "height": 28
+    }
+  },
+  "categories": [
+    {
+      "key": "General",
+      "name": "常规",
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        15,
+        136,
+        94,
+        16,
+        135,
+        134,
+        137,
+        138,
+        139,
+        17,
+        87,
+        88,
+        89,
+        91,
+        92,
+        93,
+        8,
+        9,
+        10,
+        11,
+        14,
+        100,
+        146,
+        147,
+        148
+      ]
+    },
+    {
+      "key": "RPS",
+      "name": "石头、剪刀、布！",
+      "ids": [
+        36,
+        37,
+        38,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "key": "Items",
+      "name": "物品",
+      "ids": [
+        7,
+        73,
+        74,
+        75,
+        76,
+        131,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        90,
+        132,
+        126,
+        127,
+        128,
+        129,
+        149
+      ]
+    },
+    {
+      "key": "BiomesAndEvents",
+      "name": "自然和天气",
+      "ids": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        18,
+        19,
+        20,
+        21,
+        99,
+        4,
+        5,
+        6,
+        95,
+        96,
+        97,
+        98
+      ]
+    },
+    {
+      "key": "TownNPCs",
+      "name": "城镇",
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        130,
+        140,
+        141,
+        142,
+        145
+      ]
+    },
+    {
+      "key": "Critters",
+      "name": "小动物和怪物",
+      "ids": [
+        12,
+        13,
+        61,
+        62,
+        63,
+        67,
+        68,
+        69,
+        70,
+        72,
+        64,
+        66,
+        65,
+        71
+      ]
+    },
+    {
+      "key": "Bosses",
+      "name": "危险",
+      "ids": [
+        39,
+        40,
+        41,
+        51,
+        150,
+        42,
+        43,
+        44,
+        144,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        143,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        133
+      ]
+    }
+  ],
+  "emotes": [
+    {
+      "id": 0,
+      "key": "EmotionLove",
+      "name": "爱心",
+      "englishName": "heart",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 28,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 28,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/0.png"
+    },
+    {
+      "id": 1,
+      "key": "EmotionAnger",
+      "name": "愤怒",
+      "englishName": "angry",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 28,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 28,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/1.png"
+    },
+    {
+      "id": 2,
+      "key": "EmotionCry",
+      "name": "哭泣",
+      "englishName": "cry",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 28,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 28,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/2.png"
+    },
+    {
+      "id": 3,
+      "key": "EmotionAlert",
+      "name": "警告",
+      "englishName": "alert",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 28,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 28,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/3.png"
+    },
+    {
+      "id": 4,
+      "key": "WeatherRain",
+      "name": "下雨",
+      "englishName": "rain",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 56,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 56,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/4.png"
+    },
+    {
+      "id": 5,
+      "key": "WeatherLightning",
+      "name": "闪电",
+      "englishName": "lightning",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 56,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 56,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/5.png"
+    },
+    {
+      "id": 6,
+      "key": "WeatherRainbow",
+      "name": "彩虹",
+      "englishName": "rainbow",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 56,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 56,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/6.png"
+    },
+    {
+      "id": 7,
+      "key": "ItemRing",
+      "name": "戒指",
+      "englishName": "ring",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 56,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 56,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/7.png"
+    },
+    {
+      "id": 8,
+      "key": "DebuffPoison",
+      "name": "毒药",
+      "englishName": "poison",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 84,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 84,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/8.png"
+    },
+    {
+      "id": 9,
+      "key": "DebuffBurn",
+      "name": "燃烧",
+      "englishName": "burn",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 84,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 84,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/9.png"
+    },
+    {
+      "id": 10,
+      "key": "DebuffSilence",
+      "name": "沉默",
+      "englishName": "silent",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 84,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 84,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/10.png"
+    },
+    {
+      "id": 11,
+      "key": "DebuffCurse",
+      "name": "诅咒",
+      "englishName": "curse",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 84,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 84,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/11.png"
+    },
+    {
+      "id": 12,
+      "key": "CritterBee",
+      "name": "蜜蜂",
+      "englishName": "bee",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 112,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 112,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/12.png"
+    },
+    {
+      "id": 13,
+      "key": "CritterSlime",
+      "name": "史莱姆",
+      "englishName": "slime",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 112,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 112,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/13.png"
+    },
+    {
+      "id": 14,
+      "key": "MiscTree",
+      "name": "树",
+      "englishName": "tree",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 112,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 112,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/14.png"
+    },
+    {
+      "id": 15,
+      "key": "EmoteLaugh",
+      "name": "大笑",
+      "englishName": "laugh",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 112,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 112,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/15.png"
+    },
+    {
+      "id": 16,
+      "key": "EmoteFear",
+      "name": "害怕",
+      "englishName": "fear",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 140,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 140,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/16.png"
+    },
+    {
+      "id": 17,
+      "key": "EmoteNote",
+      "name": "音乐",
+      "englishName": "music",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 140,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 140,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/17.png"
+    },
+    {
+      "id": 18,
+      "key": "EventBloodmoon",
+      "name": "血月",
+      "englishName": "bloodmoon",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 140,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 140,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/18.png"
+    },
+    {
+      "id": 19,
+      "key": "EventEclipse",
+      "name": "日食",
+      "englishName": "eclipse",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 140,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 140,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/19.png"
+    },
+    {
+      "id": 20,
+      "key": "EventPumpkin",
+      "name": "南瓜月",
+      "englishName": "pumpkinmoon",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 168,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 168,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/20.png"
+    },
+    {
+      "id": 21,
+      "key": "EventSnow",
+      "name": "霜月",
+      "englishName": "frostmoon",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 168,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 168,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/21.png"
+    },
+    {
+      "id": 22,
+      "key": "BiomeSky",
+      "name": "天空",
+      "englishName": "sky",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 168,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 168,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/22.png"
+    },
+    {
+      "id": 23,
+      "key": "BiomeOtherworld",
+      "name": "地表",
+      "englishName": "surface",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 168,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 168,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/23.png"
+    },
+    {
+      "id": 24,
+      "key": "BiomeJungle",
+      "name": "丛林",
+      "englishName": "jungle",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 196,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 196,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/24.png"
+    },
+    {
+      "id": 25,
+      "key": "BiomeCrimson",
+      "name": "猩红",
+      "englishName": "crimson",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 196,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 196,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/25.png"
+    },
+    {
+      "id": 26,
+      "key": "BiomeCorruption",
+      "name": "腐化",
+      "englishName": "corruption",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 196,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 196,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/26.png"
+    },
+    {
+      "id": 27,
+      "key": "BiomeHallow",
+      "name": "神圣",
+      "englishName": "hallow",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 196,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 196,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/27.png"
+    },
+    {
+      "id": 28,
+      "key": "BiomeDesert",
+      "name": "沙漠",
+      "englishName": "desert",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 224,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 224,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/28.png"
+    },
+    {
+      "id": 29,
+      "key": "BiomeBeach",
+      "name": "沙滩",
+      "englishName": "beach",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 224,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 224,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/29.png"
+    },
+    {
+      "id": 30,
+      "key": "BiomeRocklayer",
+      "name": "岩石生物群系",
+      "englishName": "rockbiome",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 224,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 224,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/30.png"
+    },
+    {
+      "id": 31,
+      "key": "BiomeLavalayer",
+      "name": "熔岩生物群系",
+      "englishName": "lavabiome",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 224,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 224,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/31.png"
+    },
+    {
+      "id": 32,
+      "key": "BiomeSnow",
+      "name": "雪原",
+      "englishName": "snow",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 252,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 252,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/32.png"
+    },
+    {
+      "id": 33,
+      "key": "RPSWinScissors",
+      "name": "剪刀赢",
+      "englishName": "scissorswins",
+      "categories": [
+        "RPS"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 252,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 252,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/33.png"
+    },
+    {
+      "id": 34,
+      "key": "RPSWinRock",
+      "name": "石头赢",
+      "englishName": "rockwins",
+      "categories": [
+        "RPS"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 252,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 252,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/34.png"
+    },
+    {
+      "id": 35,
+      "key": "RPSWinPaper",
+      "name": "布赢",
+      "englishName": "paperwins",
+      "categories": [
+        "RPS"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 252,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 252,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/35.png"
+    },
+    {
+      "id": 36,
+      "key": "RPSScissors",
+      "name": "剪刀",
+      "englishName": "scissors",
+      "categories": [
+        "RPS"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 280,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 280,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/36.png"
+    },
+    {
+      "id": 37,
+      "key": "RPSRock",
+      "name": "石头",
+      "englishName": "rock",
+      "categories": [
+        "RPS"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 280,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 280,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/37.png"
+    },
+    {
+      "id": 38,
+      "key": "RPSPaper",
+      "name": "布",
+      "englishName": "paper",
+      "categories": [
+        "RPS"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 280,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 280,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/38.png"
+    },
+    {
+      "id": 39,
+      "key": "BossEoC",
+      "name": "克苏鲁之眼",
+      "englishName": "eoc",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 280,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 280,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/39.png"
+    },
+    {
+      "id": 40,
+      "key": "BossEoW",
+      "name": "世界吞噬怪",
+      "englishName": "eow",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 308,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 308,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/40.png"
+    },
+    {
+      "id": 41,
+      "key": "BossBoC",
+      "name": "克苏鲁之脑",
+      "englishName": "boc",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 308,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 308,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/41.png"
+    },
+    {
+      "id": 42,
+      "key": "BossQueenBee",
+      "name": "蜂王",
+      "englishName": "queenbee",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 308,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 308,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/42.png"
+    },
+    {
+      "id": 43,
+      "key": "BossSkeletron",
+      "name": "骷髅王",
+      "englishName": "skeletron",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 308,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 308,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/43.png"
+    },
+    {
+      "id": 44,
+      "key": "BossWoF",
+      "name": "血肉墙",
+      "englishName": "wof",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 336,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 336,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/44.png"
+    },
+    {
+      "id": 45,
+      "key": "BossDestroyer",
+      "name": "毁灭者",
+      "englishName": "destroyer",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 336,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 336,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/45.png"
+    },
+    {
+      "id": 46,
+      "key": "BossSkeletronPrime",
+      "name": "机械骷髅王",
+      "englishName": "skeletronprime",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 336,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 336,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/46.png"
+    },
+    {
+      "id": 47,
+      "key": "BossTwins",
+      "name": "双子魔眼",
+      "englishName": "twins",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 336,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 336,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/47.png"
+    },
+    {
+      "id": 48,
+      "key": "BossPlantera",
+      "name": "世纪之花",
+      "englishName": "plantera",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 364,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 364,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/48.png"
+    },
+    {
+      "id": 49,
+      "key": "BossGolem",
+      "name": "石巨人",
+      "englishName": "golem",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 364,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 364,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/49.png"
+    },
+    {
+      "id": 50,
+      "key": "BossFishron",
+      "name": "猪龙鱼",
+      "englishName": "fishron",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 364,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 364,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/50.png"
+    },
+    {
+      "id": 51,
+      "key": "BossKingSlime",
+      "name": "史莱姆王",
+      "englishName": "kingslime",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 364,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 364,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/51.png"
+    },
+    {
+      "id": 52,
+      "key": "BossCultist",
+      "name": "邪教徒",
+      "englishName": "cultist",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 392,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 392,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/52.png"
+    },
+    {
+      "id": 53,
+      "key": "BossMoonmoon",
+      "name": "月亮领主",
+      "englishName": "moonlord",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 392,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 392,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/53.png"
+    },
+    {
+      "id": 54,
+      "key": "BossMourningWood",
+      "name": "哀木",
+      "englishName": "mourningwood",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 392,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 392,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/54.png"
+    },
+    {
+      "id": 55,
+      "key": "BossPumpking",
+      "name": "南瓜王",
+      "englishName": "pumpking",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 392,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 392,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/55.png"
+    },
+    {
+      "id": 56,
+      "key": "BossEverscream",
+      "name": "常绿尖叫怪",
+      "englishName": "everscream",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 420,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 420,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/56.png"
+    },
+    {
+      "id": 57,
+      "key": "BossIceQueen",
+      "name": "冰雪女王",
+      "englishName": "icequeen",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 420,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 420,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/57.png"
+    },
+    {
+      "id": 58,
+      "key": "BossSantank",
+      "name": "圣诞坦克",
+      "englishName": "santank",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 420,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 420,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/58.png"
+    },
+    {
+      "id": 59,
+      "key": "BossPirateship",
+      "name": "海盗船",
+      "englishName": "pirateship",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 420,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 420,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/59.png"
+    },
+    {
+      "id": 60,
+      "key": "BossMartianship",
+      "name": "火星飞船",
+      "englishName": "martianship",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 448,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 448,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/60.png"
+    },
+    {
+      "id": 61,
+      "key": "CritterZombie",
+      "name": "僵尸",
+      "englishName": "zombie",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 448,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 448,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/61.png"
+    },
+    {
+      "id": 62,
+      "key": "CritterBunny",
+      "name": "兔兔",
+      "englishName": "bunny",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 448,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 448,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/62.png"
+    },
+    {
+      "id": 63,
+      "key": "CritterButterfly",
+      "name": "蝴蝶",
+      "englishName": "butterfly",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 448,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 448,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/63.png"
+    },
+    {
+      "id": 64,
+      "key": "CritterGoblin",
+      "name": "哥布林",
+      "englishName": "goblin",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 476,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 476,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/64.png"
+    },
+    {
+      "id": 65,
+      "key": "CritterPirate",
+      "name": "神射手",
+      "englishName": "deadeye",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 476,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 476,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/65.png"
+    },
+    {
+      "id": 66,
+      "key": "CritterSnowman",
+      "name": "雪人",
+      "englishName": "snowman",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 476,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 476,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/66.png"
+    },
+    {
+      "id": 67,
+      "key": "CritterSpider",
+      "name": "蜘蛛",
+      "englishName": "spider",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 476,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 476,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/67.png"
+    },
+    {
+      "id": 68,
+      "key": "CritterBird",
+      "name": "鸟",
+      "englishName": "bird",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 504,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 504,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/68.png"
+    },
+    {
+      "id": 69,
+      "key": "CritterMouse",
+      "name": "老鼠",
+      "englishName": "mouse",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 504,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 504,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/69.png"
+    },
+    {
+      "id": 70,
+      "key": "CritterGoldfish",
+      "name": "金鱼",
+      "englishName": "goldfish",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 504,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 504,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/70.png"
+    },
+    {
+      "id": 71,
+      "key": "CritterMartian",
+      "name": "火星人",
+      "englishName": "martian",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 504,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 504,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/71.png"
+    },
+    {
+      "id": 72,
+      "key": "CritterSkeleton",
+      "name": "骷髅",
+      "englishName": "skeleton",
+      "categories": [
+        "Critters"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 532,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 532,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/72.png"
+    },
+    {
+      "id": 73,
+      "key": "ItemLifePotion",
+      "name": "生命药水",
+      "englishName": "lifepotion",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 532,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 532,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/73.png"
+    },
+    {
+      "id": 74,
+      "key": "ItemManaPotion",
+      "name": "魔力药水",
+      "englishName": "manapotion",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 532,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 532,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/74.png"
+    },
+    {
+      "id": 75,
+      "key": "ItemSoup",
+      "name": "汤",
+      "englishName": "soup",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 532,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 532,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/75.png"
+    },
+    {
+      "id": 76,
+      "key": "ItemCookedFish",
+      "name": "熟鱼",
+      "englishName": "cookedfish",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 560,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 560,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/76.png"
+    },
+    {
+      "id": 77,
+      "key": "ItemAle",
+      "name": "麦芽酒",
+      "englishName": "ale",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 560,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 560,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/77.png"
+    },
+    {
+      "id": 78,
+      "key": "ItemSword",
+      "name": "剑",
+      "englishName": "sword",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 560,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 560,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/78.png"
+    },
+    {
+      "id": 79,
+      "key": "ItemFishingRod",
+      "name": "钓竿",
+      "englishName": "fishingrod",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 560,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 560,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/79.png"
+    },
+    {
+      "id": 80,
+      "key": "ItemBugNet",
+      "name": "虫网",
+      "englishName": "bugnet",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 588,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 588,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/80.png"
+    },
+    {
+      "id": 81,
+      "key": "ItemDynamite",
+      "name": "雷管",
+      "englishName": "dynamite",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 588,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 588,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/81.png"
+    },
+    {
+      "id": 82,
+      "key": "ItemMinishark",
+      "name": "迷你鲨",
+      "englishName": "minishark",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 588,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 588,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/82.png"
+    },
+    {
+      "id": 83,
+      "key": "ItemCog",
+      "name": "齿轮",
+      "englishName": "cog",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 588,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 588,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/83.png"
+    },
+    {
+      "id": 84,
+      "key": "ItemTombstone",
+      "name": "墓石",
+      "englishName": "tombstone",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 616,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 616,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/84.png"
+    },
+    {
+      "id": 85,
+      "key": "ItemGoldpile",
+      "name": "金币堆",
+      "englishName": "goldpile",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 616,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 616,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/85.png"
+    },
+    {
+      "id": 86,
+      "key": "ItemDiamondRing",
+      "name": "钻石戒指",
+      "englishName": "diamondring",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 616,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 616,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/86.png"
+    },
+    {
+      "id": 87,
+      "key": "EmoteConfused",
+      "name": "困惑",
+      "englishName": "confused",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 616,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 616,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/87.png"
+    },
+    {
+      "id": 88,
+      "key": "EmoteKiss",
+      "name": "亲吻",
+      "englishName": "kiss",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 644,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 644,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/88.png"
+    },
+    {
+      "id": 89,
+      "key": "EmoteSleep",
+      "name": "睡觉",
+      "englishName": "sleep",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 644,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 644,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/89.png"
+    },
+    {
+      "id": 90,
+      "key": "ItemPickaxe",
+      "name": "镐",
+      "englishName": "pickaxe",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 644,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 644,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/90.png"
+    },
+    {
+      "id": 91,
+      "key": "EmoteRun",
+      "name": "奔跑",
+      "englishName": "run",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 644,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 644,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/91.png"
+    },
+    {
+      "id": 92,
+      "key": "EmoteKick",
+      "name": "踢人",
+      "englishName": "kicking",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 672,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 672,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/92.png"
+    },
+    {
+      "id": 93,
+      "key": "EmoteFight",
+      "name": "作战",
+      "englishName": "fight",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 672,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 672,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/93.png"
+    },
+    {
+      "id": 94,
+      "key": "EmoteEating",
+      "name": "饥饿",
+      "englishName": "hungry",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 672,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 672,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/94.png"
+    },
+    {
+      "id": 95,
+      "key": "WeatherSunny",
+      "name": "晴朗",
+      "englishName": "sunny",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 672,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 672,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/95.png"
+    },
+    {
+      "id": 96,
+      "key": "WeatherCloudy",
+      "name": "多云",
+      "englishName": "cloudy",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 700,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 700,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/96.png"
+    },
+    {
+      "id": 97,
+      "key": "WeatherStorming",
+      "name": "暴风雨",
+      "englishName": "storming",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 700,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 700,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/97.png"
+    },
+    {
+      "id": 98,
+      "key": "WeatherSnowstorm",
+      "name": "暴雪",
+      "englishName": "blizzard",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 700,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 700,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/98.png"
+    },
+    {
+      "id": 99,
+      "key": "EventMeteor",
+      "name": "流星",
+      "englishName": "meteor",
+      "categories": [
+        "BiomesAndEvents"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 700,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 700,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/99.png"
+    },
+    {
+      "id": 100,
+      "key": "MiscFire",
+      "name": "火",
+      "englishName": "fire",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 728,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 728,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/100.png"
+    },
+    {
+      "id": 101,
+      "key": "TownMerchant",
+      "name": "商人",
+      "englishName": "merchant",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 728,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 728,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/101.png"
+    },
+    {
+      "id": 102,
+      "key": "TownNurse",
+      "name": "护士",
+      "englishName": "nurse",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 728,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 728,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/102.png"
+    },
+    {
+      "id": 103,
+      "key": "TownArmsDealer",
+      "name": "军火商",
+      "englishName": "armsdealer",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 728,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 728,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/103.png"
+    },
+    {
+      "id": 104,
+      "key": "TownDryad",
+      "name": "树妖",
+      "englishName": "dryad",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 756,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 756,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/104.png"
+    },
+    {
+      "id": 105,
+      "key": "TownGuide",
+      "name": "向导",
+      "englishName": "guide",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 756,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 756,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/105.png"
+    },
+    {
+      "id": 106,
+      "key": "TownOldman",
+      "name": "老人",
+      "englishName": "oldman",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 756,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 756,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/106.png"
+    },
+    {
+      "id": 107,
+      "key": "TownDemolitionist",
+      "name": "爆破专家",
+      "englishName": "demo",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 756,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 756,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/107.png"
+    },
+    {
+      "id": 108,
+      "key": "TownClothier",
+      "name": "服装商",
+      "englishName": "clothier",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 784,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 784,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/108.png"
+    },
+    {
+      "id": 109,
+      "key": "TownGoblinTinkerer",
+      "name": "哥布林工匠",
+      "englishName": "tinkerer",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 784,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 784,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/109.png"
+    },
+    {
+      "id": 110,
+      "key": "TownWizard",
+      "name": "巫师",
+      "englishName": "wizard",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 784,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 784,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/110.png"
+    },
+    {
+      "id": 111,
+      "key": "TownMechanic",
+      "name": "机械师",
+      "englishName": "mechanic",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 784,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 784,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/111.png"
+    },
+    {
+      "id": 112,
+      "key": "TownSanta",
+      "name": "圣诞老人",
+      "englishName": "santa",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 812,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 812,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/112.png"
+    },
+    {
+      "id": 113,
+      "key": "TownTruffle",
+      "name": "松露人",
+      "englishName": "truffle",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 812,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 812,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/113.png"
+    },
+    {
+      "id": 114,
+      "key": "TownSteampunker",
+      "name": "蒸汽朋克人",
+      "englishName": "steampunker",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 812,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 812,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/114.png"
+    },
+    {
+      "id": 115,
+      "key": "TownDyeTrader",
+      "name": "染料商",
+      "englishName": "dyetrader",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 812,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 812,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/115.png"
+    },
+    {
+      "id": 116,
+      "key": "TownPartyGirl",
+      "name": "派对女孩",
+      "englishName": "partygirl",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 840,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 840,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/116.png"
+    },
+    {
+      "id": 117,
+      "key": "TownCyborg",
+      "name": "机器侠",
+      "englishName": "cyborg",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 840,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 840,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/117.png"
+    },
+    {
+      "id": 118,
+      "key": "TownPainter",
+      "name": "油漆工",
+      "englishName": "painter",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 840,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 840,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/118.png"
+    },
+    {
+      "id": 119,
+      "key": "TownWitchDoctor",
+      "name": "巫医",
+      "englishName": "witchdoctor",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 840,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 840,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/119.png"
+    },
+    {
+      "id": 120,
+      "key": "TownPirate",
+      "name": "海盗",
+      "englishName": "pirate",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 868,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 868,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/120.png"
+    },
+    {
+      "id": 121,
+      "key": "TownStylist",
+      "name": "发型师",
+      "englishName": "stylist",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 868,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 868,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/121.png"
+    },
+    {
+      "id": 122,
+      "key": "TownTravellingMerchant",
+      "name": "旅商",
+      "englishName": "travelingmerchant",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 868,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 868,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/122.png"
+    },
+    {
+      "id": 123,
+      "key": "TownAngler",
+      "name": "渔夫",
+      "englishName": "angler",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 868,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 868,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/123.png"
+    },
+    {
+      "id": 124,
+      "key": "TownSkeletonMerchant",
+      "name": "骷髅商人",
+      "englishName": "skeletonmerchant",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 896,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 896,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/124.png"
+    },
+    {
+      "id": 125,
+      "key": "TownTaxCollector",
+      "name": "税收官",
+      "englishName": "taxcollector",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 896,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 896,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/125.png"
+    },
+    {
+      "id": 126,
+      "key": "PartyPresent",
+      "name": "礼物",
+      "englishName": "present",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 896,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 896,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/126.png"
+    },
+    {
+      "id": 127,
+      "key": "PartyBalloons",
+      "name": "气球",
+      "englishName": "balloon",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 896,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 896,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/127.png"
+    },
+    {
+      "id": 128,
+      "key": "PartyCake",
+      "name": "蛋糕",
+      "englishName": "cake",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 924,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 924,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/128.png"
+    },
+    {
+      "id": 129,
+      "key": "PartyHats",
+      "name": "派对帽",
+      "englishName": "partyhat",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 924,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 924,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/129.png"
+    },
+    {
+      "id": 130,
+      "key": "TownBartender",
+      "name": "酒馆老板",
+      "englishName": "bartender",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 924,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 924,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/130.png"
+    },
+    {
+      "id": 131,
+      "key": "ItemBeer",
+      "name": "啤酒",
+      "englishName": "beer",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 924,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 924,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/131.png"
+    },
+    {
+      "id": 132,
+      "key": "ItemDefenderMedal",
+      "name": "护卫奖章",
+      "englishName": "defendermedal",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 952,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 952,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/132.png"
+    },
+    {
+      "id": 133,
+      "key": "EventOldOnesArmy",
+      "name": "撒旦军队",
+      "englishName": "oldonesarmy",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 952,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 952,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/133.png"
+    },
+    {
+      "id": 134,
+      "key": "EmoteSadness",
+      "name": "难过",
+      "englishName": "sad",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 952,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 952,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/134.png"
+    },
+    {
+      "id": 135,
+      "key": "EmoteAnger",
+      "name": "抓狂",
+      "englishName": "mad",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 952,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 952,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/135.png"
+    },
+    {
+      "id": 136,
+      "key": "EmoteHappiness",
+      "name": "快乐",
+      "englishName": "happy",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 980,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 980,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/136.png"
+    },
+    {
+      "id": 137,
+      "key": "EmoteWink",
+      "name": "眨眼",
+      "englishName": "wink",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 980,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 980,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/137.png"
+    },
+    {
+      "id": 138,
+      "key": "EmoteScowl",
+      "name": "皱眉",
+      "englishName": "scowl",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 980,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 980,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/138.png"
+    },
+    {
+      "id": 139,
+      "key": "EmoteSilly",
+      "name": "呆萌",
+      "englishName": "silly",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 980,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 980,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/139.png"
+    },
+    {
+      "id": 140,
+      "key": "TownGolfer",
+      "name": "高尔夫球手",
+      "englishName": "golfer",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 1008,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 1008,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/140.png"
+    },
+    {
+      "id": 141,
+      "key": "TownBestiaryGirl",
+      "name": "动物学家",
+      "englishName": "zoologist",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 1008,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 1008,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/141.png"
+    },
+    {
+      "id": 142,
+      "key": "TownBestiaryGirlFox",
+      "name": "动物学家狐狸",
+      "englishName": "zoologistfox",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 1008,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 1008,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/142.png"
+    },
+    {
+      "id": 143,
+      "key": "BossEmpressOfLight",
+      "name": "光之女皇",
+      "englishName": "eol",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 1008,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 1008,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/143.png"
+    },
+    {
+      "id": 144,
+      "key": "BossQueenSlime",
+      "name": "史莱姆皇后",
+      "englishName": "queenslime",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 1036,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 1036,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/144.png"
+    },
+    {
+      "id": 145,
+      "key": "TownPrincess",
+      "name": "公主",
+      "englishName": "princess",
+      "categories": [
+        "TownNPCs"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 1036,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 1036,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/145.png"
+    },
+    {
+      "id": 146,
+      "key": "Peckish",
+      "name": "稍饿",
+      "englishName": "peckish",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 1036,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 1036,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/146.png"
+    },
+    {
+      "id": 147,
+      "key": "Hungry",
+      "name": "饥饿",
+      "englishName": "hunger",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 204,
+          "y": 1036,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 238,
+          "y": 1036,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/147.png"
+    },
+    {
+      "id": 148,
+      "key": "Starving",
+      "name": "极饿",
+      "englishName": "starving",
+      "categories": [
+        "General"
+      ],
+      "frames": [
+        {
+          "x": 0,
+          "y": 1064,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 34,
+          "y": 1064,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/148.png"
+    },
+    {
+      "id": 149,
+      "key": "LucyTheAxe",
+      "name": "露西",
+      "englishName": "lucy",
+      "categories": [
+        "Items"
+      ],
+      "frames": [
+        {
+          "x": 68,
+          "y": 1064,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 102,
+          "y": 1064,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/149.png"
+    },
+    {
+      "id": 150,
+      "key": "BossDeerclops",
+      "name": "独眼巨鹿",
+      "englishName": "deerclops",
+      "categories": [
+        "Bosses"
+      ],
+      "frames": [
+        {
+          "x": 136,
+          "y": 1064,
+          "width": 34,
+          "height": 28
+        },
+        {
+          "x": 170,
+          "y": 1064,
+          "width": 34,
+          "height": 28
+        }
+      ],
+      "strip": "frames/150.png"
+    }
+  ]
+}

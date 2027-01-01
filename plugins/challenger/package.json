@@ -1,0 +1,29 @@
+{
+  "name": "challenger",
+  "version": "1.5.2",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "挑战者模式，管理七组 Boss AI 魔改、怪物强度、吸血、套装与饰品效果。",
+  "releaseNotes": "主动登记反作弊物品收支来源，覆盖箭袋补充、连锁挖矿、皇家凝胶、挥发凝胶和黑曜石套额外掉落。面板显示读取时的联动状态。",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/TsWebChallenger.dll"
+    ],
+    "deploy": "all",
+    "tags": [
+      "机制拓展"
+    ],
+    "accessApi": 1
+  }
+}

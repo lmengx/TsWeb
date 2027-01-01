@@ -1,0 +1,20 @@
+{
+  "name": "reward-chest",
+  "displayName": "奖励箱",
+  "version": "1.1.1",
+  "type": "module",
+  "main": "index.js",
+  "description": "每个账号可独立领取一次箱内奖励和对应箱子，支持全图初始化、按格编辑和图标物品选择器。",
+  "releaseNotes": "按原箱格位预览和编辑，保留空格。新增物品选择器，可浏览图标、按中英文名或 ID 搜索、复用本箱和最近选择的物品，支持替换、移动、交换及修改数量和前缀。旧奖励按原箱推断位置，保存后固定。保留领取记录。增加游戏服同步状态提示和自动重试。",
+  "tsweb": {
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": ["./dist/style.css"],
+    "requires": ["data-items"],
+    "dll": ["./plugin/RewardChest.dll"],
+    "tags": ["机制拓展"]
+  }
+}
