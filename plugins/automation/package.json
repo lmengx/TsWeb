@@ -1,0 +1,29 @@
+{
+  "name": "automation",
+  "version": "2.1.7",
+  "displayName": "开档与备份",
+  "releaseNotes": "326 服务端可使用生成信息为空的 329 地图。重置本服 SSC 角色时同步清理维度本地校验记录，遇到未确认的存档会停止开档。保留角色时不改变校验记录。",
+  "type": "module",
+  "main": "index.js",
+  "description": "手动或预约重开世界、多服一致备份与失败恢复",
+  "tsweb": {
+    "displayName": "开档与备份",
+    "autoload": true,
+    "bundled": false,
+    "accessApi": 1,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "requires": [
+      "base"
+    ],
+    "tags": [
+      "管理工具"
+    ],
+    "dll": [
+      "./plugin/Automation.dll"
+    ]
+  }
+}

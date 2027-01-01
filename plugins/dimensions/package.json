@@ -1,0 +1,42 @@
+{
+  "name": "dimensions",
+  "version": "1.2.33",
+  "private": true,
+  "type": "module",
+  "description": "维度多服中转：中心账号、分组共享存档、多频道聊天、虚拟主城与子服可信连接",
+  "releaseNotes": "为 Base 2.13.1 提供本服已登记的全部 UUID，保持登录和备份策略。1.x 托管服请先更新本插件及 DimensionsBridge 1.2.27。升级会重启 1.x 代理，请等待玩家离线。已使用维度 2.x 的服务器无需安装。",
+  "scripts": {
+    "build:engine": "node engine/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@popstarfreas/packetfactory": "7.2.3",
+    "terraria-packet": "github:popstarfreas/rescript-terrariapacket#59941d46897ca13ebe3b0252f0a20af50e109dca",
+    "@rescript/runtime": "^12.3.0",
+    "uuid": "^14.0.1",
+    "utf8": "^3.0.0"
+  },
+  "tsweb": {
+    "buildBackend": "./engine/build.mjs",
+    "runtimeFiles": [
+      "./runtime/engine.mjs",
+      "./runtime/captcha-world.mjs",
+      "./runtime/child.mjs",
+      "./runtime/spawn-attempt.mjs"
+    ],
+    "autoload": true,
+    "bundled": false,
+    "clientApi": 2,
+    "client": "./dist/index.js",
+    "styles": [
+      "./dist/style.css"
+    ],
+    "dll": [
+      "./plugin/DimensionsBridge.dll"
+    ],
+    "tags": [
+      "机制拓展"
+    ],
+    "accessApi": 1
+  }
+}

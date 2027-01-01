@@ -1,0 +1,244 @@
+.dv {
+  --ink: light-dark(#1c2540, #edf1ff);
+  --soft: light-dark(#5c6a85, #a7b5d0);
+  --line: light-dark(#dce2ed, #34425a);
+  --card: light-dark(#fff, #151e31);
+  --accent: light-dark(#4b45c8, #b7b9ff);
+  --tint: light-dark(#eeefff, #2a3150);
+  max-width: 1120px;
+  margin: auto;
+  padding: clamp(12px, 2vw, 28px);
+  color: var(--ink);
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+  container-type: inline-size;
+}
+.dv * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+header,
+.row,
+footer,
+.buttons,
+.release,
+nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header,
+footer,
+.release {
+  justify-content: space-between;
+}
+h1,
+h2,
+p,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+h1 {
+  font-size: 24px;
+  letter-spacing: 0.01em;
+}
+h2 {
+  font-size: 17px;
+}
+p,
+.metrics span,
+label {
+  font-size: 13px;
+  color: var(--soft);
+}
+p {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+button {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+}
+button:hover:not(:disabled),
+button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--tint);
+}
+button.primary {
+  background: #5346d5;
+  color: white;
+  border-color: transparent;
+}
+button:disabled,
+select:disabled,
+input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:is(input, select, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+nav {
+  border-bottom: 1px solid var(--line);
+  margin: 20px 0;
+  gap: 4px;
+}
+nav button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 12px;
+  color: var(--soft);
+}
+nav button[aria-pressed='true'] {
+  background: none;
+}
+.box,
+.metrics,
+footer {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+}
+.metrics,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.metrics div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.metrics div:first-child {
+  border: none;
+  padding-left: 0;
+}
+b {
+  display: block;
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+.fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0;
+}
+label {
+  display: grid;
+  gap: 5px;
+}
+label.check {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.limit {
+  width: 100px;
+}
+.grow {
+  flex: 1 1 150px;
+  overflow-wrap: anywhere;
+}
+.row {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 14px;
+  gap: 18px;
+}
+.badge,
+.alert {
+  color: light-dark(#106857, #85e9d0);
+  background: light-dark(#e8f8f2, #153936);
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.alert {
+  margin-top: 14px;
+  padding: 12px 16px;
+}
+.warn,
+.bad {
+  color: light-dark(#963d0c, #ffbf8a);
+  background: light-dark(#fff2e4, #432917);
+}
+.danger {
+  color: light-dark(#ac2839, #ff9caa);
+}
+footer {
+  position: sticky;
+  bottom: 8px;
+  box-shadow: 0 4px 16px #15204912;
+}
+@container (max-width:650px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics div:nth-child(3) {
+    border: none;
+    padding-left: 0;
+  }
+  .box,
+  footer,
+  .metrics {
+    padding: 14px;
+  }
+  .row {
+    gap: 10px;
+  }
+  .grow {
+    flex-basis: 100%;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+  nav :deep(svg) {
+    display: none;
+  }
+  .limit {
+    flex: 1 1 75px;
+  }
+}
+@container (max-width:410px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .buttons {
+    gap: 6px;
+  }
+  .buttons select {
+    flex: 1 1 110px;
+  }
+}
