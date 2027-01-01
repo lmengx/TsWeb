@@ -1,0 +1,15 @@
+{
+  "name": "data-items",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "物品基础数据（内置）：ID.json 字典 + 物品/Boss 图标，供玩家管理、物品限制、商店等插件复用",
+  "main": "index.js",
+  "tsweb": {
+    "autoload": true,
+    "bundled": true,
+    "accessApi": 1,
+    "publish": true
+  },
+  "releaseNotes": "适配 Terraria 1.4.5.8，补齐 10 张物品图标，提供可校验的版本清单。建议与弹幕数据 1.1.0 一同更新。"
+}
